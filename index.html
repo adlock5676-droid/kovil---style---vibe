@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>두다종합환경 | 특수청소 · 유품정리 · 상가청소 · 폐기물처리 · 소독방역</title>
-  <meta name="description" content="특수청소, 유품정리, 상가청소, 폐기물처리, 소독·방역까지. 말하기 어려운 현장을 끝까지 책임지는 두다종합환경입니다.">
+  <meta name="description" content="두다종합환경을 처음 보셨나요? 아직 전화하지 마세요. 맡겨도 되는 곳인지 3분이면 확인하실 수 있습니다.">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,11 +19,11 @@
     <div class="wrap header__in">
       <a class="logo" href="index.html" aria-label="두다종합환경 홈">두다<span>종합환경</span></a>
       <nav class="nav" id="nav" aria-label="주요 메뉴">
-        <a href="#services">서비스</a>
-        <a href="#story">일하는 방식</a>
-        <a href="#proof">현장 기록</a>
-        <a href="#process">진행 과정</a>
-        <a href="#faq">자주 묻는 질문</a>
+        <a href="#proof">여긴 뭐하는 곳?</a>
+        <a href="#who">서비스 소개</a>
+        <a href="#method">일하는 순서</a>
+        <a href="#philosophy">대표 원칙</a>
+        <a href="#faq">Q&amp;A</a>
       </nav>
       <a class="header__call" href="#contact" data-phone>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -36,216 +36,312 @@
   </header>
 
   <main id="main">
-    <!-- 1. 후킹: "여기 맡겨도 될까, 지금 연락해도 될까"에 먼저 답한다 -->
-    <section class="hero">
+    <!-- 1. 역발상 후킹: 업체를 의심하는 방문자의 경계를 먼저 푼다 -->
+    <section class="hero hero--center">
       <div class="hero__media" data-img="images/hero.jpg"></div>
       <div class="wrap">
-        <div class="hero__grid">
         <div class="hero__copy">
-          <p class="eyebrow">두다종합환경</p>
-          <h1 class="h-serif h1">혼자서는 감당하기<br>어려운 현장,<br><em class="point">끝까지 책임지고</em><br>정리합니다.</h1>
-          <p class="lead">집이든 매장이든, 어디서부터 손대야 할지 막막할 때 연락 주세요. 전화 한 통이면 무엇을 어떤 순서로 해야 하는지부터 알려드립니다.</p>
-          <div class="btn-row">
-            <a class="btn btn--call" href="#contact" data-phone>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              <span>전화 상담 <span data-phone-text></span></span>
-            </a>
-            <a class="btn btn--ghost" href="#services">내 상황에 맞는 서비스 찾기</a>
-          </div>
-        </div>
-        <aside class="hero__panel" aria-label="서비스 바로가기">
-          <p class="hero__panel-title">무엇이 필요하신가요?</p>
-          <ul>
-            <li><a href="special-cleaning.html"><b>특수청소</b><span>고독사 · 쓰레기집 · 방치된 공간</span></a></li>
-            <li><a href="estate-cleanup.html"><b>유품정리</b><span>고인의 물건 정리와 반출</span></a></li>
-            <li><a href="commercial-cleaning.html"><b>상가청소</b><span>개업 전 · 정기 · 원상복구</span></a></li>
-            <li><a href="waste-disposal.html"><b>폐기물처리</b><span>가정 · 사업장 폐기물 반출</span></a></li>
-            <li><a href="disinfection.html"><b>소독 · 방역</b><span>살균 · 해충 · 악취 제거</span></a></li>
-          </ul>
-          <p class="hero__panel-foot">서비스 지역 <span class="todo">지역 입력</span></p>
-        </aside>
-        </div>
-        <ul class="hero__trust">
-          <li><strong>상담 내용은 밖으로 나가지 않습니다</strong><span>집안 사정도, 사업장 사정도 외부에 알리지 않습니다.</span></li>
-          <li><strong>현장을 확인한 뒤 견적을 드립니다</strong><span>무엇에 얼마가 드는지 근거와 함께 설명합니다.</span></li>
-          <li><strong>처음부터 끝까지 직접 작업합니다</strong><span>상담한 사람이 현장을 책임집니다.</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 2. 내 상황 찾기: 서비스 이름이 아니라 고객의 상황으로 길을 나눈다 -->
-    <section class="section" id="services">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="eyebrow">서비스</p>
-          <h2 class="h-serif h2">지금 어떤 상황이신가요?</h2>
-          <p class="lead">서비스 이름을 몰라도 괜찮습니다. 가장 가까운 상황을 골라 주세요.</p>
-        </div>
-        <div class="cases">
-          <a class="case reveal" href="special-cleaning.html">
-            <p class="case__q">“어디서부터 손을 대야 할지 모르겠어요.”</p>
-            <p class="case__a">고독사·사고 현장, 오래 방치된 집, 쓰레기가 쌓인 집처럼 일반 청소로는 해결되지 않는 현장을 오염 제거부터 냄새 처리까지 마무리합니다.</p>
-            <p class="case__name">특수청소
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </p>
-          </a>
-          <a class="case reveal" href="estate-cleanup.html">
-            <p class="case__q">“가족의 물건을 정리해야 하는데, 엄두가 나지 않아요.”</p>
-            <p class="case__a">남길 것과 보낼 것을 함께 가려내고, 고인의 물건을 예의를 갖춰 정리합니다.</p>
-            <p class="case__name">유품정리
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </p>
-          </a>
-          <a class="case reveal" href="commercial-cleaning.html">
-            <p class="case__q">“매장을 열기 전에, 혹은 비우기 전에 깨끗하게 해야 해요.”</p>
-            <p class="case__a">개업 전 준공 청소, 영업 중 정기 청소, 폐업·원상복구 청소를 영업 일정에 맞춰 진행합니다.</p>
-            <p class="case__name">상가청소
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </p>
-          </a>
-          <a class="case reveal" href="waste-disposal.html">
-            <p class="case__q">“버려야 할 짐이 너무 많아요.”</p>
-            <p class="case__a">가구·가전·생활 폐기물부터 사업장 폐기물까지, 분류하고 실어 내고 적법하게 처리합니다.</p>
-            <p class="case__name">폐기물처리
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </p>
-          </a>
-          <a class="case reveal" href="disinfection.html">
-            <p class="case__q">“냄새와 벌레, 눈에 보이지 않는 게 걱정돼요.”</p>
-            <p class="case__a">세균·바이러스 소독과 해충 방제, 악취 제거까지 공간 상태에 맞는 방법으로 처리합니다.</p>
-            <p class="case__name">소독 · 방역
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </p>
-          </a>
+          <h1 class="h-serif h1"><em class="point">두다종합환경</em>을 처음 보셨나요?<br>그렇다면 아직 전화하지 마세요.</h1>
+          <p class="hero__sub">맡겨도 되는 곳인지<br><a href="#proof">3분이면 확인하실 수 있습니다.</a></p>
+          <p class="hero__urgent">급한 현장이라면 바로 전화 주셔도 됩니다.
+            <a href="#contact" data-phone><span data-phone-text></span></a>
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- 3. 스토리: 왜 이 업체여야 하는지, 태도로 설득한다 -->
-    <section class="section section--dark" id="story">
-      <div class="wrap">
-        <div class="story">
-          <div class="story__text reveal">
-            <p class="eyebrow">일하는 방식</p>
-            <h2 class="h-serif h2">청소가 아니라,<br>다시 살 수 있는 자리로<br>되돌리는 일입니다.</h2>
-            <p class="lead">저희에게 연락하시는 분들은 대부분 처음 겪는 일 앞에 서 계십니다. 무엇을 물어야 할지도 모르는 채로 전화를 거십니다.</p>
-            <p>그래서 저희는 잘 치우는 것만큼, 그 과정에서 마음이 더 다치지 않는 것을 중요하게 생각합니다. 현장에서 본 것은 현장에 두고 나옵니다.</p>
-            <p><span class="todo">대표 인사말·창업 계기를 2~3문장으로 넣어 주세요</span></p>
-          </div>
-          <div class="slot slot--tall reveal" data-img="images/team.jpg" data-alt="두다종합환경 작업팀">
-            <span class="slot__label">대표 또는 작업팀 사진<br>images/team.jpg</span>
-          </div>
-        </div>
-        <ul class="principles">
-          <li class="reveal"><b>사정은 묻지 않습니다</b><p>어떻게 이렇게 되었는지 여쭙지 않습니다. 작업에 필요한 것만 확인합니다.</p></li>
-          <li class="reveal"><b>금액의 근거부터 설명합니다</b><p>왜 그 금액인지, 작업이 어디까지인지 시작하기 전에 알려드립니다.</p></li>
-          <li class="reveal"><b>원인까지 없앱니다</b><p>보이는 곳만 닦지 않습니다. 냄새와 오염이 시작된 곳을 찾아 처리합니다.</p></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 4. 가치 입증: 말이 아니라 기록으로 보여 준다 -->
+    <!-- 2. 숫자와 기록: 주장보다 먼저 양으로 증명한다 -->
     <section class="section section--white" id="proof">
       <div class="wrap">
         <div class="section-head section-head--center reveal">
-          <p class="eyebrow">현장 기록</p>
-          <h2 class="h-serif h2">말보다 기록으로 보여드립니다.</h2>
-          <p class="lead">사진과 후기는 모두 고객 동의를 받은 실제 작업 현장의 것입니다.</p>
+          <h2 class="h-serif h2">치우기 어려운 현장일수록<br><em class="point">두다종합환경</em></h2>
+          <p class="lead">고객 동의를 받아 공개한 실제 현장 기록입니다.</p>
         </div>
-        <ul class="stats reveal">
-          <li><span class="v"><span class="todo">숫자 입력</span></span><span class="k">누적 작업 현장</span></li>
-          <li><span class="v"><span class="todo">숫자 입력</span></span><span class="k">현장 경력</span></li>
-          <li><span class="v"><span class="todo">숫자 입력</span></span><span class="k">보유 허가 · 자격</span></li>
-        </ul>
-        <div class="pairs">
-          <figure class="pair reveal">
-            <div class="slot" data-img="images/case1-before.jpg" data-alt="작업 전 현장"><span class="slot__badge">전</span><span class="slot__label">images/<br>case1-before.jpg</span></div>
-            <div class="slot" data-img="images/case1-after.jpg" data-alt="작업 후 현장"><span class="slot__badge">후</span><span class="slot__label">images/<br>case1-after.jpg</span></div>
-            <figcaption><span class="todo">현장 설명 (예: 지역 · 서비스 · 소요 시간)</span></figcaption>
-          </figure>
-          <figure class="pair reveal">
-            <div class="slot" data-img="images/case2-before.jpg" data-alt="작업 전 현장"><span class="slot__badge">전</span><span class="slot__label">images/<br>case2-before.jpg</span></div>
-            <div class="slot" data-img="images/case2-after.jpg" data-alt="작업 후 현장"><span class="slot__badge">후</span><span class="slot__label">images/<br>case2-after.jpg</span></div>
-            <figcaption><span class="todo">현장 설명</span></figcaption>
-          </figure>
-          <figure class="pair reveal">
-            <div class="slot" data-img="images/case3-before.jpg" data-alt="작업 전 현장"><span class="slot__badge">전</span><span class="slot__label">images/<br>case3-before.jpg</span></div>
-            <div class="slot" data-img="images/case3-after.jpg" data-alt="작업 후 현장"><span class="slot__badge">후</span><span class="slot__label">images/<br>case3-after.jpg</span></div>
-            <figcaption><span class="todo">현장 설명</span></figcaption>
-          </figure>
+        <div class="bigstat reveal">
+          <p class="bigstat__k">누적 작업 현장</p>
+          <p class="bigstat__v"><span class="todo">숫자 입력</span><small>곳</small></p>
+          <p class="bigstat__note"><span class="todo">근거 한 줄 (예: 2015년부터 직접 작업한 현장 기준)</span></p>
         </div>
-        <div class="reviews" id="reviews">
-          <figure class="review reveal"><blockquote><span class="todo">실제 고객 후기를 넣어 주세요</span></blockquote><cite><span class="todo">지역 · 서비스 · 고객 표기</span></cite></figure>
-          <figure class="review reveal"><blockquote><span class="todo">실제 고객 후기를 넣어 주세요</span></blockquote><cite><span class="todo">지역 · 서비스 · 고객 표기</span></cite></figure>
-          <figure class="review reveal"><blockquote><span class="todo">실제 고객 후기를 넣어 주세요</span></blockquote><cite><span class="todo">지역 · 서비스 · 고객 표기</span></cite></figure>
+        <p class="lead lead--center reveal">고독사 현장부터 개업을 앞둔 매장까지,<br>지금도 계속 쌓이고 있습니다.</p>
+        <div class="wall">
+          <div class="slot reveal" data-img="images/wall1.jpg" data-alt="작업 현장 1"><span class="slot__label">images/wall1.jpg</span></div>
+          <div class="slot reveal" data-img="images/wall2.jpg" data-alt="작업 현장 2"><span class="slot__label">images/wall2.jpg</span></div>
+          <div class="slot reveal" data-img="images/wall3.jpg" data-alt="작업 현장 3"><span class="slot__label">images/wall3.jpg</span></div>
+          <div class="slot reveal" data-img="images/wall4.jpg" data-alt="작업 현장 4"><span class="slot__label">images/wall4.jpg</span></div>
+          <div class="slot reveal" data-img="images/wall5.jpg" data-alt="작업 현장 5"><span class="slot__label">images/wall5.jpg</span></div>
+          <div class="slot reveal" data-img="images/wall6.jpg" data-alt="작업 현장 6"><span class="slot__label">images/wall6.jpg</span></div>
+          <div class="slot reveal" data-img="images/wall7.jpg" data-alt="작업 현장 7"><span class="slot__label">images/wall7.jpg</span></div>
+          <div class="slot reveal" data-img="images/wall8.jpg" data-alt="작업 현장 8"><span class="slot__label">images/wall8.jpg</span></div>
         </div>
-        <ul class="certs reveal" aria-label="허가 및 자격">
-          <li><span class="todo">허가·신고·자격 이름과 번호 입력</span></li>
-          <li><span class="todo">허가·신고·자격 이름과 번호 입력</span></li>
-          <li><span class="todo">가입 보험 입력</span></li>
+        <p class="caption reveal">현장 기록은 지금도 계속 추가되고 있습니다.</p>
+      </div>
+    </section>
+
+    <!-- 3·4. 결과물 먼저: 자랑하지 않겠다고 말한 뒤 전후 사진으로 보여 준다 -->
+    <section class="section section--dark" id="results">
+      <div class="wrap">
+        <div class="section-head section-head--center reveal">
+          <h2 class="h-serif h2">깨끗하게 해 드린다는 말은 하지 않겠습니다.<br><em class="point">치운 현장을 먼저 보세요.</em></h2>
+          <p class="lead"><span class="todo">내세울 기록 한 줄 (예: 다른 업체가 포기한 현장 00곳 이상)</span></p>
+        </div>
+        <ul class="results">
+          <li class="result reveal">
+            <figure class="pair">
+              <div class="slot" data-img="images/case1-before.jpg" data-alt="작업 전"><span class="slot__badge">전</span><span class="slot__label">case1-before.jpg</span></div>
+              <div class="slot" data-img="images/case1-after.jpg" data-alt="작업 후"><span class="slot__badge">후</span><span class="slot__label">case1-after.jpg</span></div>
+            </figure>
+            <div class="result__text">
+              <p class="result__tag">특수청소</p>
+              <p class="result__name"><span class="todo">현장 이름 (예: ○○시 원룸)</span></p>
+              <p class="result__line"><span class="todo">결과 한 줄 (예: 3년 방치된 집, 이틀 만에 냄새까지 없앴습니다.)</span></p>
+            </div>
+          </li>
+          <li class="result reveal">
+            <figure class="pair">
+              <div class="slot" data-img="images/case2-before.jpg" data-alt="작업 전"><span class="slot__badge">전</span><span class="slot__label">case2-before.jpg</span></div>
+              <div class="slot" data-img="images/case2-after.jpg" data-alt="작업 후"><span class="slot__badge">후</span><span class="slot__label">case2-after.jpg</span></div>
+            </figure>
+            <div class="result__text">
+              <p class="result__tag">유품정리</p>
+              <p class="result__name"><span class="todo">현장 이름</span></p>
+              <p class="result__line"><span class="todo">결과 한 줄 (예: 30년 살림을 하루에 정리하고, 사진첩 4권을 찾아 드렸습니다.)</span></p>
+            </div>
+          </li>
+          <li class="result reveal">
+            <figure class="pair">
+              <div class="slot" data-img="images/case3-before.jpg" data-alt="작업 전"><span class="slot__badge">전</span><span class="slot__label">case3-before.jpg</span></div>
+              <div class="slot" data-img="images/case3-after.jpg" data-alt="작업 후"><span class="slot__badge">후</span><span class="slot__label">case3-after.jpg</span></div>
+            </figure>
+            <div class="result__text">
+              <p class="result__tag">상가청소</p>
+              <p class="result__name"><span class="todo">현장 이름</span></p>
+              <p class="result__line"><span class="todo">결과 한 줄 (예: 공사 끝난 다음 날, 바로 개업하셨습니다.)</span></p>
+            </div>
+          </li>
         </ul>
       </div>
     </section>
 
-    <!-- 5. 진행 과정: "전화하면 그다음엔 어떻게 되지?"라는 불안을 없앤다 -->
-    <section class="section section--tint" id="process">
+    <!-- 5. 권위: 다시 찾는 곳이 누구인지 -->
+    <section class="section section--white" id="clients">
+      <div class="wrap">
+        <div class="section-head section-head--center reveal">
+          <h2 class="h-serif h2">이 꼼꼼함,<br><em class="point">한 번 맡긴 곳</em>이 다시 찾습니다.</h2>
+        </div>
+        <ul class="logos reveal">
+          <li><span class="todo">거래처 이름·로고</span></li>
+          <li><span class="todo">거래처 이름·로고</span></li>
+          <li><span class="todo">거래처 이름·로고</span></li>
+          <li><span class="todo">거래처 이름·로고</span></li>
+          <li><span class="todo">거래처 이름·로고</span></li>
+          <li><span class="todo">거래처 이름·로고</span></li>
+          <li><span class="todo">거래처 이름·로고</span></li>
+          <li><span class="todo">거래처 이름·로고</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6. 방법론: 결과가 우연이 아니라는 것을 세 단계로 설명한다 -->
+    <section class="section" id="method">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="eyebrow">진행 과정</p>
-          <h2 class="h-serif h2">전화하신 뒤에는 이렇게 진행됩니다.</h2>
+          <h2 class="h-serif h2">깨끗한 현장은<br><em class="point">힘이 아니라 순서</em>입니다.</h2>
         </div>
-        <ol class="steps">
-          <li class="reveal"><h3 class="h3">전화 상담</h3><p>상황을 간단히 듣고, 필요한 작업과 대략의 일정을 안내합니다.</p></li>
-          <li class="reveal"><h3 class="h3">현장 확인 · 견적</h3><p>직접 보고 작업 범위와 금액을 근거와 함께 설명합니다.</p></li>
-          <li class="reveal"><h3 class="h3">작업</h3><p>약속한 날짜에, 약속한 범위를 순서대로 진행합니다.</p></li>
-          <li class="reveal"><h3 class="h3">확인 · 마무리</h3><p>작업 전후를 함께 확인하고, 납득하신 뒤에 마칩니다.</p></li>
+        <ol class="method">
+          <li class="reveal">
+            <h3 class="h3">왜 더러워졌는지부터 찾습니다.</h3>
+            <div>
+              <p>냄새, 얼룩, 벌레. 눈에 보이는 건 결과입니다.<br>원인이 남아 있으면 일주일 뒤에 그대로 돌아옵니다.</p>
+              <p><strong>‘어디를 닦을까’보다 ‘어디서 시작됐는가’가 먼저입니다.</strong></p>
+            </div>
+          </li>
+          <li class="reveal">
+            <h3 class="h3">버리기 전에 남길 것을 가립니다.</h3>
+            <div>
+              <p>통장, 서류, 사진. 한 번 실려 나간 물건은 되찾을 수 없습니다.</p>
+              <p><strong>고객은 빨리 치웠다는 말에 안심하지 않습니다.<br>잃어버린 게 없다는 사실에 안심합니다.</strong></p>
+            </div>
+          </li>
+          <li class="reveal">
+            <h3 class="h3">전화 직전의 걱정을 먼저 없앱니다.</h3>
+            <div>
+              <ul class="objections">
+                <li>“비싸지 않을까?”</li>
+                <li>“소문나지 않을까?”</li>
+                <li>“정말 깨끗해질까?”</li>
+              </ul>
+              <p>금액의 근거를 먼저 설명하고, 작업 범위를 먼저 보여드립니다.</p>
+              <p><strong>그래서 상담이 의뢰로 이어집니다.</strong></p>
+            </div>
+          </li>
         </ol>
       </div>
     </section>
 
-    <!-- 6. 마지막 망설임 해소 -->
-    <section class="section section--white" id="faq">
-      <div class="wrap split">
-        <div class="section-head split__head reveal">
-          <p class="eyebrow">자주 묻는 질문</p>
-          <h2 class="h-serif h2">전화하기 전에<br>많이 망설이시는 것들</h2>
-          <p class="lead">여기에 없는 질문은 전화로 편하게 물어보세요.</p>
+    <!-- 7. 대상별 안내: 방문자가 스스로 자기 자리를 찾게 한다 -->
+    <section class="section section--white" id="who">
+      <div class="wrap">
+        <div class="section-head section-head--center reveal">
+          <h2 class="h-serif h2">두다종합환경이 하는 일은 명확합니다.<br><em class="point">어떤 분이신가요?</em></h2>
         </div>
-        <div class="faq reveal">
-          <details>
-            <summary>비용이 얼마나 나올지 전혀 감이 안 옵니다.</summary>
-            <p>현장마다 면적, 오염 정도, 치워야 할 양이 달라 전화만으로 정확한 금액을 말씀드리기 어렵습니다. 전화로 대략의 범위를 먼저 안내하고, 현장을 확인한 뒤 항목별로 설명드립니다.</p>
-          </details>
-          <details>
-            <summary>이웃이나 주변에 알려지지 않았으면 합니다.</summary>
-            <p><span class="todo">실제 운영 방식에 맞게 답변을 적어 주세요 (예: 차량·복장 표시 여부, 작업 시간대 조정)</span></p>
-          </details>
-          <details>
-            <summary>급한데, 언제 올 수 있나요?</summary>
-            <p><span class="todo">실제 가능한 일정과 서비스 지역을 적어 주세요</span></p>
-          </details>
-          <details>
-            <summary>견적을 받은 뒤 금액이 더 늘어나지는 않나요?</summary>
-            <p><span class="todo">추가 비용 정책을 적어 주세요</span></p>
-          </details>
+        <div class="router">
+          <article class="router__card reveal">
+            <p class="router__label">특수청소 · 유품정리</p>
+            <h3 class="h3">가족의 집을<br>정리해야 하는 분</h3>
+            <p>처음 겪는 일입니다. 무엇을 물어야 할지 모르시는 게 당연합니다.</p>
+            <p><strong>설명하지 않으셔도 됩니다.<br>주소와 상황만 알려 주세요.</strong></p>
+            <div class="router__links">
+              <a class="btn btn--blue" href="special-cleaning.html">특수청소 알아보기</a>
+              <a class="btn btn--line" href="estate-cleanup.html">유품정리 알아보기</a>
+            </div>
+          </article>
+          <article class="router__card reveal">
+            <p class="router__label">상가청소 · 폐기물처리</p>
+            <h3 class="h3">매장과 건물을<br>관리하는 사장님</h3>
+            <p>개업일, 명도일, 영업시간. 사장님의 일정이 저희 작업 일정입니다.</p>
+            <p><strong>청소와 폐기물 반출을<br>한 번에 끝냅니다.</strong></p>
+            <div class="router__links">
+              <a class="btn btn--blue" href="commercial-cleaning.html">상가청소 알아보기</a>
+              <a class="btn btn--line" href="waste-disposal.html">폐기물처리 알아보기</a>
+            </div>
+          </article>
+          <article class="router__card reveal">
+            <p class="router__label">소독 · 방역</p>
+            <h3 class="h3">시설과 기관의<br>담당자</h3>
+            <p>한 번으로 끝나는 문제인지, 관리가 필요한 문제인지부터 알려드립니다.</p>
+            <p><strong>필요 없는 정기 계약은<br>권하지 않습니다.</strong></p>
+            <div class="router__links">
+              <a class="btn btn--blue" href="disinfection.html">소독 · 방역 알아보기</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- 7. CTA -->
+    <!-- 8. 의외의 정책을 양심으로 설명한다 -->
+    <section class="section section--dark" id="why">
+      <div class="wrap why reveal">
+        <h2 class="h-serif h2">왜 전화로 바로<br>금액을 확정해 주지 않나요?</h2>
+        <p>전화로 금액부터 부르는 곳이 있습니다. 듣기에는 편합니다.</p>
+        <p>하지만 현장은 다릅니다.<br>같은 평수라도 오염이 어디까지 스몄는지, 치울 양이 얼마인지에 따라 작업이 달라집니다.</p>
+        <p>그래서 전화로는 대략의 범위만 말씀드립니다.</p>
+        <p><strong>싸게 부르고 현장에서 올리는 것보다<br>보고 나서 정확히 말씀드리는 게 양심적이기 때문입니다.</strong></p>
+        <a class="btn btn--ghost" href="special-cleaning.html#cost">비용이 정해지는 기준 알아보기</a>
+      </div>
+    </section>
+
+    <!-- 9. 대표 원칙: 아무나 받지 않는다는 태도로 신뢰를 만든다 -->
+    <section class="section" id="philosophy">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <h2 class="h-serif h2">두다종합환경 <em class="point">대표 원칙</em></h2>
+        </div>
+        <ol class="philo">
+          <li class="reveal">
+            <b>첫째</b>
+            <h3 class="h3">현장을 보지 않고 금액을 확정하지 않습니다.</h3>
+            <p>견적과 청구가 달라지는 일을 만들지 않기 위해서입니다.</p>
+          </li>
+          <li class="reveal">
+            <b>둘째</b>
+            <h3 class="h3">필요 없는 작업은 권하지 않습니다.</h3>
+            <p>소독이 필요 없으면 필요 없다고 말씀드립니다. 직접 하셔도 되는 일은 직접 하시라고 말씀드립니다.</p>
+          </li>
+          <li class="reveal">
+            <b>셋째</b>
+            <h3 class="h3">책임질 수 없는 현장은 받지 않습니다.</h3>
+            <p>끝까지 해낼 수 없는 일을 맡으면 고객님도 손해, 저희도 손해이기 때문입니다.</p>
+          </li>
+        </ol>
+        <div class="wall wall--reviews">
+          <div class="slot reveal" data-img="images/review1.jpg" data-alt="고객 후기 1"><span class="slot__label">후기 캡처<br>images/review1.jpg</span></div>
+          <div class="slot reveal" data-img="images/review2.jpg" data-alt="고객 후기 2"><span class="slot__label">후기 캡처<br>images/review2.jpg</span></div>
+          <div class="slot reveal" data-img="images/review3.jpg" data-alt="고객 후기 3"><span class="slot__label">후기 캡처<br>images/review3.jpg</span></div>
+          <div class="slot reveal" data-img="images/review4.jpg" data-alt="고객 후기 4"><span class="slot__label">후기 캡처<br>images/review4.jpg</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. 부담 없는 첫걸음: 아직 망설이는 사람에게 가장 작은 행동을 권한다 -->
+    <section class="section section--white" id="consult">
+      <div class="wrap">
+        <div class="trial reveal">
+          <div>
+            <h2 class="h-serif h2">아직도 망설여진다면<br><em class="point">전화 상담</em>만 먼저 받아 보세요</h2>
+            <p class="lead">상담했다고 맡기셔야 하는 건 아닙니다.<br><strong>듣고 결정하셔도 늦지 않습니다.</strong></p>
+            <div class="btn-row">
+              <a class="btn btn--blue" href="#contact" data-phone>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span>전화 상담 <span data-phone-text></span></span>
+              </a>
+            </div>
+          </div>
+          <ul class="trial__list">
+            <li><b>01</b>어떤 작업이 필요한지</li>
+            <li><b>02</b>대략 얼마가 드는지</li>
+            <li><b>03</b>며칠이 걸리는지</li>
+            <li><b>04</b>직접 하셔도 되는 부분은 무엇인지</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. 서비스 고르기 -->
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="section-head section-head--center reveal">
+          <h2 class="h-serif h2">어떤 서비스가 필요하세요?</h2>
+        </div>
+        <div class="picker">
+          <a class="picker__card reveal" href="special-cleaning.html"><h3 class="h3">특수청소</h3><p>설명하기 어려운 현장<br><strong>오염 제거부터 냄새까지 끝냅니다.</strong></p></a>
+          <a class="picker__card reveal" href="estate-cleanup.html"><h3 class="h3">유품정리</h3><p>남길 것을 먼저 찾습니다.<br><strong>그다음에 비웁니다.</strong></p></a>
+          <a class="picker__card reveal" href="commercial-cleaning.html"><h3 class="h3">상가청소</h3><p>영업은 멈추지 않게<br><strong>매장은 처음처럼.</strong></p></a>
+          <a class="picker__card reveal" href="waste-disposal.html"><h3 class="h3">폐기물처리</h3><p>양이 많아도, 섞여 있어도<br><strong>한 번에 치웁니다.</strong></p></a>
+          <a class="picker__card reveal" href="disinfection.html"><h3 class="h3">소독 · 방역</h3><p>약을 많이 뿌리는 게 아니라<br><strong>원인을 없앱니다.</strong></p></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. 역발상 마무리: 끝까지 재촉하지 않는다 -->
     <section class="cta" id="contact">
       <div class="wrap">
-        <p class="eyebrow">상담 문의</p>
-        <h2 class="h-serif h2">혼자 고민하지 마시고,<br>지금 상황부터 말씀해 주세요.</h2>
-        <p class="lead">상담만 받으셔도 괜찮습니다. 무엇을 해야 하는지 아는 것만으로도 한결 가벼워집니다.</p>
+        <h2 class="h-serif h2">아직 전화하지 않으셔도 됩니다.</h2>
+        <p class="lead">각 서비스 페이지에서 어떻게 작업하는지,<br>비용이 무엇으로 정해지는지 먼저 확인하세요.</p>
+        <p class="lead"><strong>맡길 만하다고 느끼셨다면<br>그때 상황을 들려주세요.</strong></p>
         <a class="cta__phone" href="#contact" data-phone data-phone-text></a>
-        <div class="btn-row">
-          <a class="btn btn--call" href="#contact" data-phone>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            지금 전화하기
-          </a>
+        <p class="call-note"><span class="todo">상담 가능 시간 · 서비스 지역 입력</span></p>
+      </div>
+    </section>
+
+    <!-- 13. Q&A: 남은 반박을 짧게 끊어 답한다 -->
+    <section class="section section--white" id="faq">
+      <div class="wrap split">
+        <div class="section-head split__head reveal">
+          <h2 class="h-serif h2">Q&amp;A</h2>
+          <p class="lead">전화하기 전에 가장 많이 물으시는 것들입니다.</p>
         </div>
-        <p class="call-note"><span class="todo">상담 가능 시간 입력</span></p>
+        <div class="faq reveal">
+          <details>
+            <summary>견적 받은 뒤에 금액이 늘어나는 건 아닌가요?</summary>
+            <p>현장을 직접 보고 정한 금액입니다. 그래서 보지 않고 확정하지 않습니다. <span class="todo">추가 비용 정책을 적어 주세요</span></p>
+          </details>
+          <details>
+            <summary>작은 원룸도 맡길 수 있나요?</summary>
+            <p><span class="todo">실제로 받는 최소 규모를 적어 주세요 (예: 작업 현장 대부분이 원룸·소형 평수입니다.)</span></p>
+          </details>
+          <details>
+            <summary>비용이 부담됩니다.</summary>
+            <p>부담되시는 게 당연합니다. 그래서 무엇에 얼마가 드는지 항목별로 설명드립니다. 직접 하셔도 되는 부분은 직접 하시라고 말씀드립니다.<br><strong>다시 불러야 하는 청소와 한 번에 끝나는 청소, 어느 쪽이 덜 드는 일일까요?</strong></p>
+          </details>
+          <details>
+            <summary>특수청소인지 일반 청소인지 모르겠어요.</summary>
+            <p>모르셔도 됩니다. 상황을 들으면 저희가 구분해 드립니다.<br><strong>일반 청소로 충분하면 충분하다고 말씀드리고 있습니다.</strong></p>
+          </details>
+          <details>
+            <summary>아무 현장이나 다 받나요?</summary>
+            <p><strong>책임질 수 없는 현장은 받지 않습니다.</strong> <span class="todo">받지 않는 작업이나 지역이 있다면 적어 주세요</span></p>
+          </details>
+        </div>
       </div>
     </section>
   </main>
