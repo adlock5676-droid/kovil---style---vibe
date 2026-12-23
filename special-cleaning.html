@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -19,10 +19,11 @@
     <div class="wrap header__in">
       <a class="logo" href="index.html" aria-label="두다종합환경 홈">두다<span>종합환경</span></a>
       <nav class="nav" id="nav" aria-label="주요 메뉴">
-        <a href="index.html#services">서비스</a>
+        <a href="index.html#services">전체 서비스</a>
         <a href="special-cleaning.html" aria-current="page">특수청소</a>
         <a href="#method">작업 방식</a>
         <a href="#proof">현장 기록</a>
+        <a href="#cost">비용</a>
         <a href="#faq">자주 묻는 질문</a>
       </nav>
       <a class="header__call" href="#contact" data-phone>
@@ -36,7 +37,7 @@
   </header>
 
   <main id="main">
-    <!-- ① 후킹: 설명하기 어렵다는 가장 큰 부담부터 덜어 준다 -->
+    <!-- ① 후킹 -->
     <section class="hero hero--sub">
       <div class="hero__media" data-img="images/special-hero.jpg"></div>
       <div class="wrap">
@@ -55,14 +56,14 @@
       </div>
     </section>
 
-    <!-- ② 공감: "내 경우도 해당되나?" -->
+    <!-- ② 공감: 내 경우도 해당되는지 -->
     <section class="section" id="cases">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="eyebrow">이런 상황에 연락 주십니다</p>
+      <div class="wrap split">
+        <div class="section-head split__head reveal">
+          <p class="eyebrow">이런 때 연락 주십니다</p>
           <h2 class="h-serif h2">흔한 일은 아니지만,<br>누구에게나 생길 수 있는 일입니다.</h2>
         </div>
-        <ul class="rows">
+        <ul class="rows rows--stack">
           <li class="reveal"><h3 class="h3">고독사 · 사고 현장</h3><p>가족이나 세입자가 홀로 돌아가신 뒤 시간이 지나 발견된 현장입니다. 오염된 부분을 제거하고 소독과 탈취까지 마쳐, 다시 들어갈 수 있는 상태로 되돌립니다.</p></li>
           <li class="reveal"><h3 class="h3">쓰레기가 쌓인 집</h3><p>여러 사정으로 오랫동안 치우지 못한 집입니다. 필요한 물건을 가려낸 뒤 나머지를 반출하고, 바닥과 벽에 밴 오염까지 정리합니다.</p></li>
           <li class="reveal"><h3 class="h3">오래 방치된 빈집 · 공실</h3><p>곰팡이와 악취, 해충이 생긴 공간입니다. 원인이 되는 것부터 걷어 내고 다시 쓸 수 있게 만듭니다.</p></li>
@@ -74,7 +75,10 @@
     <!-- ③ 스토리: 이 일을 대하는 태도 -->
     <section class="section section--dark" id="story">
       <div class="wrap">
-        <div class="story">
+        <div class="story story--flip">
+          <div class="slot slot--tall reveal" data-img="images/special-work.jpg" data-alt="보호 장비를 갖추고 작업 중인 모습">
+            <span class="slot__label">보호 장비를 갖추고 작업 중인 모습 사진<br>images/special-work.jpg</span>
+          </div>
           <div class="story__text reveal">
             <p class="eyebrow">이 일을 대하는 마음</p>
             <h2 class="h-serif h2">현장에는 늘<br>누군가의 사정이 있습니다.</h2>
@@ -82,14 +86,11 @@
             <p>그래서 판단하지 않고, 서두르지 않고, 남길 것을 먼저 여쭙니다. 사진 한 장, 통장 하나가 누군가에게는 전부일 수 있기 때문입니다.</p>
             <p><span class="todo">기억에 남는 실제 현장 이야기를 3~4문장으로 넣어 주세요 (고객 동의 필요)</span></p>
           </div>
-          <div class="slot slot--tall reveal" data-img="images/special-work.jpg" data-alt="보호 장비를 갖추고 작업 중인 모습">
-            <span class="slot__label">작업 중인 모습 사진<br>images/special-work.jpg</span>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- ④ 가치 입증 1: 방법 — 왜 일반 청소와 다른가 -->
+    <!-- ④ 가치 입증 1: 방법 -->
     <section class="section section--white" id="method">
       <div class="wrap">
         <div class="section-head reveal">
@@ -103,14 +104,14 @@
           <li class="reveal"><h3 class="h3">소독 · 탈취</h3><p>남은 균과 냄새 입자를 공간 전체에 걸쳐 처리합니다.</p></li>
           <li class="reveal"><h3 class="h3">확인 · 인계</h3><p>작업 전후 사진과 함께 결과를 확인하고 마칩니다.</p></li>
         </ol>
-        <p class="call-note" style="color:var(--muted);margin-top:32px"><span class="todo">실제 사용하는 장비·약품·공법이 있다면 각 단계에 구체적으로 적어 주세요. 구체적일수록 신뢰가 올라갑니다.</span></p>
+        <p class="note"><span class="todo">실제 사용하는 장비·약품·공법이 있다면 각 단계에 구체적으로 적어 주세요</span></p>
       </div>
     </section>
 
     <!-- ④ 가치 입증 2: 기록 -->
     <section class="section" id="proof">
       <div class="wrap">
-        <div class="section-head reveal">
+        <div class="section-head section-head--center reveal">
           <p class="eyebrow">현장 기록</p>
           <h2 class="h-serif h2">같은 공간의 전과 후</h2>
           <p class="lead">고객 동의를 받은 현장만 공개하며, 위치를 알 수 있는 부분은 가립니다.</p>
@@ -132,7 +133,7 @@
             <figcaption><span class="todo">현장 설명</span></figcaption>
           </figure>
         </div>
-        <div class="reviews" style="margin-top:clamp(40px,6vw,64px)">
+        <div class="reviews">
           <figure class="review reveal"><blockquote><span class="todo">특수청소 고객 후기를 넣어 주세요</span></blockquote><cite><span class="todo">지역 · 고객 표기</span></cite></figure>
           <figure class="review reveal"><blockquote><span class="todo">특수청소 고객 후기를 넣어 주세요</span></blockquote><cite><span class="todo">지역 · 고객 표기</span></cite></figure>
           <figure class="review reveal"><blockquote><span class="todo">특수청소 고객 후기를 넣어 주세요</span></blockquote><cite><span class="todo">지역 · 고객 표기</span></cite></figure>
@@ -140,28 +141,29 @@
       </div>
     </section>
 
-    <!-- ④ 가치 입증 3: 비용의 근거 — 가장 큰 불안을 먼저 꺼낸다 -->
-    <section class="section section--white" id="cost">
+    <!-- ④ 가치 입증 3: 비용의 근거 -->
+    <section class="section section--tint" id="cost">
       <div class="wrap">
         <div class="section-head reveal">
           <p class="eyebrow">비용</p>
           <h2 class="h-serif h2">비용은 이 세 가지로 정해집니다.</h2>
-          <p class="lead">현장을 보지 않고 금액을 단정하지 않습니다. 대신 무엇이 금액을 결정하는지 먼저 알려드립니다.</p>
+          <p class="lead">현장을 확인하지 않고 금액을 단정하지 않습니다. 대신 무엇이 금액을 정하는지 먼저 알려드립니다.</p>
         </div>
-        <ul class="rows">
-          <li class="reveal"><h3 class="h3">공간의 크기와 구조</h3><p>면적, 방의 수, 엘리베이터 유무처럼 작업 인원과 시간에 영향을 주는 조건입니다.</p></li>
-          <li class="reveal"><h3 class="h3">오염의 정도</h3><p>오염이 표면에 머물렀는지, 바닥재나 벽 안쪽까지 스며들었는지에 따라 작업 범위가 달라집니다.</p></li>
-          <li class="reveal"><h3 class="h3">치워야 할 양</h3><p>반출하고 처리해야 하는 물건과 폐기물의 양입니다.</p></li>
-        </ul>
+        <ol class="factors">
+          <li class="factor reveal"><h3 class="h3">공간의 크기와 구조</h3><p>면적, 방의 수, 엘리베이터 유무처럼 작업 인원과 시간에 영향을 주는 조건입니다.</p></li>
+          <li class="factor reveal"><h3 class="h3">오염의 정도</h3><p>오염이 표면에 머물렀는지, 바닥재나 벽 안쪽까지 스며들었는지에 따라 작업 범위가 달라집니다.</p></li>
+          <li class="factor reveal"><h3 class="h3">치워야 할 양</h3><p>반출하고 처리해야 하는 물건과 폐기물의 양입니다.</p></li>
+        </ol>
       </div>
     </section>
 
     <!-- 마지막 망설임 해소 -->
-    <section class="section" id="faq">
-      <div class="wrap">
-        <div class="section-head reveal">
+    <section class="section section--white" id="faq">
+      <div class="wrap split">
+        <div class="section-head split__head reveal">
           <p class="eyebrow">자주 묻는 질문</p>
-          <h2 class="h-serif h2">특수청소, 많이 물으시는 것들</h2>
+          <h2 class="h-serif h2">특수청소,<br>많이 물으시는 것들</h2>
+          <p class="lead">여기에 없는 질문은 전화로 편하게 물어보세요.</p>
         </div>
         <div class="faq reveal">
           <details>
