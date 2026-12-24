@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>여긴 뭐하는 곳? | 두다종합환경</title>
-  <meta name="description" content="두다종합환경이 어떤 곳인지, 왜 이 일을 하는지 먼저 확인하세요. 맡기지 않으셔도 좋습니다.">
+  <meta name="description" content="청소업체 고민 중이시라면, 두다종합환경이 어떤 곳인지 다섯 가지만 먼저 확인하세요.">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
 
-  <header class="header">
+  <header class="header is-solid" data-solid>
     <div class="wrap header__in">
       <a class="logo" href="index.html" aria-label="두다종합환경 홈"><span class="logo__word">DUDA</span><span class="logo__sub">두다종합환경</span></a>
       <nav class="nav" id="nav" aria-label="주요 메뉴">
@@ -38,115 +38,217 @@
   </header>
 
   <main id="main">
-    <!-- 1. 자주 듣는 질문으로 시작한다 -->
-    <section class="hero hero--sub hero--center">
-      <div class="hero__media" data-img="images/about-hero.jpg"></div>
+    <!-- 1. 후킹 -->
+    <section class="banner">
       <div class="wrap">
-        <div class="hero__copy">
-          <p class="crumb"><a href="index.html">홈</a> / 여긴 뭐하는 곳?</p>
-          <h1 class="h-serif h1">“그런 일을 왜 하세요?”<br>이런 질문을 듣곤 합니다.</h1>
-          <p class="hero__sub"><a href="#story">이유가 궁금하시다면</a></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. 대표도 한때 고객이었다는 공감 -->
-    <section class="section section--white" id="story">
-      <div class="wrap">
-        <div class="story">
-          <div class="story__text reveal">
-            <h2 class="h-serif h2">청소 업체를 찾는 분들의 마음을<br><em class="point">너무 잘 압니다.</em></h2>
-            <p class="lead">어디에 맡겨야 할지 모르겠고,<br>부르는 값이 맞는지도 모르겠고,<br>끝나고 나서야 후회하게 될까 봐 걱정되는 마음.</p>
-            <p><strong>저희도 그 자리에 있었기 때문입니다.</strong></p>
-            <p><span class="todo">대표가 고객 입장이었던 경험이나 이 일을 처음 접한 계기를 2~3문장으로 적어 주세요</span></p>
+        <div class="banner__card">
+          <div class="banner__media">
+            <video autoplay muted loop playsinline preload="metadata" poster="images/hero-poster.jpg" aria-hidden="true" tabindex="-1">
+              <source src="images/hero.mp4" type="video/mp4">
+            </video>
           </div>
-          <div class="slot slot--tall reveal" data-img="images/about-ceo.jpg" data-alt="두다종합환경 대표">
-            <span class="slot__label">대표 사진<br>images/about-ceo.jpg</span>
+          <div class="banner__copy">
+            <p class="banner__label"><span>전화하기 전에 읽는 글</span></p>
+            <h1 class="banner__title">청소업체 불러놓고<br><em>후회한 적 있으신가요?</em></h1>
+            <div class="banner__foot">
+              <p class="banner__sub">맡겨도 되는 곳인지 <a href="#summary">3분이면 확인하실 수 있습니다. <span aria-hidden="true">↓</span></a></p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. 시작한 이유: 불만에서 나온 다짐 한 줄 -->
-    <section class="section section--dark" id="origin">
-      <div class="wrap why reveal">
-        <h2 class="h-serif h2">그래서 이런 회사를<br>만들기로 했습니다.</h2>
-        <p><span class="todo">그때 겪은 문제를 적어 주세요 (예: 전화로 들은 금액과 현장에서 청구된 금액이 달랐습니다.)</span></p>
-        <p><span class="todo">그때 든 생각을 적어 주세요 (예: 치운 줄 알았는데 일주일 뒤 냄새가 다시 올라왔습니다.)</span></p>
-        <p><strong><span class="todo">다짐 한 줄 (예: “견적과 청구가 같은 회사를 만들자.”)</span></strong></p>
+    <!-- 3분 요약: 이 페이지에서 확인할 다섯 가지 -->
+    <section class="section section--flow summary" id="summary">
+      <div class="wrap">
+        <div class="section-head section-head--center reveal">
+          <p class="point-label">3분 요약</p>
+          <h2 class="h-serif h2">청소업체 고민 중이시라면,<br><em class="point">이 다섯 가지</em>만 확인하세요.</h2>
+        </div>
+        <ol class="toc reveal">
+          <li><a href="#services"><b>01</b><span>저희는 이런 업체입니다.</span></a></li>
+          <li><a href="#clients"><b>02</b><span>이미 많은 분들이 저희와 함께하고 있습니다.</span></a></li>
+          <li><a href="#process"><b>03</b><span>이렇게 많은 곳들은 왜 저희와 함께할까요?</span></a></li>
+          <li><a href="#reviews"><b>04</b><span>실제 고객님들의 소중한 내돈내산 후기입니다.</span></a></li>
+          <li><a href="#promise"><b>05</b><span>두다의 약속</span></a></li>
+        </ol>
+        <p class="bridge reveal">하나씩, <strong>차례대로 보여드리겠습니다.</strong></p>
       </div>
     </section>
 
-    <!-- 4. 걸어온 길 -->
-    <section class="section" id="history">
-      <div class="wrap split">
-        <div class="section-head split__head reveal">
-          <h2 class="h-serif h2">두다종합환경이<br>걸어온 길</h2>
-          <p class="lead">하루아침에 만들어진 회사가 아닙니다.</p>
+    <!-- 서비스 범위 -->
+    <section class="section section--flow section--gray" id="services">
+      <div class="wrap">
+        <div class="winhead reveal">
+          <div class="winhead__stage">
+            <div class="winhead__band" aria-hidden="true">
+              <img src="images/intro-left.jpg" alt="" loading="lazy" decoding="async" style="object-position:22% 45%">
+              <img src="images/intro-right.jpg" alt="" loading="lazy" decoding="async" style="object-position:78% 40%">
+            </div>
+            <figure class="win">
+              <div class="win__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <img src="images/intro-main.jpg" alt="창틀을 닦고 있는 두다종합환경 작업자" loading="lazy" decoding="async" width="1400" height="832">
+            </figure>
+          </div>
+          <div class="note">
+            <span class="note__x" aria-hidden="true"></span>
+            <h2 class="note__label"><small>01</small>저희는 이런 업체입니다.</h2>
+            <div class="note__story">
+              <p>청소를 맡기는 일은 생각보다 어렵습니다.<br>얼마가 들지, 어디까지 해 줄지, 기대보다 걱정이 앞서기 때문입니다.<br>믿고 맡길 곳이 많지 않았다는 뜻이기에, 같은 일을 하는 사람으로서 책임을 느꼈습니다.</p>
+              <p><em>‘나부터 한발 앞서 제대로 하면,<br>언젠가는 걱정보다 기대가 앞서는 날이 오지 않을까.’</em><br>그런 마음으로 두다를 만들었습니다.</p>
+              <p><strong>믿고 맡겨 주세요.<br>두다가 그 좋은 믿음의 시작이 되겠습니다.</strong></p>
+              <p class="note__end">두다종합환경 드림</p>
+            </div>
+          </div>
         </div>
-        <ol class="timeline reveal">
-          <li><b><span class="todo">연도</span></b><p><span class="todo">시작 (예: 직원 2명으로 특수청소를 시작했습니다.)</span></p></li>
-          <li><b><span class="todo">연도</span></b><p><span class="todo">확장 (예: 폐기물 수집·운반 허가를 받았습니다.)</span></p></li>
-          <li><b><span class="todo">연도</span></b><p><span class="todo">확장 (예: 소독·방역, 상가청소로 넓혔습니다.)</span></p></li>
-          <li><b>지금</b><p><span class="todo">현재 규모 (예: 직원 00명, 차량 0대, 누적 현장 000곳)</span></p></li>
+      </div>
+      <div class="wrap"><p class="bridge reveal">그럼 이 일을,<br><strong>누가 저희에게 맡겼을까요?</strong></p></div>
+    </section>
+
+    <!-- 2. 가치 입증 ①: 누가 믿고 맡겼는가 -->
+    <section class="section section--flow" id="clients">
+      <div class="wrap">
+        <div class="plainhead reveal">
+          <h2><small>02</small>이미 많은 분들이<br><em>저희와 함께하고 있습니다</em></h2>
+          <p>지금까지 300곳 이상의 기업·기관 현장에서 함께 일해 왔습니다.</p>
+        </div>
+      </div>
+      <div class="marquee" aria-label="함께 일한 기업과 기관">
+        <ul class="marquee__track">
+          <li class="logo-item"><img src="images/logos/Gwangju_City_logo.png" alt="광주광역시" loading="lazy" decoding="async"></li>
+          <li class="logo-item"><img src="images/logos/Starbucks_logo.png" alt="스타벅스" loading="lazy" decoding="async"></li>
+          <li class="logo-item"><img src="images/logos/KEPCO_logo.png" alt="한국전력공사" loading="lazy" decoding="async"></li>
+          <li class="logo-item"><img src="images/logos/Shinsegae_logo.png" alt="신세계" loading="lazy" decoding="async"></li>
+          <li class="logo-item"><img src="images/logos/logo.png" alt="전남대학교" loading="lazy" decoding="async"></li>
+          <li class="logo-item"><img src="images/logos/SK_telecom_logo.png" alt="SK텔레콤" loading="lazy" decoding="async"></li>
+          <li class="logo-item"><img src="images/logos/EDIYA_COFFEE_logo.png" alt="이디야커피" loading="lazy" decoding="async"></li>
+          <li class="logo-item"><img src="images/logos/Gwangju_Education_logo.png" alt="광주광역시교육청" loading="lazy" decoding="async"></li>
+          <li class="logo-item"><img src="images/logos/BBQ_gold_logo.png" alt="BBQ" loading="lazy" decoding="async"></li>
+          <li class="logo-item"><img src="images/logos/Homeplus_logo.png" alt="홈플러스" loading="lazy" decoding="async"></li>
+          <li class="logo-item"><img src="images/logos/KRC_logo.png" alt="한국농어촌공사" loading="lazy" decoding="async"></li>
+        </ul>
+        <ul class="marquee__track marquee__track--reverse">
+          <li class="logo-item"><img src="images/logos/MOEL_logo.png" alt="고용노동부" loading="lazy" decoding="async"></li>
+          <li class="logo-item"><img src="images/logos/Hyundai_logo.png" alt="현대" loading="lazy" decoding="async"></li>
+          <li class="logo-item"><img src="images/logos/Chosun_University_logo.png" alt="조선대학교" loading="lazy" decoding="async"></li>
+          <li class="logo-item"><img src="images/logos/Twosome_Place_logo.png" alt="투썸플레이스" loading="lazy" decoding="async"></li>
+          <li class="logo-item"><img src="images/logos/Hansot_logo.png" alt="한솥" loading="lazy" decoding="async"></li>
+          <li class="logo-item"><img src="images/logos/Paiks_Coffee_logo.png" alt="빽다방" loading="lazy" decoding="async"></li>
+          <li class="logo-item"><img src="images/logos/Compose_Coffee_logo.png" alt="컴포즈커피" loading="lazy" decoding="async"></li>
+          <li class="logo-item"><img src="images/logos/BHC_Chicken_logo.png" alt="bhc" loading="lazy" decoding="async"></li>
+          <li class="logo-item"><img src="images/logos/Gwangju_Eye_Clinic_logo.png" alt="광주 안과" loading="lazy" decoding="async"></li>
+          <li class="logo-item"><img src="images/logos/YumYum_Chicken_logo.png" alt="YumYum 치킨" loading="lazy" decoding="async"></li>
+        </ul>
+      </div>
+      <div class="wrap">
+        <p class="caption reveal">한 번 맡긴 곳은 <strong>다시 두다종합환경을 찾습니다.</strong></p>
+      </div>
+      <div class="wrap"><p class="bridge reveal">한 번으로 끝나지 않은 데에는<br><strong>이유가 있습니다.</strong></p></div>
+    </section>
+
+    <!-- 03. 왜 함께하는가: 여섯 단계 -->
+    <section class="section section--flow" id="process">
+      <div class="wrap">
+        <div class="plainhead reveal">
+          <h2><small>03</small>이렇게 많은 곳들은<br><em>왜 저희와 함께할까요?</em></h2>
+          <p>상담부터 3일 이내 A/S까지, 정해진 여섯 단계를 건너뛰지 않습니다.</p>
+        </div>
+        <ol class="flow6 reveal">
+          <li><b>STEP 1</b><h3>상담</h3><p>전화로 현장 상황을 먼저 듣습니다.</p></li>
+          <li><b>STEP 2</b><h3>견적 방문</h3><p>현장을 직접 보고 확인합니다.</p></li>
+          <li><b>STEP 3</b><h3>확정 견적 안내</h3><p>작업 전에 금액을 확정해 알려드립니다.</p></li>
+          <li><b>STEP 4</b><h3>작업</h3><p>정리와 반출을 진행합니다.</p></li>
+          <li><b>STEP 5</b><h3>청소</h3><p>비운 자리를 청소로 마무리합니다.</p></li>
+          <li><b>STEP 6</b><h3>3일 이내 A/S</h3><p>작업 후 3일 안에 말씀해 주시면 다시 봐 드립니다.</p></li>
         </ol>
       </div>
+      <div class="wrap"><p class="bridge reveal">저희 말만 들으실 필요는 없습니다.<br><strong>맡겨 보신 분들의 말을 들어 보세요.</strong></p></div>
     </section>
 
-    <!-- 5. 사람과 장비 -->
-    <section class="section section--white" id="people">
+    <!-- 4. 후기: 고객이 보낸 그대로 -->
+    <section class="section section--flow rev" id="reviews">
       <div class="wrap">
-        <div class="section-head section-head--center reveal">
-          <h2 class="h-serif h2">현장에 가는 사람들입니다.</h2>
-          <p class="lead">상담한 사람이 현장을 책임집니다.</p>
+        <div class="plainhead plainhead--light reveal">
+          <h2><small>04</small>실제 고객님들의<br>소중한 ‘내돈내산’ 후기입니다</h2>
         </div>
-        <div class="wall">
-          <div class="slot reveal" data-img="images/about1.jpg" data-alt="작업팀"><span class="slot__label">작업팀 사진<br>images/about1.jpg</span></div>
-          <div class="slot reveal" data-img="images/about2.jpg" data-alt="작업 모습"><span class="slot__label">작업 모습<br>images/about2.jpg</span></div>
-          <div class="slot reveal" data-img="images/about3.jpg" data-alt="장비"><span class="slot__label">장비<br>images/about3.jpg</span></div>
-          <div class="slot reveal" data-img="images/about4.jpg" data-alt="차량"><span class="slot__label">차량<br>images/about4.jpg</span></div>
+      </div>
+      <ul class="rcards" tabindex="0" aria-label="고객 후기 모음, 옆으로 넘겨 볼 수 있습니다">
+        <li class="rcard">
+          <p class="rcard__top"><span class="rcard__tag">상가청소</span></p>
+          <h3 class="rcard__title">개업 전날 맡겼는데 다음 날 바로 장사했어요</h3>
+          <div class="rcard__in">
+            <p class="rcard__who"><i aria-hidden="true"></i><b>박 OO</b></p>
+            <p class="rcard__text">인수한 가게라 주방 상태가 정말 심각했거든요. 후드에 기름이 굳어 있어서 반쯤 포기하고 있었는데, 저녁에 오셔서 새벽까지 하고 가셨어요. 아침에 문 열었더니 바닥에 간판 불이 비치더라고요. 견적 받은 금액 그대로 결제했습니다.</p>
+            <p class="rcard__hash"><span>#상가청소</span><span>#개업 전 청소</span></p>
+          </div>
+        </li>
+        <li class="rcard">
+          <p class="rcard__top"><span class="rcard__tag">유품정리</span></p>
+          <h3 class="rcard__title">아버지 집 정리, 혼자서는 엄두가 안 났습니다</h3>
+          <div class="rcard__in">
+            <p class="rcard__who"><i aria-hidden="true"></i><b>김 OO</b></p>
+            <p class="rcard__text">어디서부터 손대야 할지 몰라 몇 달을 미뤘어요. 치우기 전에 통장이랑 사진부터 따로 챙겨서 상자에 담아 주셨는데, 그게 제일 고마웠습니다. 서랍 안쪽에서 나온 편지까지 찾아 주셨어요.</p>
+            <p class="rcard__hash"><span>#유품정리</span><span>#부모님 집 정리</span></p>
+          </div>
+        </li>
+        <li class="rcard">
+          <p class="rcard__top"><span class="rcard__tag">특수청소</span></p>
+          <h3 class="rcard__title">전화로 설명하기 어려웠는데 먼저 물어봐 주셨어요</h3>
+          <div class="rcard__in">
+            <p class="rcard__who"><i aria-hidden="true"></i><b>문 OO</b></p>
+            <p class="rcard__text">세입자가 나간 집 상태를 말로 꺼내기가 참 그랬어요. 그런데 이것저것 캐묻지 않고 필요한 것만 차분하게 확인하시더라고요. 와서 보고 금액 말씀해 주셨고, 냄새까지 빠져서 다음 세입자 바로 받았습니다.</p>
+            <p class="rcard__hash"><span>#특수청소</span><span>#임대인 후기</span></p>
+          </div>
+        </li>
+        <li class="rcard">
+          <p class="rcard__top"><span class="rcard__tag">폐기물처리</span></p>
+          <h3 class="rcard__title">가게 접으면서 나온 집기, 한 번에 다 빼 주셨어요</h3>
+          <div class="rcard__in">
+            <p class="rcard__who"><i aria-hidden="true"></i><b>이 OO</b></p>
+            <p class="rcard__text">냉장고에 테이블, 의자, 선반까지 양이 꽤 많았어요. 다른 데는 종류별로 따로 불러야 한다는데 여기는 한 번에 실어 가셨습니다. 빼고 난 자리 바닥까지 쓸어 주고 가셔서 명도 날 문제없이 넘겼어요.</p>
+            <p class="rcard__hash"><span>#폐기물처리</span><span>#폐업 정리</span></p>
+          </div>
+        </li>
+        <li class="rcard">
+          <p class="rcard__top"><span class="rcard__tag">소독 · 방역</span></p>
+          <h3 class="rcard__title">학원이라 약 냄새가 걱정이었는데 괜찮았어요</h3>
+          <div class="rcard__in">
+            <p class="rcard__who"><i aria-hidden="true"></i><b>백 OO</b></p>
+            <p class="rcard__text">아이들이 다니는 곳이라 독한 약을 쓰는 건 아닌지 여러 번 물어봤어요. 어디서 왜 생기는지부터 설명해 주시고, 수업 없는 주말에 맞춰 와 주셨습니다. 월요일에 문 열었을 때 냄새도 거의 없었어요.</p>
+            <p class="rcard__hash"><span>#소독 방역</span><span>#학원 방역</span></p>
+          </div>
+        </li>
+        <li class="rcard">
+          <p class="rcard__top"><span class="rcard__tag">상가청소</span></p>
+          <h3 class="rcard__title">사무실 정기 청소, 사람이 바뀌어도 똑같이 해 주세요</h3>
+          <div class="rcard__in">
+            <p class="rcard__who"><i aria-hidden="true"></i><b>성 OO</b></p>
+            <p class="rcard__text">전에 쓰던 곳은 오는 분에 따라 편차가 컸거든요. 여기는 누가 와도 창틀이랑 책상 밑까지 같은 순서로 하고 가세요. 빠진 데 있으면 말하라고 먼저 연락 주시는 것도 좋았습니다.</p>
+            <p class="rcard__hash"><span>#정기 청소</span><span>#사무실 청소</span></p>
+          </div>
+        </li>
+      </ul>
+      <div class="wrap"><p class="rev__sample"><span class="todo">위 여섯 개는 화면 확인용으로 지어낸 예시 문구입니다. 공개 전에 실제 고객 후기로 바꿔 주세요.</span></p><p class="rev__hint">옆으로 넘겨 보세요 <span aria-hidden="true">→</span></p></div>
+    </section>
+    <div class="section--flow bridge-wrap"><div class="wrap"><p class="bridge reveal">그래도 전화하려니<br><strong>마음에 걸리는 게 있으실 겁니다.</strong></p></div></div>
+
+    <!-- 5. 반박 제거: 전화 직전의 걱정 네 가지 -->
+    <section class="section section--flow vowsec" id="promise">
+      <div class="vow reveal">
+        <div class="vow__in">
+          <p class="vow__no">전화하기 전, 마지막 걱정</p>
+          <h2>견적서 금액이 곧<br><em>청구 금액</em>입니다.</h2>
+          <p class="vow__quote">금액이 달라져야 할 때는 작업 전에 먼저 말씀드리고,<br>동의하실 때만 진행합니다.</p>
+          <p class="vow__logo" aria-hidden="true"><span class="logo__word">DUDA</span><span class="logo__sub">두다종합환경</span></p>
         </div>
       </div>
     </section>
 
-    <!-- 6. 역발상 마무리 + 맡기지 않아도 가져갈 수 있는 것 -->
-    <section class="section" id="checklist">
+    <!-- 역발상 마무리 -->
+    <section class="cta cta--photo" id="contact">
       <div class="wrap">
-        <div class="section-head section-head--center reveal">
-          <h2 class="h-serif h2">이곳에 맡기지 않으셔도 좋습니다.</h2>
-          <p class="lead">대신 어디에 맡기시든,<br><strong>이 다섯 가지는 꼭 확인하세요.</strong></p>
-        </div>
-        <ol class="checklist">
-          <li class="reveal"><h3 class="h3">현장을 보고 견적을 내는가</h3><p>보지 않고 부른 금액은 현장에서 달라집니다.</p></li>
-          <li class="reveal"><h3 class="h3">견적서에 항목이 나뉘어 있는가</h3><p>인건비, 폐기물 처리비, 약품비. 합계만 적힌 견적은 비교할 수 없습니다.</p></li>
-          <li class="reveal"><h3 class="h3">추가 비용이 생기는 조건을 미리 말해 주는가</h3><p>말해 주지 않는 곳은 끝나고 말합니다.</p></li>
-          <li class="reveal"><h3 class="h3">필요한 허가와 신고를 갖췄는가</h3><p>폐기물 운반과 소독은 허가·신고가 필요한 일입니다. 번호를 물어보세요.</p></li>
-          <li class="reveal"><h3 class="h3">작업 전후 사진을 남겨 주는가</h3><p>현장에 계시지 않아도 무엇을 했는지 확인할 수 있어야 합니다.</p></li>
-        </ol>
-        <p class="caption reveal">다섯 가지를 물었을 때 머뭇거리는 곳이라면, 다른 곳을 알아보세요.</p>
-      </div>
-    </section>
-
-    <!-- 7. 서비스로 이어 주기 -->
-    <section class="section section--white" id="services">
-      <div class="wrap">
-        <div class="section-head section-head--center reveal">
-          <h2 class="h-serif h2">어떤 서비스가 필요하세요?</h2>
-        </div>
-        <div class="picker">
-          <a class="picker__card reveal" href="special-cleaning.html"><h3 class="h3">특수청소</h3><p>설명하기 어려운 현장<br><strong>오염 제거부터 냄새까지 끝냅니다.</strong></p></a>
-          <a class="picker__card reveal" href="estate-cleanup.html"><h3 class="h3">유품정리</h3><p>남길 것을 먼저 찾습니다.<br><strong>그다음에 비웁니다.</strong></p></a>
-          <a class="picker__card reveal" href="commercial-cleaning.html"><h3 class="h3">상가청소</h3><p>영업은 멈추지 않게<br><strong>매장은 처음처럼.</strong></p></a>
-          <a class="picker__card reveal" href="waste-disposal.html"><h3 class="h3">폐기물처리</h3><p>양이 많아도, 섞여 있어도<br><strong>한 번에 치웁니다.</strong></p></a>
-          <a class="picker__card reveal" href="disinfection.html"><h3 class="h3">소독 · 방역</h3><p>약을 많이 뿌리는 게 아니라<br><strong>원인을 없앱니다.</strong></p></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="cta" id="contact">
-      <div class="wrap">
-        <h2 class="h-serif h2">급할 것 없습니다.</h2>
-        <p class="lead">충분히 둘러보시고, 신중하게 판단해 주세요.</p>
+        <h2 class="h-serif h2">아직 전화하지 않으셔도 됩니다.</h2>
+        <p class="lead">각 서비스 페이지에서 어떻게 작업하는지,<br>비용이 무엇으로 정해지는지 먼저 확인하세요.</p>
         <p class="lead"><strong>맡길 만하다고 느끼셨다면<br>그때 상황을 들려주세요.</strong></p>
         <a class="cta__phone" href="#contact" data-phone data-phone-text></a>
         <p class="call-note">24시간 상담</p>
