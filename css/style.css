@@ -1078,3 +1078,9 @@ body { background: #fff; color: var(--ink); }
 .rev__sample { margin-top: 4px; text-align: center; font-size: 14px; }
 .rev .todo { background: #fff4e0; }
 .section--flow.vowsec { padding-bottom: 0; }
+
+/* 홈 마무리: 사진 바탕 */
+.cta.cta--photo { background: var(--navy-950) url("../images/intro-left.jpg") 30% 40% / cover no-repeat; }
+.cta.cta--photo::before { display: block; background: linear-gradient(180deg, rgba(8, 20, 38, 0.9), rgba(8, 20, 38, 0.8)); }
+.cta .call-note { color: var(--muted-on-dark); }
+.note__story .note__end { text-align: right; font-weight: 700; }
