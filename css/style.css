@@ -1208,7 +1208,7 @@ body { background: #fff; color: var(--ink); }
 @media (max-width: 560px) { .ncard { aspect-ratio: 4 / 5; } }
 
 /* 카드뉴스 자동 흐름: 스크립트가 켜지면 스냅과 스크롤바를 끕니다 */
-.ncards.is-auto { scroll-snap-type: none; scrollbar-width: none; padding-bottom: 4px; }
+.ncards.is-auto { scroll-snap-type: none; scrollbar-width: none; padding: 4px 0; }
 .ncards.is-auto::-webkit-scrollbar { display: none; }
 
 /* 카드뉴스 2차: 색을 살린 사진 + 손글씨 제목 + 아래쪽 담담한 글 */

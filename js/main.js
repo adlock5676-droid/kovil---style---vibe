@@ -96,17 +96,23 @@ document.querySelectorAll(".ncards[data-auto]").forEach((list) => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const originals = Array.from(list.children);
   if (!originals.length) return;
-  originals.forEach((item) => {
-    const clone = item.cloneNode(true);
-    clone.setAttribute("aria-hidden", "true");
-    list.appendChild(clone);
-  });
+  for (let copy = 0; copy < 2; copy += 1) {
+    originals.forEach((item) => {
+      const clone = item.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      list.appendChild(clone);
+    });
+  }
   list.classList.add("is-auto");
 
   const SPEED = 40; // 1초에 움직이는 거리(px)
   let paused = false;
   let visible = true;
-  let pos = list.scrollLeft;
+  // 첫 화면: 양옆 여백 없이, 첫 카드가 화면 한가운데에 오도록 맞춥니다.
+  const loopStart = list.children[originals.length].offsetLeft - originals[0].offsetLeft;
+  const centre = originals[0].offsetLeft + originals[0].offsetWidth / 2 - list.clientWidth / 2;
+  let pos = ((centre % loopStart) + loopStart) % loopStart;
+  list.scrollLeft = pos;
   let last = 0;
   let resumeTimer;
 
