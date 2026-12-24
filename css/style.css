@@ -1335,8 +1335,5 @@ body { background: #fff; color: var(--ink); }
 .rbadge img.rbadge__sq { width: 18px; height: 18px; border-radius: 5px; }
 
 /* 후기 작성자: 빈 동그라미 대신 성 한 글자를 넣은 색 동그라미 */
-.rev .rcard__who i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #e6efff; color: #1257d6; font-style: normal; font-size: 16px; font-weight: 800; line-height: 1; }
-.rev .rcard:nth-child(4n + 2) .rcard__who i { background: #e3f6ec; color: #0a8a3c; }
-.rev .rcard:nth-child(4n + 3) .rcard__who i { background: #fff0e0; color: #c96a12; }
-.rev .rcard:nth-child(4n + 4) .rcard__who i { background: #efeaff; color: #5b3bd6; }
+.rev .rcard__who i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #e5e8eb; color: #4e5968; font-style: normal; font-size: 16px; font-weight: 800; line-height: 1; }
 .rev .rcard__who b { font-size: 15px; font-weight: 700; }
