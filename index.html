@@ -16,9 +16,9 @@
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
 
-  <header class="header">
+  <header class="header is-solid" data-solid>
     <div class="wrap header__in">
-      <a class="logo" href="index.html" aria-label="두다종합환경 홈"><svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1257d6"/><path d="M14.5 10.5H7.5v11h7M24.5 10.5h-7v11h7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="logo__text">두다<span>종합환경</span></span></a>
+      <a class="logo" href="index.html" aria-label="두다종합환경 홈"><span class="logo__word">DUDA</span><span class="logo__sub">두다종합환경</span></a>
       <nav class="nav" id="nav" aria-label="주요 메뉴">
         <a href="about.html">여긴 뭐하는 곳?</a>
         <a href="special-cleaning.html">특수청소</a>
@@ -39,19 +39,21 @@
 
   <main id="main">
     <!-- 1. 후킹 -->
-    <section class="hero hero--center hero--video">
-      <div class="hero__media">
-        <video autoplay muted loop playsinline preload="metadata" poster="images/hero-poster.jpg" aria-hidden="true" tabindex="-1">
-          <source src="images/hero.mp4" type="video/mp4">
-        </video>
-      </div>
+    <section class="banner">
       <div class="wrap">
-        <div class="hero__copy">
-          <h1 class="h-serif h1"><em class="point">두다종합환경</em>을 처음 보셨나요?<br>그렇다면 아직 전화하지 마세요.</h1>
-          <p class="hero__sub">맡겨도 되는 곳인지<br><a href="#summary">3분이면 확인하실 수 있습니다.</a></p>
-          <p class="hero__urgent">급한 현장이라면 바로 전화 주셔도 됩니다.
-            <a href="#contact" data-phone><span data-phone-text></span></a>
-          </p>
+        <div class="banner__card">
+          <div class="banner__media">
+            <video autoplay muted loop playsinline preload="metadata" poster="images/hero-poster.jpg" aria-hidden="true" tabindex="-1">
+              <source src="images/hero.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="banner__copy">
+            <h1 class="banner__title"><em>두다종합환경</em>을 처음 보셨나요?<br>그렇다면 아직 전화하지 마세요.</h1>
+            <p class="banner__sub">맡겨도 되는 곳인지 <a href="#summary">3분이면 확인하실 수 있습니다.</a></p>
+            <p class="banner__urgent">급한 현장이라면 바로 전화 주셔도 됩니다.
+              <a href="#contact" data-phone><span data-phone-text></span></a>
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -355,7 +357,7 @@
   <footer class="footer">
     <div class="wrap footer__in">
       <div>
-        <p class="logo"><svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1257d6"/><path d="M14.5 10.5H7.5v11h7M24.5 10.5h-7v11h7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="logo__text">두다종합환경</span></p>
+        <p class="logo"><span class="logo__word">DUDA</span><span class="logo__sub">두다종합환경</span></p>
         <dl>
           <div><dt>대표</dt><dd><span class="todo">입력</span></dd></div>
           <div><dt>사업자등록번호</dt><dd><span class="todo">입력</span></dd></div>

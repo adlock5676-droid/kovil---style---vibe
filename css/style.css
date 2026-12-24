@@ -867,3 +867,33 @@ body { background: #fff; color: var(--ink); }
   .phone { width: 228px; }
   .chat__q { max-width: 92%; }
 }
+
+/* 로고: 글자로만 된 워드마크 */
+.logo { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; line-height: 1; }
+.header .logo .logo__word, .footer .logo .logo__word { font-size: 26px; font-weight: 900; letter-spacing: 0.02em; color: inherit; }
+.header .logo .logo__sub, .footer .logo .logo__sub { font-size: 10px; font-weight: 700; letter-spacing: 0.36em; color: inherit; opacity: 0.75; }
+.header.is-solid .logo .logo__word { color: var(--accent); }
+.header.is-solid .logo .logo__sub { color: var(--accent); opacity: 1; }
+
+/* 홈 첫 화면: 흰 바탕 위 둥근 배너 */
+.banner { padding: 92px 0 0; background: #fff; }
+.banner__card { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-start; min-height: clamp(340px, 31vw, 420px); padding: clamp(28px, 4vw, 52px); border-radius: 28px; background: var(--navy-900); color: #fff; }
+.banner__media { position: absolute; inset: 0; z-index: -2; }
+.banner__media video { width: 100%; height: 100%; object-fit: cover; object-position: 72% center; }
+.banner__card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(8, 20, 38, 0.86) 0%, rgba(8, 20, 38, 0.55) 48%, rgba(8, 20, 38, 0.1) 100%); }
+.banner__title { font-size: clamp(23px, 2.9vw, 38px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.38; }
+.banner__title em { font-style: normal; color: var(--sky); }
+.banner__sub { margin-top: 18px; font-size: clamp(16px, 1.5vw, 20px); color: rgba(255, 255, 255, 0.88); }
+.banner__sub a { font-weight: 800; color: #fff; text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.banner__sub a:hover { color: var(--sky); }
+.banner__urgent { margin-top: 14px; font-size: 14px; color: rgba(255, 255, 255, 0.72); }
+.banner__urgent a { display: inline-block; margin-left: 8px; padding: 12px 0; font-weight: 700; color: var(--sky); }
+.banner + .section { padding-top: clamp(56px, 7vw, 96px); }
+@media (max-width: 640px) {
+  .banner { padding-top: 84px; }
+  .banner__card { min-height: 380px; border-radius: 22px; }
+  .banner__card::before { background: linear-gradient(180deg, rgba(8, 20, 38, 0.82) 0%, rgba(8, 20, 38, 0.5) 60%, rgba(8, 20, 38, 0.25) 100%); }
+  .banner__media video { object-position: 80% center; }
+  .banner__sub a { display: block; }
+  .header .logo .logo__word { font-size: 22px; }
+}

@@ -15,7 +15,7 @@ document.querySelectorAll("[data-phone]").forEach((el) => {
 
 // 헤더: 스크롤하면 배경 채우기
 const header = document.querySelector(".header");
-const onScroll = () => header.classList.toggle("is-solid", window.scrollY > 24);
+const onScroll = () => header.classList.toggle("is-solid", "solid" in header.dataset || window.scrollY > 24);
 onScroll();
 window.addEventListener("scroll", onScroll, { passive: true });
 
@@ -84,7 +84,7 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
 
 // 배경 영상: 움직임 줄이기를 켠 사용자에게는 정지 화면만 보여 줍니다.
 if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  document.querySelectorAll(".hero__media video").forEach((video) => {
+  document.querySelectorAll(".hero__media video, .banner__media video").forEach((video) => {
     video.removeAttribute("autoplay");
     video.pause();
   });
