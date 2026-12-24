@@ -897,3 +897,24 @@ body { background: #fff; color: var(--ink); }
   .banner__sub a { display: block; }
   .header .logo .logo__word { font-size: 22px; }
 }
+
+/* 홈 배너: 카드뉴스처럼 (작은 라벨 + 선, 굵은 제목, 강조 줄에 색과 밑줄) */
+.banner__card { align-items: stretch; background: #000; }
+.banner__card::before { background: linear-gradient(180deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.5) 42%, rgba(4, 12, 26, 0.35) 62%, rgba(4, 12, 26, 0.9) 100%), linear-gradient(90deg, rgba(0, 0, 0, 0.55), transparent 70%); }
+.banner__media video { filter: saturate(0.75); }
+.banner__copy { display: flex; flex-direction: column; width: 100%; }
+.banner__label { display: flex; align-items: center; gap: 18px; font-size: 14px; font-weight: 600; letter-spacing: 0.01em; color: rgba(255, 255, 255, 0.82); }
+.banner__label::after { content: ""; flex: 1; height: 1px; background: rgba(255, 255, 255, 0.55); }
+.banner__title { margin-top: clamp(18px, 2.2vw, 28px); font-size: clamp(25px, 3.5vw, 46px); font-weight: 800; line-height: 1.42; letter-spacing: -0.035em; }
+.banner__title span { display: inline-block; }
+.banner__title mark { background: none; color: #4cc3ff; text-decoration: underline; text-decoration-thickness: 0.07em; text-underline-offset: 0.2em; }
+.banner__foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; margin-top: auto; padding-top: 28px; }
+.banner__sub, .banner__urgent { margin-top: 0; }
+.banner__sub a { text-decoration: none; border-bottom: 2px solid #4cc3ff; padding-bottom: 2px; }
+.banner__sub a:hover, .banner__urgent a { color: #4cc3ff; }
+@media (max-width: 640px) {
+  .banner__card { min-height: 440px; }
+  .banner__card::before { background: linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.5) 50%, rgba(4, 12, 26, 0.92) 100%); }
+  .banner__sub a { display: inline-block; }
+}
+.banner__title mark span { text-decoration: inherit; text-decoration-thickness: 0.07em; text-underline-offset: 0.2em; }
