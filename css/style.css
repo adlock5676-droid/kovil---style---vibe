@@ -816,3 +816,54 @@ body { background: #fff; color: var(--ink); }
 .maker__photo { width: 132px; height: 132px; aspect-ratio: 1; margin: 0 auto 28px; border-radius: 50%; font-size: 12px; }
 .maker .lead { margin-left: auto; margin-right: auto; }
 .maker__name { margin: 24px 0 32px; font-weight: 800; }
+
+/* POINT 02: 번호가 붙은 지그재그 소개 */
+.lineup { display: grid; gap: clamp(48px, 7vw, 96px); }
+.lineup__row { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.lineup__row:nth-child(even) .lineup__photo { order: 2; }
+.lineup__photo { display: block; overflow: hidden; border-radius: 24px; aspect-ratio: 16 / 10; background: var(--paper); }
+.lineup__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 68% 25%; transition: transform 0.7s var(--ease); }
+.lineup__row:hover .lineup__photo img { transform: scale(1.04); }
+.lineup__no { font-size: clamp(44px, 6vw, 72px); font-weight: 800; line-height: 1; letter-spacing: -0.04em; color: var(--accent); opacity: 0.22; }
+.lineup__title { margin-top: 8px; font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; }
+.lineup__desc { margin-top: 16px; font-size: clamp(17px, 1.6vw, 19px); color: var(--muted); }
+.lineup__desc strong { color: var(--ink); }
+.checks { display: grid; gap: 10px; margin-top: 24px; }
+.checks li { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+.checks li::before { content: ""; flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.lineup__link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 24px; font-weight: 800; color: var(--accent); }
+.lineup__link span { transition: transform 0.25s var(--ease); }
+.lineup__link:hover span { transform: translateX(5px); }
+
+/* POINT 04: 휴대폰 화면에 담긴 후기 */
+.phones { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px max(var(--gutter), calc((100vw - var(--wrap)) / 2)) 28px; scrollbar-width: thin; scrollbar-color: #c5ccd8 transparent; }
+.phone { flex: none; width: 264px; scroll-snap-align: center; }
+.phone__frame { position: relative; padding: 10px; border-radius: 40px; background: var(--navy-900); box-shadow: 0 30px 50px -34px rgba(11, 27, 51, 0.7); }
+.phone__frame::before { content: ""; position: absolute; top: 18px; left: 50%; z-index: 1; width: 72px; height: 18px; border-radius: 99px; background: var(--navy-900); transform: translateX(-50%); }
+.phone .slot { aspect-ratio: 9 / 18; border-radius: 30px; border: 0; background-color: #eef1f6; }
+.phone figcaption { display: grid; gap: 6px; padding: 18px 6px 0; }
+.phone figcaption b { font-size: 17px; line-height: 1.45; }
+.phone figcaption span { font-size: 14px; color: var(--muted); }
+.phones__hint { margin-top: 4px; text-align: center; font-size: 14px; font-weight: 700; color: var(--muted); }
+
+/* POINT 05: 묻고 답하는 대화 */
+.chat { display: grid; gap: clamp(36px, 5vw, 56px); max-width: 860px; margin: 0 auto; }
+.chat__item { display: grid; gap: 14px; }
+.chat__who { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 800; letter-spacing: 0.02em; }
+.chat__q { justify-self: start; max-width: 80%; padding: 22px 28px; border-radius: 26px 26px 26px 6px; background: var(--paper); }
+.chat__q .chat__who { color: var(--muted); }
+.chat__q p { font-size: clamp(21px, 2.6vw, 30px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.35; }
+.chat__a { justify-self: end; width: min(100%, 640px); padding: 28px 32px 32px; border-radius: 26px 26px 6px 26px; background: var(--navy-900); color: #fff; }
+.chat__a .chat__who { color: var(--sky); }
+.chat__title { font-size: clamp(20px, 2.2vw, 25px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.4; }
+.chat__a p { margin-top: 12px; color: var(--muted-on-dark); }
+.chat__a strong { color: #fff; }
+.chat__a .slot { margin-top: 22px; aspect-ratio: 16 / 9; border-radius: 16px; background-color: var(--navy-800); border-color: rgba(255, 255, 255, 0.3); color: var(--muted-on-dark); }
+.chat__a .todo { background: rgba(255, 190, 90, 0.12); color: #ffcf8a; border-color: rgba(255, 190, 90, 0.5); }
+
+@media (max-width: 900px) {
+  .lineup__row { grid-template-columns: 1fr; gap: 24px; }
+  .lineup__row:nth-child(even) .lineup__photo { order: 0; }
+  .phone { width: 228px; }
+  .chat__q { max-width: 92%; }
+}
