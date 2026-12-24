@@ -1019,3 +1019,4 @@ body { background: #fff; color: var(--ink); }
   .note__label { margin-right: 26px; }
 }
 .winhead { margin-bottom: 0; }
+.win img { object-position: 50% 60%; }
