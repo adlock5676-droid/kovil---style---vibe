@@ -1018,3 +1018,4 @@ body { background: #fff; color: var(--ink); }
   .note__x { top: 14px; right: 14px; width: 16px; height: 16px; }
   .note__label { margin-right: 26px; }
 }
+.winhead { margin-bottom: 0; }
