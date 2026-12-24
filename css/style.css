@@ -1176,3 +1176,5 @@ body { background: #fff; color: var(--ink); }
 .asksflow .bridge::after { height: 22px; margin-top: 12px; }
 .asksflow .bridge--end { margin-top: 22px; font-size: clamp(19px, 2.1vw, 25px); }
 .banner__media { border-radius: inherit; overflow: hidden; }
+.banner__card { clip-path: inset(0 round 28px); }
+@media (max-width: 640px) { .banner__card { clip-path: inset(0 round 22px); } }
