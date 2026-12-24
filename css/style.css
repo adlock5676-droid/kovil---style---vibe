@@ -1178,3 +1178,19 @@ body { background: #fff; color: var(--ink); }
 .banner__media { border-radius: inherit; overflow: hidden; }
 .banner__card { clip-path: inset(0 round 28px); }
 @media (max-width: 640px) { .banner__card { clip-path: inset(0 round 22px); } }
+
+/* 쓰레기집: 질문을 가로 한 줄로 */
+.section--flow.asksrow { padding: clamp(40px, 5vw, 64px) 0 clamp(48px, 6vw, 72px); }
+.askrow { display: grid; grid-template-columns: repeat(3, 1fr); }
+.askrow li { display: grid; gap: 6px; padding: 8px clamp(12px, 2vw, 28px); text-align: center; font-size: clamp(17px, 1.9vw, 23px); line-height: 1.45; letter-spacing: -0.02em; color: var(--muted); }
+.askrow li + li { border-left: 1px solid var(--line); }
+.askrow strong { color: var(--ink); }
+.asksrow .bridge--end { margin-top: clamp(36px, 4.5vw, 56px); }
+.asksrow .bridge--end strong { color: var(--accent); }
+.asksrow .bridge--end::after { display: none; }
+.banner:has(+ .asksrow) { padding-bottom: 0; }
+@media (max-width: 760px) {
+  .askrow { grid-template-columns: 1fr; }
+  .askrow li { padding: 18px 0; }
+  .askrow li + li { border-left: 0; border-top: 1px solid var(--line); }
+}
