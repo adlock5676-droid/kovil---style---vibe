@@ -1020,3 +1020,10 @@ body { background: #fff; color: var(--ink); }
 }
 .winhead { margin-bottom: 0; }
 .win img { object-position: 50% 60%; }
+
+/* 02: 가운데 정렬 두 줄 제목 + 작은 설명 */
+.plainhead { margin-bottom: clamp(40px, 5vw, 64px); text-align: center; }
+.plainhead h2 { font-size: clamp(24px, 2.7vw, 34px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.4; }
+.plainhead h2 small { display: block; margin-bottom: 10px; font-size: 14px; font-weight: 800; letter-spacing: 0.08em; color: var(--accent); }
+.plainhead h2 em { font-style: normal; color: var(--accent); }
+.plainhead p { margin-top: 18px; font-size: clamp(15px, 1.4vw, 17px); color: var(--muted); }
