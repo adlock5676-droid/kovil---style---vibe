@@ -1094,3 +1094,6 @@ body { background: #fff; color: var(--ink); }
 .vows__a { margin-top: 10px; font-size: clamp(21px, 2.5vw, 30px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.35; }
 .vows__d { margin-top: 8px; font-size: clamp(16px, 1.6vw, 19px); line-height: 1.7; color: #3c4656; }
 @media (max-width: 560px) { .vows li { grid-template-columns: 40px minmax(0, 1fr); } }
+.section--flow.vowsec { padding-bottom: 0; }
+.vow__no { font-size: clamp(15px, 1.5vw, 18px); letter-spacing: 0; }
+.vow__quote { font-size: clamp(16px, 1.7vw, 21px); line-height: 1.7; color: #3c4656; }
