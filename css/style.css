@@ -451,3 +451,18 @@ strong { font-weight: 800; }
 }
 .cta__phone { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.02em; }
 .nav a[aria-current="page"] { color: var(--sky); }
+
+/* 소개 페이지 */
+.story__text strong { display: block; margin-top: 24px; font-size: clamp(19px, 2vw, 23px); }
+.timeline { border-top: 2px solid var(--ink); }
+.timeline li { display: grid; grid-template-columns: 120px 1fr; gap: 24px; padding: 26px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.timeline b { font-size: 22px; font-weight: 800; color: var(--blue); }
+.checklist { counter-reset: c; max-width: 860px; margin: 0 auto; border-top: 2px solid var(--ink); }
+.checklist li { counter-increment: c; position: relative; padding: 28px 0 28px 72px; border-bottom: 1px solid var(--line); }
+.checklist li::before { content: counter(c); position: absolute; left: 0; top: 24px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--navy-900); color: var(--white); font-weight: 800; }
+.checklist .h3 { font-weight: 800; }
+.checklist p { margin-top: 6px; color: var(--muted); }
+@media (max-width: 640px) {
+  .timeline li { grid-template-columns: 1fr; gap: 6px; }
+  .checklist li { padding-left: 60px; }
+}
