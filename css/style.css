@@ -1324,3 +1324,5 @@ body { background: #fff; color: var(--ink); }
 .rcard__who span { margin-left: auto; font-size: 13px; }
 .rcard__naver--soomgo { background: #e3f8f5; color: #00806f; }
 .rcard__naver--soomgo i { background: #00c7ae; font-size: 11px; }
+.rcard__naver--youtube { background: #ffecec; color: #c4160f; }
+.rcard__naver--youtube i { background: #ff0000; font-size: 9px; }
