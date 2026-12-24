@@ -1118,7 +1118,7 @@ body { background: #fff; color: var(--ink); }
 /* 담담한 메시지: 사진 자리가 배경 */
 .vow--slot { background: #eef1f5; }
 .vow__bg { position: absolute; inset: 0; z-index: -2; width: auto; height: auto; aspect-ratio: auto; border: 0; border-radius: 0; background-size: cover; background-position: center; align-items: flex-start; padding-top: 20px; font-size: 13px; }
-.vow--slot::before { background: rgba(255, 255, 255, 0.82); }
+.vow--slot::before { background: rgba(255, 255, 255, 0.68); }
 .vow--slot:not(:has(.has-img))::before { display: none; }
 /* 고객 이야기 카드 */
 .section--flow.rev--plain { background: var(--navy-900); }
