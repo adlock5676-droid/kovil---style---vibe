@@ -81,3 +81,11 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
 } else {
   reveals.forEach((el) => el.classList.add("is-in"));
 }
+
+// 배경 영상: 움직임 줄이기를 켠 사용자에게는 정지 화면만 보여 줍니다.
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.querySelectorAll(".hero__media video").forEach((video) => {
+    video.removeAttribute("autoplay");
+    video.pause();
+  });
+}

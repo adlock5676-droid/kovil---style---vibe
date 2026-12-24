@@ -38,8 +38,12 @@
 
   <main id="main">
     <!-- 1. 후킹 -->
-    <section class="hero hero--center">
-      <div class="hero__media" data-img="images/hero.jpg"></div>
+    <section class="hero hero--center hero--video">
+      <div class="hero__media">
+        <video autoplay muted loop playsinline preload="metadata" poster="images/hero-poster.jpg" aria-hidden="true" tabindex="-1">
+          <source src="images/hero.mp4" type="video/mp4">
+        </video>
+      </div>
       <div class="wrap">
         <div class="hero__copy">
           <h1 class="h-serif h1"><em class="point">두다종합환경</em>을 처음 보셨나요?<br>그렇다면 아직 전화하지 마세요.</h1>

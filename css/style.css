@@ -653,3 +653,74 @@ body { background: #fff; color: var(--ink); }
 }
 :root { --font-serif: var(--font-sans); }
 .steps li::before, .factor::before { font-weight: 800; }
+
+/* ============================================================
+   브랜드 테마: 흰 바탕, 짙은 남색, 브랜드 블루 한 가지
+   ============================================================ */
+:root {
+  --ink: #0c1626;
+  --muted: #5a6575;
+  --paper: #f3f6fa;
+  --tint: #f3f6fa;
+  --line: #e2e7ee;
+  --accent: #1257d6;
+  --accent-dark: #0d43a8;
+  --navy-950: #081426;
+  --navy-900: #0b1b33;
+  --navy-800: #12264a;
+  --sky: #8fbcff;
+}
+.btn { border-radius: 10px; }
+.btn--blue { background: var(--accent); }
+.btn--blue:hover { background: var(--accent-dark); }
+.case, .review, .picker__card, .philo li, .router__card, .shot, .factor, .stats { border-radius: 16px; }
+.slot, .logo-item { border-radius: 12px; }
+.picker__card:hover { background: var(--navy-900); }
+
+/* 헤더: 남색 첫 화면 위에서는 흰 글자, 스크롤하면 흰 바탕 */
+.header { color: #fff; }
+.header .nav a { color: rgba(255, 255, 255, 0.78); }
+.header .nav a:hover, .header .nav a[aria-current="page"] { color: #fff; }
+.header .logo span { color: var(--sky); }
+.header__call { border-radius: 10px; background: #fff; color: var(--navy-900); }
+.header__call:hover { background: #e6eefc; }
+.header.is-solid { color: var(--ink); background: rgba(255, 255, 255, 0.94); }
+.header.is-solid .nav a { color: #3c4656; }
+.header.is-solid .nav a:hover { color: var(--ink); }
+.header.is-solid .nav a[aria-current="page"], .header.is-solid .logo span { color: var(--accent); }
+.header.is-solid .header__call { background: var(--accent); color: #fff; }
+.header.is-solid .header__call:hover { background: var(--accent-dark); }
+
+/* 첫 화면: 남색 바탕 + 흰 글자 */
+.hero { color: #fff; background: linear-gradient(180deg, var(--navy-900), var(--navy-950)); }
+.hero em.point, .cta em.point { color: var(--sky); }
+.hero strong, .cta strong { color: #fff; }
+.hero .lead, .cta .lead, .hero__urgent, .crumb, .cta .call-note { color: var(--muted-on-dark); }
+.hero__urgent a, .hero__sub a:hover { color: var(--sky); }
+.crumb a:hover { color: #fff; }
+.hero .btn--call, .cta .btn--call { background: #fff; color: var(--navy-900); }
+.hero .btn--call:hover, .cta .btn--call:hover { background: #e6eefc; }
+.hero .btn--ghost, .cta .btn--ghost { background: transparent; border-color: rgba(255, 255, 255, 0.4); color: #fff; }
+.hero .btn--ghost:hover, .cta .btn--ghost:hover { border-color: #fff; }
+
+/* 배경 영상 */
+.hero__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% center; }
+.hero--video { min-height: min(100svh, 900px); }
+.hero--video::before {
+  display: block;
+  background:
+    linear-gradient(90deg, rgba(8, 20, 38, 0.88) 0%, rgba(8, 20, 38, 0.6) 45%, rgba(8, 20, 38, 0.15) 100%),
+    linear-gradient(180deg, rgba(8, 20, 38, 0.45) 0%, transparent 30%, transparent 70%, rgba(8, 20, 38, 0.6) 100%);
+}
+
+/* 마무리: 남색 면 */
+.cta { color: #fff; background: var(--navy-900); }
+.cta__phone { color: #fff; }
+.cta .todo { background: rgba(255, 190, 90, 0.12); color: #ffcf8a; border-color: rgba(255, 190, 90, 0.5); }
+
+@media (max-width: 900px) {
+  .header .nav a, .header.is-solid .nav a { color: var(--ink); }
+  .header .nav a[aria-current="page"] { color: var(--accent); }
+  .hero--video::before { background: linear-gradient(180deg, rgba(8, 20, 38, 0.7), rgba(8, 20, 38, 0.62) 50%, rgba(8, 20, 38, 0.8)); }
+  .hero__media video { object-position: 80% center; }
+}
