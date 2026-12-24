@@ -1151,3 +1151,13 @@ body { background: #fff; color: var(--ink); }
 .vslot::before { position: static; margin: 0; flex: none; }
 .rcard__text { min-height: 120px; font-size: 15px; }
 .rcard:not(.scard) .rcard__in { margin-top: 14px; }
+
+/* 쓰레기집: 검은 바탕 위 가운데 정렬 질문 */
+.section--flow.darkasks { background: #0d0e10; color: #fff; }
+.dasks { display: grid; gap: clamp(72px, 10vw, 128px); text-align: center; }
+.dasks__label { font-size: 14px; font-weight: 800; letter-spacing: 0.02em; color: #f2d24b; }
+.dasks h2 { margin-top: 18px; font-size: clamp(24px, 3.2vw, 40px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.42; }
+.dasks__d { margin-top: 20px; font-size: clamp(14px, 1.3vw, 16px); color: #8f949c; }
+.darkasks .bridge { color: #8f949c; }
+.darkasks .bridge strong { color: #fff; }
+.darkasks .bridge::after { background: linear-gradient(180deg, #f2d24b, transparent); }
