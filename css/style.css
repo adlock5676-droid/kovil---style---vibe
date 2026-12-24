@@ -918,3 +918,8 @@ body { background: #fff; color: var(--ink); }
   .banner__sub a { display: inline-block; }
 }
 .banner__title mark span { text-decoration: inherit; text-decoration-thickness: 0.07em; text-underline-offset: 0.2em; }
+
+/* 홈 배너 제목: 한 단계 작고 차분하게 */
+.banner__title { font-size: clamp(21px, 2.5vw, 32px); font-weight: 700; line-height: 1.5; letter-spacing: -0.03em; }
+.banner__sub { font-size: clamp(15px, 1.25vw, 17px); }
+.banner__label, .banner__urgent { font-size: 13px; }
