@@ -37,6 +37,17 @@ if (menuBtn && nav) {
   });
 }
 
+// 로고 띠배너: 끊김 없이 흐르도록 목록을 한 번 더 이어 붙입니다.
+document.querySelectorAll(".marquee__track").forEach((track) => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  [...track.children].forEach((item) => {
+    const copy = item.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    track.appendChild(copy);
+  });
+  track.classList.add("is-moving");
+});
+
 // 사진 자리: images 폴더에 같은 이름의 파일을 넣으면 자동으로 표시됩니다.
 document.querySelectorAll("[data-img]").forEach((el) => {
   const src = el.dataset.img;
