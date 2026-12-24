@@ -969,3 +969,24 @@ body { background: #fff; color: var(--ink); }
   .scope__body { grid-column: 2 / -1; grid-row: 2; }
   .scope__go { grid-column: 3; grid-row: 1; width: 40px; height: 40px; }
 }
+
+/* 머리말: 번호 + 띠 제목 + 한 줄 결론 */
+.qa__body { padding-left: 0; }
+.toc b { font-style: normal; }
+
+/* 03: 여섯 단계 */
+.flow6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.flow6 li { position: relative; padding: 28px 28px 30px; border-radius: 20px; background: var(--paper); }
+.flow6 b { display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: 0.08em; color: var(--accent); }
+.flow6 h3 { margin-top: 12px; font-size: clamp(21px, 2.1vw, 26px); font-weight: 800; letter-spacing: -0.03em; }
+.flow6 p { margin-top: 8px; font-size: 16px; line-height: 1.65; color: var(--muted); }
+.flow6 li:not(:last-child)::after { content: "→"; position: absolute; top: 24px; right: 24px; font-size: 18px; font-weight: 800; color: #b3bfd2; }
+.flow6 li:last-child { background: var(--navy-900); color: #fff; }
+.flow6 li:last-child b { color: var(--sky); }
+.flow6 li:last-child p { color: var(--muted-on-dark); }
+@media (max-width: 900px) { .flow6 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) {
+  .flow6 { grid-template-columns: 1fr; gap: 10px; }
+  .flow6 li { padding: 22px 24px 24px; }
+  .flow6 li:not(:last-child)::after { content: "↓"; }
+}
