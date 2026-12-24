@@ -450,3 +450,4 @@ strong { font-weight: 800; }
   .hero--center .h1 { font-size: clamp(22px, 6.6vw, 28px); }
 }
 .cta__phone { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.02em; }
+.nav a[aria-current="page"] { color: var(--sky); }
