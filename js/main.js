@@ -92,7 +92,7 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
 
 // 카드뉴스 자동 흐름: 카드를 한 벌 더 붙여 끊김 없이 옆으로 흐르게 합니다.
 // 마우스를 올리거나 손으로 만지는 동안에는 멈추고, 손으로 넘길 수도 있습니다.
-document.querySelectorAll(".ncards[data-auto]").forEach((list) => {
+document.querySelectorAll("[data-auto]").forEach((list) => {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const originals = Array.from(list.children);
   if (!originals.length) return;
@@ -105,7 +105,7 @@ document.querySelectorAll(".ncards[data-auto]").forEach((list) => {
   }
   list.classList.add("is-auto");
 
-  const SPEED = 40; // 1초에 움직이는 거리(px)
+  const SPEED = Number(list.dataset.speed) || 40; // 1초에 움직이는 거리(px)
   let paused = false;
   let visible = true;
   // 첫 화면: 양옆 여백 없이, 첫 카드가 화면 한가운데에 오도록 맞춥니다.
