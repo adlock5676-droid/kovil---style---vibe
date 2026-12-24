@@ -1162,3 +1162,10 @@ body { background: #fff; color: var(--ink); }
 .darkasks .bridge strong { color: #fff; }
 .darkasks .bridge::after { background: linear-gradient(180deg, #f2d24b, transparent); }
 .banner:has(+ .darkasks) { padding-bottom: clamp(32px, 4vw, 56px); }
+
+/* 쓰레기집: 질문이 선으로 이어지는 흐름 */
+.asksflow .bridge { margin-top: clamp(28px, 4vw, 44px); }
+.asksflow .bridge:first-child { margin-top: 0; }
+.asksflow .bridge--end strong { color: var(--accent); }
+.asksflow .bridge--end::after { display: none; }
+.banner:has(+ .asksflow) { padding-bottom: 0; }
