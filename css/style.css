@@ -1070,3 +1070,11 @@ body { background: #fff; color: var(--ink); }
 .note__story strong { color: var(--ink); }
 .note__story .note__end { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); font-size: clamp(17px, 1.7vw, 20px); color: var(--ink); }
 .vow { margin-bottom: 0; }
+
+/* 후기 카드: 사진 없이 글만 */
+.rcard__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.rcard__top .todo { font-size: 12px; }
+.rcard__text { margin-top: 14px; min-height: 148px; font-size: 14px; line-height: 1.7; color: #3c4656; }
+.rev__sample { margin-top: 4px; text-align: center; font-size: 14px; }
+.rev .todo { background: #fff4e0; }
+.section--flow.vowsec { padding-bottom: 0; }
