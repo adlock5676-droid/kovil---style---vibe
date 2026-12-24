@@ -1189,7 +1189,6 @@ body { background: #fff; color: var(--ink); }
 .asksrow .bridge--end strong { color: var(--accent); }
 .asksrow .bridge--end::after { display: none; }
 .banner:has(+ .asksrow) { padding-bottom: 0; }
-}
 
 /* 쓰레기집 카드뉴스: 흑백 사진 + 형광 띠 제목 */
 .ncards { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px max(var(--gutter), calc((100vw - var(--wrap)) / 2)) 24px; scrollbar-width: thin; scrollbar-color: #b9bec8 transparent; }
