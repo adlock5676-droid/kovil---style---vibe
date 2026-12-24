@@ -89,3 +89,55 @@ if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
     video.pause();
   });
 }
+
+// 카드뉴스 자동 흐름: 카드를 한 벌 더 붙여 끊김 없이 옆으로 흐르게 합니다.
+// 마우스를 올리거나 손으로 만지는 동안에는 멈추고, 손으로 넘길 수도 있습니다.
+document.querySelectorAll(".ncards[data-auto]").forEach((list) => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const originals = Array.from(list.children);
+  if (!originals.length) return;
+  originals.forEach((item) => {
+    const clone = item.cloneNode(true);
+    clone.setAttribute("aria-hidden", "true");
+    list.appendChild(clone);
+  });
+  list.classList.add("is-auto");
+
+  const SPEED = 40; // 1초에 움직이는 거리(px)
+  let paused = false;
+  let visible = true;
+  let pos = list.scrollLeft;
+  let last = 0;
+  let resumeTimer;
+
+  const pause = () => { paused = true; clearTimeout(resumeTimer); };
+  const resume = (delay) => {
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(() => { pos = list.scrollLeft; paused = false; }, delay);
+  };
+  list.addEventListener("mouseenter", pause);
+  list.addEventListener("mouseleave", () => resume(0));
+  list.addEventListener("touchstart", pause, { passive: true });
+  list.addEventListener("touchend", () => resume(2500), { passive: true });
+  list.addEventListener("focusin", pause);
+  list.addEventListener("focusout", () => resume(0));
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; }).observe(list);
+  }
+
+  const tick = (now) => {
+    const dt = Math.min(now - (last || now), 100);
+    last = now;
+    const loop = list.children[originals.length].offsetLeft - originals[0].offsetLeft;
+    if (!paused && visible && loop > 0) {
+      pos += (SPEED * dt) / 1000;
+      if (pos >= loop) pos -= loop;
+      list.scrollLeft = pos;
+    } else if (loop > 0 && list.scrollLeft >= loop) {
+      list.scrollLeft -= loop;
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+});

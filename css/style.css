@@ -1206,3 +1206,7 @@ body { background: #fff; color: var(--ink); }
 .ncard__foot::before { content: ""; flex: 1; height: 1px; background: rgba(255, 255, 255, 0.8); }
 .ncards__hint { margin-top: 4px; text-align: center; font-size: 14px; font-weight: 700; color: var(--muted); }
 @media (max-width: 560px) { .ncard { aspect-ratio: 4 / 5; } }
+
+/* 카드뉴스 자동 흐름: 스크립트가 켜지면 스냅과 스크롤바를 끕니다 */
+.ncards.is-auto { scroll-snap-type: none; scrollbar-width: none; padding-bottom: 4px; }
+.ncards.is-auto::-webkit-scrollbar { display: none; }
