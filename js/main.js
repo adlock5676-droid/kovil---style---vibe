@@ -147,3 +147,20 @@ document.querySelectorAll(".ncards[data-auto]").forEach((list) => {
   };
   requestAnimationFrame(tick);
 });
+
+// 영상 자리: data-video에 적힌 파일이 images 폴더에 있으면 자동으로 채웁니다.
+// 파일이 없으면 주황색 안내 문구가 그대로 남습니다.
+document.querySelectorAll("[data-video]").forEach((slot) => {
+  const video = document.createElement("video");
+  video.muted = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.preload = "metadata";
+  video.setAttribute("aria-hidden", "true");
+  video.addEventListener("loadeddata", () => {
+    slot.prepend(video);
+    slot.classList.add("has-video");
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) video.play().catch(() => {});
+  }, { once: true });
+  video.src = slot.dataset.video;
+});
