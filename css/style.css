@@ -724,3 +724,10 @@ body { background: #fff; color: var(--ink); }
   .hero--video::before { background: linear-gradient(180deg, rgba(8, 20, 38, 0.7), rgba(8, 20, 38, 0.62) 50%, rgba(8, 20, 38, 0.8)); }
   .hero__media video { object-position: 80% center; }
 }
+
+/* 로고 */
+.logo { gap: 10px; }
+.logo__mark { width: 34px; height: 34px; flex: none; }
+.logo__text { font-size: 20px; font-weight: 800; letter-spacing: -0.03em; }
+.footer .logo { display: inline-flex; align-items: center; }
+.header .logo .logo__text, .header.is-solid .logo .logo__text { color: inherit; }
