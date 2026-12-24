@@ -1084,3 +1084,13 @@ body { background: #fff; color: var(--ink); }
 .cta.cta--photo::before { display: block; background: linear-gradient(180deg, rgba(8, 20, 38, 0.9), rgba(8, 20, 38, 0.8)); }
 .cta .call-note { color: var(--muted-on-dark); }
 .note__story .note__end { text-align: right; font-weight: 700; }
+
+/* 05: 다섯 가지 약속 */
+.section--flow.vowsec { padding-bottom: clamp(56px, 7vw, 96px); }
+.vows { max-width: 860px; margin: clamp(40px, 5vw, 72px) auto 0; border-top: 2px solid var(--ink); }
+.vows li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 0 clamp(12px, 2vw, 24px); padding: clamp(26px, 3.4vw, 40px) clamp(4px, 1.4vw, 16px); border-bottom: 1px solid var(--line); }
+.vows__no { font-size: clamp(26px, 3vw, 36px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; color: var(--accent); }
+.vows__q { font-size: clamp(15px, 1.5vw, 17px); color: var(--muted); }
+.vows__a { margin-top: 10px; font-size: clamp(21px, 2.5vw, 30px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.35; }
+.vows__d { margin-top: 8px; font-size: clamp(16px, 1.6vw, 19px); line-height: 1.7; color: #3c4656; }
+@media (max-width: 560px) { .vows li { grid-template-columns: 40px minmax(0, 1fr); } }
