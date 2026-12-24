@@ -1297,3 +1297,23 @@ body { background: #fff; color: var(--ink); }
 
 /* 05 약속 목록 아래 여백 */
 .vowsec .vows { margin-bottom: clamp(56px, 7vw, 96px); }
+
+/* 03 네 단계: 영상 배경 카드 + 사이 화살표 */
+.steps4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 2vw, 28px); }
+.step4 { position: relative; isolation: isolate; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: clamp(380px, 36vw, 480px); padding: 32px 18px; border-radius: 20px; background: var(--navy-900); color: #fff; text-align: center; }
+.step4__media { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; display: flex; align-items: flex-end; justify-content: center; }
+.step4__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.step4__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 20, 38, 0.62), rgba(8, 20, 38, 0.74)); }
+.step4__media:not(.has-video)::after { display: none; }
+.step4__media .slot__label { position: relative; z-index: 1; padding: 0 12px 18px; font-size: 11.5px; line-height: 1.55; color: #ffb561; word-break: keep-all; }
+.step4__media.has-video .slot__label { display: none; }
+.step4 b { padding: 6px 14px; border-radius: 6px; background: rgba(255, 255, 255, 0.16); font-size: 12.5px; font-weight: 700; letter-spacing: 0.06em; backdrop-filter: blur(4px); }
+.step4 h3 { margin-top: 18px; font-size: clamp(22px, 2.3vw, 30px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.3; }
+.step4 p { margin-top: 12px; max-width: 15em; font-size: clamp(14px, 1.25vw, 16px); line-height: 1.65; color: rgba(255, 255, 255, 0.82); word-break: keep-all; }
+.step4:not(:last-child)::after { content: ""; position: absolute; z-index: 2; top: 50%; right: calc(clamp(16px, 2vw, 28px) / -2 - 22px); width: 44px; height: 44px; margin-top: -22px; border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231257d6' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / 20px no-repeat; box-shadow: 0 6px 18px rgba(8, 20, 38, 0.28); }
+@media (max-width: 900px) {
+  .steps4 { grid-template-columns: 1fr; gap: 30px; }
+  .step4 { min-height: 230px; padding: 28px 20px 36px; }
+  .step4:not(:last-child)::after { top: auto; bottom: -37px; right: 50%; margin: 0 -22px 0 0; transform: rotate(90deg); }
+}
+@media (max-width: 900px) { .step4:has(.step4__media:not(.has-video)) { padding-bottom: 76px; } }
