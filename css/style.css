@@ -1264,3 +1264,8 @@ body { background: #fff; color: var(--ink); }
 /* 후기 카드: 글 길이가 달라도 안쪽 상자가 카드 높이를 채우도록 */
 .rcard:not(.scard) { display: flex; flex-direction: column; }
 .rcard:not(.scard) .rcard__in { flex: 1; }
+
+/* 쓰레기집 배너: 영상이 더 잘 보이도록 어두운 막을 옅게 */
+.banner__card.banner__card--bright::before { background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.18) 45%, rgba(4, 12, 26, 0.12) 62%, rgba(4, 12, 26, 0.62) 100%), linear-gradient(90deg, rgba(0, 0, 0, 0.3), transparent 60%); }
+.banner__card--bright .banner__media video { filter: saturate(0.95) brightness(1.08); }
+.banner__card--bright .banner__title, .banner__card--bright .banner__label, .banner__card--bright .banner__foot { text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55); }
