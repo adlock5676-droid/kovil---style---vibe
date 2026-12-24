@@ -795,3 +795,24 @@ body { background: #fff; color: var(--ink); }
 }
 .bento .bento__card { padding-bottom: 28px; }
 .bento .bento__card--main { padding-bottom: 40px; }
+
+/* 한 줄기로 이어지는 흐름 */
+.section--flow { background: #fff; padding: clamp(56px, 7vw, 96px) 0; }
+.section--flow .section-head { max-width: 820px; }
+.point-label { display: inline-block; margin-bottom: 18px; padding: 6px 14px; border-radius: 99px; background: var(--navy-900); color: #fff; font-size: 13px; font-weight: 800; letter-spacing: 0.06em; }
+.bridge { margin: clamp(56px, 7vw, 96px) auto 0; text-align: center; font-size: clamp(19px, 2.2vw, 26px); line-height: 1.55; letter-spacing: -0.02em; color: var(--muted); }
+.bridge strong { color: var(--ink); }
+.bridge::after { content: ""; display: block; width: 2px; height: 64px; margin: 28px auto 0; background: linear-gradient(180deg, var(--accent), transparent); }
+.section--flow :is(.case, .review, .picker__card, .shot, .factor) { background: var(--paper); }
+.section--flow .slot { background-color: #eceff4; }
+
+.toc { max-width: 640px; margin: 0 auto; border-top: 1.5px solid var(--ink); }
+.toc a { display: flex; align-items: center; gap: 20px; padding: 20px 4px; border-bottom: 1px solid var(--line); font-size: clamp(17px, 1.9vw, 21px); font-weight: 700; transition: color 0.2s, padding 0.3s var(--ease); }
+.toc a::after { content: "↓"; margin-left: auto; color: var(--accent); }
+.toc a:hover { color: var(--accent); padding-left: 12px; }
+.toc b { font-size: 15px; font-weight: 800; color: var(--accent); }
+
+.maker { max-width: 720px; text-align: center; }
+.maker__photo { width: 132px; height: 132px; aspect-ratio: 1; margin: 0 auto 28px; border-radius: 50%; font-size: 12px; }
+.maker .lead { margin-left: auto; margin-right: auto; }
+.maker__name { margin: 24px 0 32px; font-weight: 800; }
