@@ -1149,3 +1149,5 @@ body { background: #fff; color: var(--ink); }
 }
 .vslot { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
 .vslot::before { position: static; margin: 0; flex: none; }
+.rcard__text { min-height: 120px; font-size: 15px; }
+.rcard:not(.scard) .rcard__in { margin-top: 14px; }
