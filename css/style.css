@@ -1063,3 +1063,10 @@ body { background: #fff; color: var(--ink); }
 .vow::before { background: rgba(255, 255, 255, 0.9); }
 .section--flow.rev { background-position: center 20%; }
 .rev::before { background: rgba(28, 31, 38, 0.84); }
+
+/* 01 설명 상자: 이야기 글 */
+.note__title { margin-top: 22px; font-size: clamp(21px, 2.3vw, 28px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.4; }
+.note__story p { margin-top: 20px; font-size: clamp(15.5px, 1.5vw, 18px); line-height: 1.85; color: #3c4656; }
+.note__story strong { color: var(--ink); }
+.note__story .note__end { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); font-size: clamp(17px, 1.7vw, 20px); color: var(--ink); }
+.vow { margin-bottom: 0; }
