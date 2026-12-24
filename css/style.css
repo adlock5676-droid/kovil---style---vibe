@@ -1231,7 +1231,7 @@ body { background: #fff; color: var(--ink); }
 .uflow__top h2 { margin-top: 12px; font-size: clamp(26px, 3.2vw, 40px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.3; word-break: keep-all; }
 .uflow__top h2 em { font-style: normal; color: var(--sky); }
 .uflow__top > p:last-child { margin-top: 10px; font-size: 16px; color: var(--muted-on-dark); }
-.uflow__list { display: grid; grid-template-columns: repeat(6, 1fr); }
+.uflow__list { display: grid; grid-template-columns: repeat(5, 1fr); }
 .uflow__col { position: relative; display: flex; flex-direction: column; min-width: 0; }
 .uflow__head { position: relative; display: grid; justify-items: center; gap: 12px; padding-bottom: 16px; text-align: center; }
 .uflow__head b { position: relative; z-index: 1; padding: 7px 16px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 999px; background: #0a1322; font-size: 13.5px; font-weight: 700; white-space: nowrap; }
