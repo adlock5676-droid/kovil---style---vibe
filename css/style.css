@@ -1361,7 +1361,6 @@ body { background: #fff; color: var(--ink); }
 .qnow__star { position: absolute; width: clamp(18px, 2.6vw, 30px); fill: #fff; animation: qnow-twinkle 1.6s ease-in-out infinite; }
 .qnow__star--a { top: 30%; left: 8%; }
 .qnow__star--b { top: 16%; right: 10%; animation-delay: 0.8s; }
-.qnow__in:hover .qnow__box { background: #fff; color: #17181a; }
 @keyframes qnow-drop { from { opacity: 0; transform: translateY(-24px); } to { opacity: 1; transform: none; } }
 @keyframes qnow-pulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.35); } 50% { transform: scale(1.04); box-shadow: 0 0 0 16px rgba(255, 255, 255, 0); } }
 @keyframes qnow-arrow { 0%, 100% { transform: translateY(-6px); opacity: 0.45; } 50% { transform: translateY(8px); opacity: 1; } }
@@ -1380,5 +1379,17 @@ body { background: #fff; color: var(--ink); }
 .qnow__star { width: clamp(14px, 1.8vw, 20px); fill: var(--accent); }
 .qnow__star--a { left: 22%; }
 .qnow__star--b { right: 24%; }
-.qnow__in:hover .qnow__box { background: var(--ink); color: #fff; }
 @keyframes qnow-pulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(18, 87, 214, 0.3); } 50% { transform: scale(1.04); box-shadow: 0 0 0 12px rgba(18, 87, 214, 0); } }
+
+/* 바로 견적확인: 한 단계 더 작게 */
+.qnow__in { padding: clamp(36px, 4.4vw, 56px) var(--gutter); }
+.qnow__title { gap: 8px; }
+.qnow__top { font-size: clamp(22px, 3.2vw, 32px); }
+.qnow__box { border-width: 3px; border-radius: 10px; font-size: clamp(24px, 3.6vw, 36px); }
+.qnow__arrows { gap: 10px; margin-top: 16px; }
+.qnow__arrows svg { width: clamp(16px, 2vw, 22px); }
+.qnow__sub { margin-top: 12px; font-size: clamp(14px, 1.5vw, 16px); }
+.qnow__star { width: 14px; }
+.qnow__star--a { left: 30%; }
+.qnow__star--b { right: 31%; }
+@keyframes qnow-pulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(18, 87, 214, 0.3); } 50% { transform: scale(1.04); box-shadow: 0 0 0 8px rgba(18, 87, 214, 0); } }
