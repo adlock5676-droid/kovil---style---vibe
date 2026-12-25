@@ -1427,3 +1427,6 @@ body { background: #fff; color: var(--ink); }
   .qcard__line { font-size: 21px; }
   .qcard__body { font-size: 13.5px; }
 }
+
+/* 견적 카드: 모서리 아주 살짝 둥글게 */
+.qcard { border-radius: 8px; }
