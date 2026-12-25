@@ -1474,3 +1474,24 @@ body { background: #fff; color: var(--ink); }
   .svc__list { grid-template-columns: repeat(2, 1fr); row-gap: 26px; }
   .svc__panel--free { margin-top: 18px; }
 }
+
+/* 쓰레기집: 청소 중 / 청소 후 영상 비교 (배너와 같은 폭의 어두운 패널) */
+.ba { margin-bottom: clamp(16px, 2vw, 24px); padding: clamp(32px, 4.4vw, 56px) clamp(18px, 3.6vw, 48px) clamp(24px, 3vw, 36px); border-radius: 28px; background: #0a0f18; color: #fff; text-align: left; }
+.ba__title { font-size: clamp(24px, 3.4vw, 40px); font-weight: 800; line-height: 1.3; letter-spacing: -0.03em; }
+.ba__title em { font-style: normal; color: #4cc3ff; }
+.ba__grid { display: grid; grid-template-columns: 1fr 1fr; margin-top: clamp(28px, 3.6vw, 44px); }
+.ba__col { display: flex; flex-direction: column; margin: 0; }
+.ba__head { display: flex; align-items: center; gap: 8px; padding: clamp(12px, 1.6vw, 18px) clamp(14px, 1.8vw, 22px); font-size: clamp(13px, 1.4vw, 17px); font-weight: 500; letter-spacing: 0.04em; }
+.ba__head i { width: 0; height: 0; border: solid transparent; border-width: 6px 0 6px 10px; border-left-color: #fff; }
+.ba__media { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; background: #161d2a; }
+.ba__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ba__media .slot__label { padding: 0 14px; font-size: 12px; line-height: 1.6; text-align: center; color: #ffb561; word-break: keep-all; }
+.ba__media.has-video .slot__label { display: none; }
+.ba__col figcaption { padding: clamp(12px, 1.6vw, 18px); background: #4a4f58; font-size: clamp(15px, 1.7vw, 20px); font-weight: 700; text-align: center; }
+.ba__col--after .ba__head, .ba__col--after figcaption { background: linear-gradient(90deg, #1257d6, #2f8cff); }
+.ba__col--after .ba__media { background: #1a2538; box-shadow: inset 0 0 0 1px rgba(47, 140, 255, 0.5); }
+.ba__note { margin-top: 12px; font-size: 12px; text-align: right; color: rgba(255, 255, 255, 0.65); }
+@media (max-width: 760px) {
+  .ba { border-radius: 22px; }
+  .ba__media { aspect-ratio: 3 / 4; }
+}
