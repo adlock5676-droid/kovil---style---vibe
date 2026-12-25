@@ -1561,3 +1561,7 @@ body { background: #fff; color: var(--ink); }
 @keyframes onoff-check { 0%, 10% { stroke-dashoffset: 40; } 24%, 100% { stroke-dashoffset: 0; } }
 @media (max-width: 760px) { .onoff__spin, .onoff__done { width: 46px; } }
 @media (prefers-reduced-motion: reduce) { .onoff__spin circle, .onoff__done, .onoff__done path { animation: none; } .onoff__spin circle { opacity: 0.7; } }
+
+/* 두 줄 카피: 둘째 줄에 형광펜 강조 */
+.hlcopy { padding: clamp(36px, 4.6vw, 60px) 0 clamp(40px, 5vw, 64px); font-size: clamp(20px, 2.6vw, 30px); font-weight: 800; line-height: 1.5; letter-spacing: -0.03em; text-align: center; color: var(--ink); }
+.hlcopy mark { padding: 0 6px; background: linear-gradient(transparent 12%, #d5e4ff 12%, #d5e4ff 92%, transparent 92%); color: inherit; }
