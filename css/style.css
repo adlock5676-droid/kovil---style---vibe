@@ -1398,3 +1398,32 @@ body { background: #fff; color: var(--ink); }
 .qnow__box { padding: 0; border: 0; border-radius: 0; }
 .qnow__title { gap: 6px; }
 @keyframes qnow-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+/* 쓰레기집: 견적 카드뉴스 3 x 3 (어두운 사진 + 흰 글씨 + 파란 강조) */
+.qsec { padding: 0 0 clamp(64px, 8vw, 110px); }
+.qcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.8vw, 24px); }
+.qcard { position: relative; display: flex; flex-direction: column; aspect-ratio: 4 / 5; padding: clamp(18px, 2vw, 26px); overflow: hidden; background: #10141b; color: #fff; isolation: isolate; }
+.qcard__bg { position: absolute; inset: 0; z-index: -1; display: grid; place-items: center; background-size: cover; background-position: center; }
+.qcard__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 12, 20, 0.62) 0%, rgba(8, 12, 20, 0.5) 40%, rgba(5, 8, 14, 0.94) 78%, #05080e 100%); }
+.qcard__bg .slot__label { position: relative; z-index: 1; padding: 0 16px; font-size: 12px; line-height: 1.6; text-align: center; color: #ffb561; }
+.qcard__bg.has-img .slot__label { display: none; }
+.qcard__top { display: flex; align-items: center; justify-content: space-between; }
+.qcard__top i { display: flex; gap: 3px; }
+.qcard__top i::before, .qcard__top i::after { content: ""; width: 7px; height: 10px; background: #fff; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.qcard__top span { padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); font-size: 12px; font-weight: 500; letter-spacing: 0.04em; }
+.qcard__label { margin-top: clamp(16px, 2.2vw, 28px); font-size: clamp(12px, 1.05vw, 14px); color: rgba(255, 255, 255, 0.85); }
+.qcard__line { margin-top: 8px; font-size: clamp(18px, 1.9vw, 25px); font-weight: 700; line-height: 1.35; letter-spacing: -0.03em; word-break: keep-all; }
+.qcard__rule { flex: 1; min-height: 16px; width: 1px; margin: 14px 0 14px 4px; background: rgba(255, 255, 255, 0.55); }
+.qcard__cost { font-size: clamp(20px, 2.1vw, 28px); font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; }
+.qcard__cost strong { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 2px; font-size: clamp(22px, 2.4vw, 32px); font-weight: 800; color: #4d94ff; }
+.qcard__cost .todo { font-size: 11px; background: rgba(255, 190, 90, 0.12); color: #ffcf8a; border-color: rgba(255, 190, 90, 0.5); }
+.qcard__body { margin-top: 10px; font-size: clamp(12.5px, 1.08vw, 14.5px); line-height: 1.6; color: rgba(255, 255, 255, 0.92); word-break: keep-all; }
+.qcard__foot { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.5); font-size: 11.5px; color: rgba(255, 255, 255, 0.75); white-space: nowrap; }
+@media (max-width: 900px) {
+  .qsec .wrap { padding: 0; }
+  .qcards { display: flex; gap: 12px; padding: 0 var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .qcards::-webkit-scrollbar { display: none; }
+  .qcard { flex: 0 0 min(80vw, 340px); padding: 20px; scroll-snap-align: center; }
+  .qcard__line { font-size: 21px; }
+  .qcard__body { font-size: 13.5px; }
+}
