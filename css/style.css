@@ -1442,3 +1442,6 @@ body { background: #fff; color: var(--ink); }
   .qcard__line { font-size: 18px; }
   .qcard__body { font-size: 12.5px; }
 }
+
+/* 견적 카드: 한줄평을 뺀 뒤 세로선은 자리만 남김 */
+.qcard__rule { background: none; }
