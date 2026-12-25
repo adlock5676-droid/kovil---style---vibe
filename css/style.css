@@ -1430,3 +1430,15 @@ body { background: #fff; color: var(--ink); }
 
 /* 견적 카드: 모서리 아주 살짝 둥글게 */
 .qcard { border-radius: 8px; }
+
+/* 견적 카드: 글씨 한 단계 작게 */
+.qcard__label { font-size: clamp(11px, 0.9vw, 12.5px); }
+.qcard__line { font-size: clamp(16px, 1.55vw, 20px); }
+.qcard__cost { font-size: clamp(16px, 1.6vw, 21px); }
+.qcard__cost strong { font-size: clamp(18px, 1.85vw, 24px); }
+.qcard__body { font-size: clamp(12px, 0.95vw, 13px); }
+.qcard__foot { font-size: 11px; }
+@media (max-width: 900px) {
+  .qcard__line { font-size: 18px; }
+  .qcard__body { font-size: 12.5px; }
+}
