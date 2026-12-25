@@ -1575,3 +1575,12 @@ body { background: #fff; color: var(--ink); }
 
 /* 강조 카피 위의 점 세 개 */
 .hlcopy::before { content: ""; display: block; width: 57px; height: 8px; margin: 0 auto clamp(22px, 2.8vw, 32px); background: radial-gradient(circle, #b9c2cf 4px, transparent 4.5px) 0 0 / 19px 8px repeat-x; }
+
+/* 강조 카피 위의 점 세 개: 세로로, 아래로 갈수록 진해지며 차례로 켜짐 */
+.hlcopy::before { width: 7px; height: 7px; margin: 0 auto calc(36px + clamp(20px, 2.6vw, 30px)); border-radius: 50%; background: #d3def2; box-shadow: 0 18px 0 #8fb1f0, 0 36px 0 #1257d6; animation: hl-dots 1.8s ease-in-out infinite; }
+@keyframes hl-dots {
+  0%, 100% { background: #1257d6; box-shadow: 0 18px 0 #d3def2, 0 36px 0 #d3def2; }
+  33% { background: #8fb1f0; box-shadow: 0 18px 0 #1257d6, 0 36px 0 #d3def2; }
+  66% { background: #d3def2; box-shadow: 0 18px 0 #8fb1f0, 0 36px 0 #1257d6; }
+}
+@media (prefers-reduced-motion: reduce) { .hlcopy::before { animation: none; } }
