@@ -1525,3 +1525,15 @@ body { background: #fff; color: var(--ink); }
   .onoff__half { aspect-ratio: 1 / 1; }
 }
 @media (prefers-reduced-motion: reduce) { .onoff__bar i { animation: none; width: 60%; } }
+
+/* 청소 진행 중 / 청소 완료: 좌우로 나란히 */
+.onoff { position: relative; display: grid; grid-template-columns: 1fr 1fr; }
+.onoff__half { aspect-ratio: 1 / 1; }
+@media (max-width: 760px) {
+  .onoff__half { aspect-ratio: 3 / 5; }
+  .onoff__half b { font-size: 17px; }
+  .onoff__bar { width: 124px; height: 40px; padding: 5px; }
+  .onoff__bar i { min-width: 30px; }
+  .onoff__half--done .onoff__bar i { width: 30px; }
+  .onoff__media .slot__label { font-size: 11px; padding: 12px 8px; }
+}
