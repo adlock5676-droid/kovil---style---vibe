@@ -1498,3 +1498,7 @@ body { background: #fff; color: var(--ink); }
 
 /* 청소 중/후 비교 상자: 모서리 둥글게 */
 .ba__grid { border-radius: 16px; overflow: hidden; }
+
+/* 청소 중/후: 두 칸을 살짝 떼고 각각 둥글게 */
+.ba__grid { gap: clamp(8px, 1.2vw, 14px); border-radius: 0; overflow: visible; }
+.ba__col { border-radius: 16px; overflow: hidden; background: #131924; }
