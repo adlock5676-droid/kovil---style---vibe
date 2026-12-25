@@ -1572,3 +1572,6 @@ body { background: #fff; color: var(--ink); }
 /* 미리보는 두다 서비스: 색이 들어간 납작한 이모지풍 아이콘 */
 .svc__ico svg { width: 62%; fill: initial; stroke: none; stroke-width: initial; }
 .svc__panel--free .svc__ico { background: rgba(255, 255, 255, 0.14); }
+
+/* 강조 카피 위의 점 세 개 */
+.hlcopy::before { content: ""; display: block; width: 46px; height: 8px; margin: 0 auto clamp(22px, 2.8vw, 32px); background: radial-gradient(circle, #b9c2cf 4px, transparent 4.5px) 0 0 / 19px 8px repeat-x; }
