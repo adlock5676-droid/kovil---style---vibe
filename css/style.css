@@ -1445,3 +1445,6 @@ body { background: #fff; color: var(--ink); }
 
 /* 견적 카드: 한줄평을 뺀 뒤 세로선은 자리만 남김 */
 .qcard__rule { background: none; }
+
+/* 질문 세 줄 + 바로 견적확인 */
+.qnow__ask { padding-top: clamp(56px, 7vw, 96px); }
