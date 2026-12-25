@@ -1495,3 +1495,6 @@ body { background: #fff; color: var(--ink); }
   .ba { border-radius: 22px; }
   .ba__media { aspect-ratio: 3 / 4; }
 }
+
+/* 청소 중/후 비교 상자: 모서리 둥글게 */
+.ba__grid { border-radius: 16px; overflow: hidden; }
