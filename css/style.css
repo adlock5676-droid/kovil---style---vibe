@@ -1502,3 +1502,26 @@ body { background: #fff; color: var(--ink); }
 /* 청소 중/후: 두 칸을 살짝 떼고 각각 둥글게 */
 .ba__grid { gap: clamp(8px, 1.2vw, 14px); border-radius: 0; overflow: visible; }
 .ba__col { border-radius: 16px; overflow: hidden; background: #131924; }
+
+/* 쓰레기집: 청소 진행 중(로딩 바) / 청소 완료 — 위아래로 붙은 두 영상 */
+.onoff { margin-bottom: clamp(16px, 2vw, 24px); border-radius: 28px; overflow: hidden; background: #0a0f18; color: #fff; }
+.onoff__half { position: relative; display: grid; place-items: center; margin: 0; aspect-ratio: 16 / 7; overflow: hidden; }
+.onoff__media { position: absolute; inset: 0; display: grid; justify-items: center; align-items: start; background: #1a212d; }
+.onoff__half--done .onoff__media { background: #24344d; }
+.onoff__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.onoff__media::after { content: ""; position: absolute; inset: 0; background: rgba(6, 10, 18, 0.28); }
+.onoff__media .slot__label { position: relative; z-index: 1; padding: 16px; font-size: 12px; text-align: center; color: #ffb561; word-break: keep-all; }
+.onoff__media.has-video .slot__label { display: none; }
+.onoff__half figcaption { position: relative; display: grid; justify-items: center; gap: clamp(12px, 1.6vw, 18px); text-shadow: 0 1px 14px rgba(0, 0, 0, 0.5); }
+.onoff__half b { font-size: clamp(19px, 2.4vw, 28px); font-weight: 700; letter-spacing: -0.02em; }
+.onoff__bar { position: relative; width: clamp(150px, 17vw, 200px); height: clamp(44px, 5vw, 58px); padding: 6px; border-radius: 999px; background: rgba(176, 180, 186, 0.92); overflow: hidden; }
+.onoff__bar i { display: block; height: 100%; min-width: calc(clamp(44px, 5vw, 58px) - 12px); border-radius: 999px; background: #fff; animation: onoff-load 3.2s cubic-bezier(0.5, 0, 0.2, 1) infinite; }
+.onoff__half--done .onoff__bar { background: #2f8cff; }
+.onoff__half--done .onoff__bar i { width: calc(clamp(44px, 5vw, 58px) - 12px); margin-left: auto; animation: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231257d6' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 56% no-repeat; }
+.onoff__brand { position: absolute; left: 0; right: 0; bottom: clamp(14px, 2vw, 24px); font-size: clamp(17px, 2vw, 24px); font-weight: 800; letter-spacing: -0.02em; text-align: center; }
+@keyframes onoff-load { 0% { width: 0; } 80%, 100% { width: 88%; } }
+@media (max-width: 760px) {
+  .onoff { border-radius: 22px; }
+  .onoff__half { aspect-ratio: 1 / 1; }
+}
+@media (prefers-reduced-motion: reduce) { .onoff__bar i { animation: none; width: 60%; } }
