@@ -1568,3 +1568,7 @@ body { background: #fff; color: var(--ink); }
 
 /* 강조 카피가 전후 영상 위로 올라감 */
 .hlcopy { padding: 0 0 clamp(28px, 3.6vw, 44px); }
+
+/* 미리보는 두다 서비스: 색이 들어간 납작한 이모지풍 아이콘 */
+.svc__ico svg { width: 62%; fill: initial; stroke: none; stroke-width: initial; }
+.svc__panel--free .svc__ico { background: rgba(255, 255, 255, 0.14); }
