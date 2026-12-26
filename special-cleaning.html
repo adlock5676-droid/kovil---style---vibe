@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>특수청소 | 두다종합환경</title>
-  <meta name="description" content="고독사·사고 현장, 쓰레기집, 오래 방치된 집. 일반 청소로 해결되지 않는 현장을 오염 제거부터 냄새 처리까지 책임집니다.">
+  <meta name="description" content="화재 청소, 공장 청소, 침수 뒤 정리, 고독사 현장, 악취 제거. 일반 청소로 안 되는 현장은 두다종합환경 특수청소에 전화 한 통이면 됩니다.">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
 
-  <header class="header">
+  <header class="header is-solid" data-solid>
     <div class="wrap header__in">
       <a class="logo" href="index.html" aria-label="두다종합환경 홈"><span class="logo__word">DUDA</span><span class="logo__sub">두다종합환경</span></a>
       <nav class="nav" id="nav" aria-label="주요 메뉴">
@@ -39,174 +39,281 @@
   </header>
 
   <main id="main">
-    <!-- ① 후킹 -->
-    <section class="hero hero--sub">
-      <div class="hero__media" data-img="images/special-hero.jpg"></div>
+    <!-- 배너 -->
+    <section class="banner">
       <div class="wrap">
-        <div class="hero__copy">
-          <p class="crumb"><a href="index.html">홈</a> / 특수청소</p>
-          <h1 class="h-serif h1">어떻게 설명해야 할지<br>모르셔도 괜찮습니다.<br><em class="point">저희는 익숙합니다.</em></h1>
-          <p class="lead">고독사·사고 현장, 쓰레기가 쌓인 집, 오래 방치된 공간. 일반 청소로는 해결되지 않는 현장을 오염 제거부터 냄새 처리까지 끝냅니다.</p>
-          <div class="btn-row">
-            <a class="btn btn--call" href="#contact" data-phone>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              <span>전화 상담 <span data-phone-text></span></span>
-            </a>
-            <a class="btn btn--ghost" href="#method">어떻게 작업하는지 보기</a>
+        <div class="banner__card banner__card--bright banner__card--sp">
+          <div class="banner__media">
+            <video style="object-position:50% 35%" autoplay muted loop playsinline preload="metadata" poster="images/sp-hero-poster.jpg" aria-hidden="true" tabindex="-1">
+              <source src="images/sp-hero.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="banner__copy">
+            <p class="sphero__ask">다른 곳에서는 어렵다고 하던가요?</p>
+            <h1 class="sphero__title">
+              <span class="sphero__rot" aria-hidden="true"><span><b>화재 청소</b><b>공장 청소</b><b>침수 복구</b><b>고독사 현장</b><b>악취 제거</b><b>화재 청소</b></span></span>
+              <span class="sphero__sr">화재 청소, 공장 청소, 침수 복구, 고독사 현장, 악취 제거.</span>
+              <span class="sphero__rest">두다는 됩니다.</span>
+            </h1>
+            <ul class="sphero__all" aria-hidden="true"><li>화재 청소</li><li>공장 청소</li><li>침수 복구</li><li>고독사 현장</li><li>악취 제거</li></ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ② 공감: 내 경우도 해당되는지 -->
-    <section class="section" id="cases">
-      <div class="wrap split">
-        <div class="section-head split__head reveal">
-          <p class="eyebrow">이런 때 연락 주십니다</p>
-          <h2 class="h-serif h2">흔한 일은 아니지만,<br>누구에게나 생길 수 있는 일입니다.</h2>
-        </div>
-        <ul class="rows rows--stack">
-          <li class="reveal"><h3 class="h3">고독사 · 사고 현장</h3><p>가족이나 세입자가 홀로 돌아가신 뒤 시간이 지나 발견된 현장입니다. 오염된 부분을 제거하고 소독과 탈취까지 마쳐, 다시 들어갈 수 있는 상태로 되돌립니다.</p></li>
-          <li class="reveal"><h3 class="h3">쓰레기가 쌓인 집</h3><p>여러 사정으로 오랫동안 치우지 못한 집입니다. 필요한 물건을 가려낸 뒤 나머지를 반출하고, 바닥과 벽에 밴 오염까지 정리합니다.</p></li>
-          <li class="reveal"><h3 class="h3">오래 방치된 빈집 · 공실</h3><p>곰팡이와 악취, 해충이 생긴 공간입니다. 원인이 되는 것부터 걷어 내고 다시 쓸 수 있게 만듭니다.</p></li>
-          <li class="reveal"><h3 class="h3">화재 · 침수 뒤 정리</h3><p>그을음과 탄 냄새, 물에 젖은 살림을 정리합니다. 살릴 수 있는 것과 버려야 할 것을 함께 가려 드립니다.</p></li>
+    <!-- 1. 공감 -->
+    <section class="qnow" id="empathy">
+      <div class="wrap qnow__ask">
+        <ul class="askrow reveal">
+          <li>특수청소는 <strong>부르는 게 값이라던데요.</strong></li>
+          <li>돈은 돈대로 쓰고, <strong>대충 하고 가면 어쩌죠?</strong></li>
+          <li>그을음과 기름때, <strong>정말 깔끔하게 지워질까요?</strong></li>
         </ul>
       </div>
     </section>
 
-    <!-- ③ 스토리: 이 일을 대하는 태도 -->
-    <section class="section section--dark" id="story">
+    <!-- 1-2. 특수청소 범위 -->
+    <section class="qnow scopesec" id="scope">
       <div class="wrap">
-        <div class="story story--flip">
-          <div class="slot slot--tall reveal" data-img="images/special-work.jpg" data-alt="보호 장비를 갖추고 작업 중인 모습">
-            <span class="slot__label">보호 장비를 갖추고 작업 중인 모습 사진<br>images/special-work.jpg</span>
+        <p class="hlcopy reveal">일반 청소로 안 되는 곳,<br><mark>전부 특수청소입니다</mark></p>
+        <ul class="spscope reveal" aria-label="특수청소에 해당하는 현장">
+          <li><i aria-hidden="true"></i>화재 청소</li>
+          <li><i aria-hidden="true"></i>공장 청소</li>
+          <li><i aria-hidden="true"></i>고독사 · 사고 현장</li>
+          <li><i aria-hidden="true"></i>침수 · 누수 뒤 정리</li>
+          <li><i aria-hidden="true"></i>악취 제거</li>
+          <li><i aria-hidden="true"></i>해충이 생긴 집</li>
+          <li><i aria-hidden="true"></i>반려동물 냄새</li>
+          <li><i aria-hidden="true"></i>곰팡이 제거</li>
+          <li><i aria-hidden="true"></i>오래 비워 둔 집 · 공실</li>
+          <li><i aria-hidden="true"></i>창고 · 지하실</li>
+        </ul>
+        <p class="spscope__call reveal">하나라도 해당되면, <a href="#contact" data-phone>두다에 연락 주시면 됩니다<span aria-hidden="true">→</span></a></p>
+        <p class="spscope__note reveal">목록에 없는 현장도 괜찮습니다. 전화로 상황만 말씀해 주세요.</p>
+      </div>
+    </section>
+
+    <!-- 2. 현장 유형 카드 (3 x 2) -->
+    <section class="qsec" id="quotes">
+      <div class="wrap">
+        <ul class="qcards" tabindex="0" aria-label="현장 유형별 특수청소 아홉 가지">
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/special-case1.jpg" style="background-position:60% 50%"><span class="slot__label">images/special-case1.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>식품공장청소</strong><span class="qcard__price">[ 방문 견적 ]</span></p>
+            <p class="qcard__body">위생 점검은 다가오는데 바닥 물때가 그대로라 불안하셨죠. 고압 세척으로 바닥과 배수로의 묵은 때를 밀어냅니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/special-case2.jpg" style="background-position:62% 50%"><span class="slot__label">images/special-case2.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>생산라인청소</strong><span class="qcard__price">[ 방문 견적 ]</span></p>
+            <p class="qcard__body">라인을 세울 수 있는 시간이 짧아 엄두를 못 내셨을 겁니다. 멈추는 시간에 맞춰 설비 아래와 틈새까지 빨아들이고 닦습니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/special-case3.jpg" style="background-position:80% 50%"><span class="slot__label">images/special-case3.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>분진제거</strong><span class="qcard__price">[ 방문 견적 ]</span></p>
+            <p class="qcard__body">쓸어도 쓸어도 다시 쌓이는 분진에 지치셨죠. 기계 주변과 바닥에 눌어붙은 찌꺼기를 긁어내고 걷어 냅니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/special-case4.jpg" style="background-position:72% 50%"><span class="slot__label">images/special-case4.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>화재청소</strong><span class="qcard__price">[ 방문 견적 ]</span></p>
+            <p class="qcard__body">불은 꺼졌는데 그을음과 탄 냄새에 손댈 엄두가 안 나셨죠. 탄 것을 내보내고, 벽과 바닥의 그을음을 닦아 냅니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/special-case5.jpg" style="background-position:68% 50%"><span class="slot__label">images/special-case5.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>주방화재청소</strong><span class="qcard__price">[ 방문 견적 ]</span></p>
+            <p class="qcard__body">다시 문을 열 수 있을지부터 막막하셨을 겁니다. 탄 집기와 잔해를 걷어 내고, 천장과 후드의 그을음까지 닦습니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/special-case6.jpg" style="background-position:62% 50%"><span class="slot__label">images/special-case6.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>설비청소</strong><span class="qcard__price">[ 방문 견적 ]</span></p>
+            <p class="qcard__body">배관과 탱크 사이, 손이 닿지 않는 곳이 늘 마음에 걸리셨죠. 설비 주변 바닥과 구석의 오염을 문질러 걷어 냅니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/special-case7.jpg" style="background-position:42% 50%"><span class="slot__label">images/special-case7.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>바닥세척</strong><span class="qcard__price">[ 방문 견적 ]</span></p>
+            <p class="qcard__body">기름 낀 바닥에서 누가 미끄러질까 봐 조마조마하셨을 겁니다. 바닥 세척기로 기름때를 벗겨 내고 물기까지 잡습니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/special-case8.jpg" style="background-position:60% 50%"><span class="slot__label">images/special-case8.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>슬러지제거</strong><span class="qcard__price">[ 방문 견적 ]</span></p>
+            <p class="qcard__body">오래 쌓인 분진과 찌꺼기가 굳어 포기하고 계셨죠. 설비 주변에 쌓인 것을 걷어 내고 바닥을 세척합니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/special-case9.jpg" style="background-position:72% 50%"><span class="slot__label">images/special-case9.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>기름때제거</strong><span class="qcard__price">[ 방문 견적 ]</span></p>
+            <p class="qcard__body">닦아도 번지기만 하는 기름때가 골치였을 겁니다. 작업대와 기계 아래 눌어붙은 기름때를 녹여 닦아 냅니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+        </ul>
+      </div>
+      <div class="wrap">
+        <div class="qmore reveal">
+          <div class="qmore__ghosts" aria-hidden="true">
+            <i style="background-image:url(images/special-case6.jpg)"></i>
+            <i style="background-image:url(images/special-case8.jpg)"></i>
+            <i style="background-image:url(images/special-case3.jpg)"></i>
           </div>
-          <div class="story__text reveal">
-            <p class="eyebrow">이 일을 대하는 마음</p>
-            <h2 class="h-serif h2">현장에는 늘<br>누군가의 사정이 있습니다.</h2>
-            <p class="lead">치워야 할 것은 오염이지, 그곳에 살았던 사람의 시간이 아니라고 생각합니다.</p>
-            <p>그래서 판단하지 않고, 서두르지 않고, 남길 것을 먼저 여쭙니다. 사진 한 장, 통장 하나가 누군가에게는 전부일 수 있기 때문입니다.</p>
-            <p><span class="todo">기억에 남는 실제 현장 이야기를 3~4문장으로 넣어 주세요 (고객 동의 필요)</span></p>
+          <p class="qmore__pill"><i aria-hidden="true"></i><span>여기 다 담지 못한 현장이 훨씬 더 많습니다</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 전후 영상 + 작업 순서 -->
+    <section class="qnow qnow--proof" id="proof">
+      <div class="wrap">
+        <p class="hlcopy reveal">설명보다 먼저,<br><mark>같은 자리의 전과 후로 보여 드립니다</mark></p>
+        <div class="onoff reveal">
+          <figure class="onoff__half">
+            <div class="onoff__media" data-video="images/sp-before.mp4"><span class="slot__label">영상 들어갈 곳: 특수청소 중인 모습 · images/sp-before.mp4</span></div>
+            <figcaption><b>청소 진행 중</b><svg class="onoff__spin" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32.0" cy="8.0" r="3.4"/><circle cx="44.0" cy="11.2" r="3.4"/><circle cx="52.8" cy="20.0" r="3.4"/><circle cx="56.0" cy="32.0" r="3.4"/><circle cx="52.8" cy="44.0" r="3.4"/><circle cx="44.0" cy="52.8" r="3.4"/><circle cx="32.0" cy="56.0" r="3.4"/><circle cx="20.0" cy="52.8" r="3.4"/><circle cx="11.2" cy="44.0" r="3.4"/><circle cx="8.0" cy="32.0" r="3.4"/><circle cx="11.2" cy="20.0" r="3.4"/><circle cx="20.0" cy="11.2" r="3.4"/></svg></figcaption>
+          </figure>
+          <figure class="onoff__half onoff__half--done">
+            <div class="onoff__media" data-video="images/sp-after.mp4"><span class="slot__label">영상 들어갈 곳: 특수청소를 마친 모습 · images/sp-after.mp4</span></div>
+            <figcaption><b>청소 완료</b><svg class="onoff__done" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path d="M20 33l8.5 8.5L45 24"/></svg></figcaption>
+          </figure>
+          <p class="onoff__brand">duda</p>
+        </div>
+        <p class="onoff__note">이해를 돕기 위한 연출 영상입니다.</p>
+      </div>
+      <div class="wrap">
+        <p class="hlcopy hlcopy--next reveal">닦는 데서 끝나지 않습니다,<br><mark>다시 쓸 수 있는 상태로 돌려놓습니다</mark></p>
+        <div class="svc svc--flow reveal" id="services">
+          <h2 class="svc__title">미리보는 <em>두다</em> 특수청소</h2>
+          <p class="svc__sub">현장은 달라도, 이 순서는 지킵니다.</p>
+          <ol class="flow">
+            <li class="flow__step" style="--i:0"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 30l10 10" stroke="#2b4a7a" stroke-width="6.5" stroke-linecap="round"/><circle cx="20.5" cy="20.5" r="13.5" fill="#cfeaff" stroke="#3b8bff" stroke-width="4.5"/><path d="M20.5 12.5c.9 4.8 3.2 7.1 8 8-4.8.9-7.1 3.2-8 8-.9-4.8-3.2-7.1-8-8 4.8-.9 7.1-3.2 8-8z" fill="#fff"/></svg></span><span class="flow__no">STEP 1</span><b>현장 진단</b><small>오염이 어디까지 스몄는지 봅니다</small></li>
+            <li class="flow__step" style="--i:1"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="19" y="5" width="10" height="6" rx="2.5" fill="#5f7896"/><rect x="7" y="9" width="34" height="6.5" rx="3.2" fill="#5f7896"/><path d="M10.5 17.5h27l-2 21.9a4 4 0 0 1-4 3.6h-15a4 4 0 0 1-4-3.6z" fill="#9dbde3"/><rect x="17" y="22" width="3.4" height="15" rx="1.7" fill="#5f7896"/><rect x="27.6" y="22" width="3.4" height="15" rx="1.7" fill="#5f7896"/></svg></span><span class="flow__no">STEP 2</span><b>오염원 제거</b><small>탄 것, 젖은 것부터 걷어 냅니다</small></li>
+            <li class="flow__step" style="--i:2"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="21.8" y="3" width="4.4" height="23" rx="2.2" fill="#c98a4b"/><rect x="14" y="23" width="20" height="7" rx="2.5" fill="#f0564a"/><path d="M14.5 30h19l3.3 12.4a2 2 0 0 1-1.9 2.6H13.1a2 2 0 0 1-1.9-2.6z" fill="#ffd23f"/><rect x="18.4" y="35" width="2.8" height="10" rx="1.4" fill="#f2a82a"/><rect x="26.8" y="35" width="2.8" height="10" rx="1.4" fill="#f2a82a"/></svg></span><span class="flow__no">STEP 3</span><b>정밀 청소</b><small>그을음과 묵은 때를 닦습니다</small></li>
+            <li class="flow__step" style="--i:3"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="7" cy="7" r="1.8" fill="#bfe6ff"/><circle cx="4.5" cy="11.5" r="1.8" fill="#bfe6ff"/><circle cx="7" cy="16" r="1.8" fill="#bfe6ff"/><rect x="11" y="9" width="8" height="5" rx="2" fill="#2b4a7a"/><path d="M17 7h13.5a3.5 3.5 0 0 1 3.5 3.5V15H17z" fill="#2b4a7a"/><rect x="28" y="14" width="4.5" height="8" rx="2.2" fill="#f0564a"/><rect x="18.5" y="14" width="8" height="7" fill="#3b8bff"/><rect x="13" y="20" width="19" height="25" rx="5.5" fill="#5cc8f8"/><rect x="16.5" y="28" width="12" height="9" rx="2.5" fill="#fff"/></svg></span><span class="flow__no">STEP 4</span><b>살균 소독</b><small>남은 세균을 잡습니다</small></li>
+            <li class="flow__step" style="--i:4"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3.5l16.5 6v11.5c0 11-6.5 19-16.5 23.5C14 40 7.5 32 7.5 21V9.5z" fill="#2fcf8f"/><path d="M24 3.5l16.5 6v11.5c0 11-6.5 19-16.5 23.5z" fill="#21b87b"/><path d="M15.5 23.5l6 6L33 18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="flow__no">STEP 5</span><b>탈취 마무리</b><small>남은 냄새까지 잡고 마칩니다</small></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 누가 오나요? + 후기 -->
+    <section class="whosec">
+      <div class="wrap">
+        <div class="who" id="who">
+          <div class="who__head reveal">
+            <h2 class="who__q">현장에는 <em>누가 오나요?</em></h2>
+            <p class="who__sub">두다의 직영팀이 직접 방문합니다.</p>
+            <p class="who__count">이 외에도 총 <b>32+</b>명의 팀장님이 두다와 함께하고 있습니다.</p>
           </div>
+          <ul class="who__cols" data-auto data-speed="32" tabindex="0" aria-label="두다 현장 팀장 소개, 옆으로 흘러갑니다">
+            <li class="who__col">
+              <div class="who__fig"><img src="images/team-park-jihun.jpg" alt="박지훈 팀장" loading="lazy" decoding="async" style="object-position:52% 20%"></div>
+              <p class="who__name"><b>박지훈</b><span>팀장</span></p>
+              <p class="who__tag">“어쩌다 이렇게 됐는지 묻지 않습니다. 오늘부터 어떻게 치울지만 같이 이야기하겠습니다.”</p>
+            </li>
+            <li class="who__col">
+              <div class="who__fig"><img src="images/team-kim-gyeonghyeon.jpg" alt="김경현 팀장" loading="lazy" decoding="async" style="object-position:50% 20%"></div>
+              <p class="who__name"><b>김경현</b><span>팀장</span></p>
+              <p class="who__tag">“집에서 본 것은 집에 두고 나옵니다. 편하게 문만 열어 주세요.”</p>
+            </li>
+            <li class="who__col">
+              <div class="who__fig"><img src="images/team-kim-jinyeong.jpg" alt="김진영 팀장" loading="lazy" decoding="async" style="object-position:50% 20%"></div>
+              <p class="who__name"><b>김진영</b><span>팀장</span></p>
+              <p class="who__tag">“이웃이 모르도록 조용히 다녀가겠습니다. 걱정은 저희에게 맡겨 주세요.”</p>
+            </li>
+            <li class="who__col">
+              <div class="who__fig"><img src="images/team-park-juyeong.jpg" alt="박주영 팀장" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
+              <p class="who__name"><b>박주영</b><span>팀장</span></p>
+              <p class="who__tag">“끝났다고 먼저 말하지 않습니다. 같이 둘러보고, 괜찮다고 하실 때 마칩니다.”</p>
+            </li>
+            <li class="who__col">
+              <div class="who__fig"><img src="images/team-seo-yeongju.jpg" alt="서영주 팀장" loading="lazy" decoding="async" style="object-position:50% 20%"></div>
+              <p class="who__name"><b>서영주</b><span>팀장</span></p>
+              <p class="who__tag">“처음 말씀드린 금액 그대로 받습니다. 달라질 일이 있으면 시작 전에 먼저 말씀드리겠습니다.”</p>
+            </li>
+            <li class="who__col">
+              <div class="who__fig"><img src="images/team-kim-yeongjun.jpg" alt="김영준 팀장" loading="lazy" decoding="async" style="object-position:50% 15%"></div>
+              <p class="who__name"><b>김영준</b><span>팀장</span></p>
+              <p class="who__tag">“마친 뒤 3일 안에 불편한 점이 있으면 연락 주세요. 다시 가서 봐 드리겠습니다.”</p>
+            </li>
+          </ul>
         </div>
       </div>
-    </section>
-
-    <!-- ④ 가치 입증 1: 방법 -->
-    <section class="section section--white" id="method">
       <div class="wrap">
-        <div class="section-head reveal">
-          <p class="eyebrow">작업 방식</p>
-          <h2 class="h-serif h2">냄새가 다시 올라오지 않으려면,<br>순서가 중요합니다.</h2>
-          <p class="lead">겉만 닦으면 며칠 뒤 냄새가 돌아옵니다. 원인을 없애는 순서대로 작업합니다.</p>
+        <div class="talks">
+          <h2 class="talks__title reveal">어디에 맡길지 몰라 헤매던 분들이,<br><em>끝나고 보내 주신 말</em>입니다</h2>
+          <p class="talks__sub reveal">동의를 받아, 받은 그대로 옮겼습니다.</p>
+          <ul class="talks__list">
+            <li class="talk reveal">
+              <p class="talk__sample todo">예시 대화 · 실제 캡처로 교체</p>
+              <div class="talk__top"><i aria-hidden="true">‹</i><b>김OO 고객님</b><span aria-hidden="true">☰</span></div>
+              <div class="talk__body">
+                <p class="talk__date">2026년 0월 0일</p>
+                <p class="talk__msg talk__msg--you"><span>팀장님 오늘 고생 많으셨습니다</span></p>
+                <p class="talk__msg talk__msg--you"><span>뭐라고 설명해야 할지 몰랐는데 먼저 물어봐 주셔서 감사했어요</span><time>오후 5:20</time></p>
+                <p class="talk__msg talk__msg--me"><span>힘든 일 겪으셨는데 도울 수 있어 다행입니다</span><time>오후 5:20</time></p>
+                <p class="talk__msg talk__msg--you"><span>아버지 사진이랑 통장 챙겨 주신 것도 감사합니다</span><time>오후 5:20</time></p>
+              </div>
+            </li>
+            <li class="talk reveal">
+              <p class="talk__sample todo">예시 대화 · 실제 캡처로 교체</p>
+              <div class="talk__top"><i aria-hidden="true">‹</i><b>이OO 고객님</b><span aria-hidden="true">☰</span></div>
+              <div class="talk__body">
+                <p class="talk__date">2026년 0월 0일</p>
+                <p class="talk__msg talk__msg--you"><span>방금 가게 보고 왔습니다</span></p>
+                <p class="talk__msg talk__msg--you"><span>그을음이 하나도 안 보여서 놀랐어요</span><time>오후 2:04</time></p>
+                <p class="talk__msg talk__msg--me"><span>3일 안에 불편한 점 있으면 바로 연락 주세요</span><time>오후 2:04</time></p>
+                <p class="talk__msg talk__msg--you"><span>네 다음 주부터 바로 영업할 수 있겠어요</span><time>오후 2:04</time></p>
+              </div>
+            </li>
+            <li class="talk reveal">
+              <p class="talk__sample todo">예시 대화 · 실제 캡처로 교체</p>
+              <div class="talk__top"><i aria-hidden="true">‹</i><b>박OO 고객님</b><span aria-hidden="true">☰</span></div>
+              <div class="talk__body">
+                <p class="talk__date">2026년 0월 0일</p>
+                <p class="talk__msg talk__msg--you"><span>강아지 냄새 진짜 없어졌어요</span></p>
+                <p class="talk__msg talk__msg--you"><span>이웃분들 모르게 조용히 해 주셔서 감사해요</span><time>오전 10:31</time></p>
+                <p class="talk__msg talk__msg--me"><span>환기는 오늘 저녁까지만 해 주세요 :)</span><time>오전 10:31</time></p>
+                <p class="talk__msg talk__msg--you"><span>네!! 이제 손님 불러도 되겠어요</span><time>오전 10:31</time></p>
+              </div>
+            </li>
+          </ul>
         </div>
-        <ol class="steps">
-          <li class="reveal"><h3 class="h3">현장 진단</h3><p>오염이 어디까지 스며들었는지 확인하고 작업 범위를 정합니다.</p></li>
-          <li class="reveal"><h3 class="h3">오염원 제거</h3><p>오염된 물건과 자재를 걷어 내 밀봉한 뒤 반출합니다.</p></li>
-          <li class="reveal"><h3 class="h3">소독 · 탈취</h3><p>남은 균과 냄새 입자를 공간 전체에 걸쳐 처리합니다.</p></li>
-          <li class="reveal"><h3 class="h3">확인 · 인계</h3><p>작업 전후 사진과 함께 결과를 확인하고 마칩니다.</p></li>
-        </ol>
-        <p class="note"><span class="todo">실제 사용하는 장비·약품·공법이 있다면 각 단계에 구체적으로 적어 주세요</span></p>
       </div>
     </section>
 
-    <!-- ④ 가치 입증 2: 기록 -->
-    <section class="section" id="proof">
+    <!-- 5. 누적 고객 수 + 전화 -->
+    <section class="qnow" id="contact">
       <div class="wrap">
-        <div class="section-head section-head--center reveal">
-          <p class="eyebrow">현장 기록</p>
-          <h2 class="h-serif h2">같은 공간의 전과 후</h2>
-          <p class="lead">고객 동의를 받은 현장만 공개하며, 위치를 알 수 있는 부분은 가립니다.</p>
+        <div class="tally reveal">
+          <p class="tally__label">두다를 찾아주신 고객</p>
+          <i class="tally__line tally__line--top" aria-hidden="true"></i>
+          <p class="tally__big"><span class="tally__num" data-count="8320">8,320</span><span class="tally__unit">명</span><b>+</b></p>
+          <i class="tally__line" aria-hidden="true"></i>
+          <p class="tally__text"><em>어려운 현장</em>을 두다에 맡기셨습니다.</p>
+          <i class="tally__line tally__line--call" aria-hidden="true"></i>
+          <a class="tally__call" href="#" data-phone><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i><small>24시간 상담</small><span data-phone-text></span></a>
         </div>
-        <div class="pairs">
-          <figure class="pair reveal">
-            <div class="slot" data-img="images/special1-before.jpg" data-alt="특수청소 작업 전"><span class="slot__badge">전</span><span class="slot__label">images/<br>special1-before.jpg</span></div>
-            <div class="slot" data-img="images/special1-after.jpg" data-alt="특수청소 작업 후"><span class="slot__badge">후</span><span class="slot__label">images/<br>special1-after.jpg</span></div>
-            <figcaption><span class="todo">현장 설명</span></figcaption>
-          </figure>
-          <figure class="pair reveal">
-            <div class="slot" data-img="images/special2-before.jpg" data-alt="특수청소 작업 전"><span class="slot__badge">전</span><span class="slot__label">images/<br>special2-before.jpg</span></div>
-            <div class="slot" data-img="images/special2-after.jpg" data-alt="특수청소 작업 후"><span class="slot__badge">후</span><span class="slot__label">images/<br>special2-after.jpg</span></div>
-            <figcaption><span class="todo">현장 설명</span></figcaption>
-          </figure>
-          <figure class="pair reveal">
-            <div class="slot" data-img="images/special3-before.jpg" data-alt="특수청소 작업 전"><span class="slot__badge">전</span><span class="slot__label">images/<br>special3-before.jpg</span></div>
-            <div class="slot" data-img="images/special3-after.jpg" data-alt="특수청소 작업 후"><span class="slot__badge">후</span><span class="slot__label">images/<br>special3-after.jpg</span></div>
-            <figcaption><span class="todo">현장 설명</span></figcaption>
-          </figure>
-        </div>
-        <div class="reviews">
-          <figure class="review reveal"><blockquote><span class="todo">특수청소 고객 후기를 넣어 주세요</span></blockquote><cite><span class="todo">지역 · 고객 표기</span></cite></figure>
-          <figure class="review reveal"><blockquote><span class="todo">특수청소 고객 후기를 넣어 주세요</span></blockquote><cite><span class="todo">지역 · 고객 표기</span></cite></figure>
-          <figure class="review reveal"><blockquote><span class="todo">특수청소 고객 후기를 넣어 주세요</span></blockquote><cite><span class="todo">지역 · 고객 표기</span></cite></figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ④ 가치 입증 3: 비용의 근거 -->
-    <section class="section section--tint" id="cost">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="eyebrow">비용</p>
-          <h2 class="h-serif h2">비용은 이 세 가지로 정해집니다.</h2>
-          <p class="lead">현장을 확인하지 않고 금액을 단정하지 않습니다. 대신 무엇이 금액을 정하는지 먼저 알려드립니다.</p>
-        </div>
-        <ol class="factors">
-          <li class="factor reveal"><h3 class="h3">공간의 크기와 구조</h3><p>면적, 방의 수, 엘리베이터 유무처럼 작업 인원과 시간에 영향을 주는 조건입니다.</p></li>
-          <li class="factor reveal"><h3 class="h3">오염의 정도</h3><p>오염이 표면에 머물렀는지, 바닥재나 벽 안쪽까지 스며들었는지에 따라 작업 범위가 달라집니다.</p></li>
-          <li class="factor reveal"><h3 class="h3">치워야 할 양</h3><p>반출하고 처리해야 하는 물건과 폐기물의 양입니다.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- 마지막 망설임 해소 -->
-    <section class="section section--white" id="faq">
-      <div class="wrap split">
-        <div class="section-head split__head reveal">
-          <p class="eyebrow">자주 묻는 질문</p>
-          <h2 class="h-serif h2">특수청소,<br>많이 물으시는 것들</h2>
-          <p class="lead">여기에 없는 질문은 전화로 편하게 물어보세요.</p>
-        </div>
-        <div class="faq reveal">
-          <details>
-            <summary>현장에 제가 꼭 있어야 하나요?</summary>
-            <p><span class="todo">실제 운영 방식을 적어 주세요 (예: 열쇠 전달 후 사진·영상으로 보고)</span></p>
-          </details>
-          <details>
-            <summary>냄새가 정말 없어지나요?</summary>
-            <p>냄새는 원인이 남아 있으면 다시 올라옵니다. 그래서 탈취보다 오염원 제거를 먼저 합니다. <span class="todo">사후 관리·재방문 정책이 있다면 적어 주세요</span></p>
-          </details>
-          <details>
-            <summary>이웃에게 알려지지 않게 할 수 있나요?</summary>
-            <p><span class="todo">실제 운영 방식을 적어 주세요</span></p>
-          </details>
-          <details>
-            <summary>작업은 며칠이나 걸리나요?</summary>
-            <p><span class="todo">일반적인 소요 기간을 적어 주세요</span></p>
-          </details>
-          <details>
-            <summary>귀중품이나 서류가 나오면 어떻게 하나요?</summary>
-            <p>작업 중 발견되는 현금, 통장, 서류, 사진 등은 따로 모아 전달해 드립니다. 남기고 싶은 물건이 있다면 작업 전에 미리 말씀해 주세요.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- ⑤ CTA -->
-    <section class="cta" id="contact">
-      <div class="wrap">
-        <p class="eyebrow">특수청소 상담</p>
-        <h2 class="h-serif h2">상황만 말씀해 주세요.<br>그다음은 저희가 안내하겠습니다.</h2>
-        <p class="lead">주소와 대략의 상황만 알려 주셔도 상담이 가능합니다.</p>
-        <a class="cta__phone" href="#contact" data-phone data-phone-text></a>
-        <div class="btn-row">
-          <a class="btn btn--call" href="#contact" data-phone>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            지금 전화하기
-          </a>
-          <a class="btn btn--ghost" href="index.html#services">다른 서비스 보기</a>
-        </div>
-        <p class="call-note">24시간 상담</p>
       </div>
     </section>
   </main>

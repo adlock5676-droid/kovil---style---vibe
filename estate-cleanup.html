@@ -16,7 +16,7 @@
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
 
-  <header class="header">
+  <header class="header is-solid" data-solid>
     <div class="wrap header__in">
       <a class="logo" href="index.html" aria-label="두다종합환경 홈"><span class="logo__word">DUDA</span><span class="logo__sub">두다종합환경</span></a>
       <nav class="nav" id="nav" aria-label="주요 메뉴">
@@ -39,174 +39,277 @@
   </header>
 
   <main id="main">
-    <!-- ① 후킹 -->
-    <section class="hero hero--sub">
-      <div class="hero__media" data-img="images/estate-hero.jpg"></div>
+    <!-- 배너 -->
+    <section class="banner">
       <div class="wrap">
-        <div class="hero__copy">
-          <p class="crumb"><a href="index.html">홈</a> / 유품정리</p>
-          <h1 class="h-serif h1">보내드리는 일까지<br>남은 가족의 몫이라면,<br><em class="point">그 곁을 돕겠습니다.</em></h1>
-          <p class="lead">고인의 물건을 하나씩 확인하며 남길 것과 보낼 것을 가려냅니다. 정리부터 반출, 청소까지 한 번에 맡기실 수 있습니다.</p>
-          <div class="btn-row">
-            <a class="btn btn--call" href="#contact" data-phone>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              <span>전화 상담 <span data-phone-text></span></span>
-            </a>
-            <a class="btn btn--ghost" href="#method">어떻게 작업하는지 보기</a>
+        <div class="banner__card banner__card--bright banner__card--sp banner__card--letter">
+          <div class="banner__media">
+            <video style="object-position:50% 40%" autoplay muted loop playsinline preload="metadata" poster="images/estate-hero-poster.jpg" aria-hidden="true" tabindex="-1">
+              <source src="images/estate-hero.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="banner__copy">
+            <h1 class="letter__title">정리하러 갔다가,<br><em>그냥 앉아만 있다 오셨죠.</em></h1>
+            <div class="letter__body">
+              <p>다들 그러세요.</p>
+              <p>옷장 문 한 번 열었다가 닫고, <span>서랍 하나 보다가 하루가 가고요.</span></p>
+              <p>그러다 집 비워줘야 할 날짜는 다가오고, <span>마음은 더 급해지고요.</span></p>
+            </div>
+            <p class="letter__close">그럴 때 <b>저희를 부르시면 돼요.</b></p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ② 공감: 내 경우도 해당되는지 -->
-    <section class="section" id="cases">
-      <div class="wrap split">
-        <div class="section-head split__head reveal">
-          <p class="eyebrow">이런 때 연락 주십니다</p>
-          <h2 class="h-serif h2">마음의 준비가 되지 않아도,<br>정리해야 하는 때가 옵니다.</h2>
-        </div>
-        <ul class="rows rows--stack">
-          <li class="reveal"><h3 class="h3">부모님 댁을 정리해야 할 때</h3><p>오래 사신 집에는 살림이 많습니다. 가족이 며칠씩 매달려도 끝나지 않는 일을 맡아, 필요한 것만 남겨 드립니다.</p></li>
-          <li class="reveal"><h3 class="h3">멀리 살아 직접 오기 어려울 때</h3><p>현장에 오시기 어려운 경우에는 어떻게 확인받으며 진행할지 상담 때 함께 정합니다.</p></li>
-          <li class="reveal"><h3 class="h3">집을 비워 줘야 하는 기한이 있을 때</h3><p>임대 계약 만료나 매매 일정에 맞춰 정리와 반출 일정을 잡습니다.</p></li>
-          <li class="reveal"><h3 class="h3">특수청소가 함께 필요할 때</h3><p>홀로 돌아가신 뒤 시간이 지나 발견된 경우, 특수청소와 유품정리를 같이 진행합니다.</p></li>
+    <!-- 1. 공감 -->
+    <section class="qnow" id="empathy">
+      <div class="wrap qnow__ask">
+        <ul class="askrow reveal">
+          <li>오래 사신 집의 이 많은 살림, <strong>가족끼리 끝낼 수 있을까요?</strong></li>
+          <li>소중한 물건까지 <strong>같이 버려지면 어쩌죠?</strong></li>
+          <li>비워 줘야 할 날짜가 있는데 <strong>그 안에 될까요?</strong></li>
         </ul>
       </div>
     </section>
 
-    <!-- ③ 스토리: 이 일을 대하는 태도 -->
-    <section class="section section--dark" id="story">
+    <!-- 1-2. 서비스 범위 -->
+    <section class="qnow scopesec" id="scope">
       <div class="wrap">
-        <div class="story story--flip">
-          <div class="slot slot--tall reveal" data-img="images/estate-work.jpg" data-alt="물건을 분류하고 있는 모습">
-            <span class="slot__label">물건을 분류하고 있는 모습 사진<br>images/estate-work.jpg</span>
+        <p class="hlcopy reveal">이럴 때,<br><mark>유품정리를 맡기시면 됩니다</mark></p>
+        <ul class="spscope reveal" aria-label="유품정리에 해당하는 일">
+          <li><i aria-hidden="true"></i>부모님 댁 정리</li>
+          <li><i aria-hidden="true"></i>멀리 살아 오기 어려울 때</li>
+          <li><i aria-hidden="true"></i>비워 줄 날짜가 정해졌을 때</li>
+          <li><i aria-hidden="true"></i>귀중품 · 서류 찾기</li>
+          <li><i aria-hidden="true"></i>가구 · 가전 반출</li>
+          <li><i aria-hidden="true"></i>정리 뒤 청소</li>
+          <li><i aria-hidden="true"></i>고독사 뒤 정리</li>
+        </ul>
+        <p class="spscope__call reveal">하나라도 해당되면, <a href="#contact" data-phone>두다에 연락 주시면 됩니다<span aria-hidden="true">→</span></a></p>
+        <p class="spscope__note reveal">목록에 없어도 괜찮습니다. 전화로 상황만 말씀해 주세요.</p>
+      </div>
+    </section>
+
+    <!-- 2. 유형 카드 (3 x 2) -->
+    <section class="qsec" id="quotes">
+      <div class="wrap">
+        <ul class="qcards" tabindex="0" aria-label="유형별 유품정리 안내">
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/estate-case1.jpg" style="background-position:55% 50%"><span class="slot__label">사진 들어갈 곳: <br>images/estate-case1.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>유품정리</strong><span class="qcard__price">[ 전화 견적 ]</span></p>
+            <p class="qcard__body">오래 사신 집이라 어디서부터 손대야 할지 막막하셨죠. 높은 선반과 장 위까지 하나씩 내려 확인합니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/estate-case2.jpg" style="background-position:52% 50%"><span class="slot__label">사진 들어갈 곳: <br>images/estate-case2.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>의류·이불정리</strong><span class="qcard__price">[ 전화 견적 ]</span></p>
+            <p class="qcard__body">입으시던 옷을 차마 봉투에 담지 못하셨을 겁니다. 남기실 옷을 먼저 여쭙고, 나머지를 개어 정리합니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/estate-case3.jpg" style="background-position:85% 50%"><span class="slot__label">사진 들어갈 곳: <br>images/estate-case3.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>귀중품찾기</strong><span class="qcard__price">[ 전화 견적 ]</span></p>
+            <p class="qcard__body">어딘가에 통장과 서류가 있을 텐데 찾을 엄두가 안 나셨죠. 서랍을 하나하나 열어 보고 따로 모아 전달합니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/estate-case4.jpg" style="background-position:45% 50%"><span class="slot__label">사진 들어갈 곳: <br>images/estate-case4.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>기한정리</strong><span class="qcard__price">[ 전화 견적 ]</span></p>
+            <p class="qcard__body">계약 만료일은 다가오는데 집은 그대로라 초조하셨을 겁니다. 임대·매매 일정에 맞춰 정리와 반출 날짜를 잡습니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/estate-case5.jpg" style="background-position:48% 50%"><span class="slot__label">사진 들어갈 곳: <br>images/estate-case5.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>옷장정리</strong><span class="qcard__price">[ 전화 견적 ]</span></p>
+            <p class="qcard__body">옷장 문을 열었다가 그대로 닫으셨죠. 옷과 소지품을 하나씩 꺼내 확인하고 분류합니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/estate-case6.jpg" style="background-position:20% 50%"><span class="slot__label">사진 들어갈 곳: <br>images/estate-case6.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>사진·앨범정리</strong><span class="qcard__price">[ 전화 견적 ]</span></p>
+            <p class="qcard__body">사진을 보기 시작하면 하루가 다 가 버리셨을 겁니다. 사진과 앨범, 편지를 한데 모아 그대로 전해 드립니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/estate-case7.jpg" style="background-position:40% 50%"><span class="slot__label">사진 들어갈 곳: <br>images/estate-case7.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>가구·가전반출</strong><span class="qcard__price">[ 전화 견적 ]</span></p>
+            <p class="qcard__body">장롱과 냉장고를 어떻게 내보낼지부터 걱정이셨죠. 재활용할 것과 버릴 것을 나눠 한 번에 반출합니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/estate-case8.jpg" style="background-position:55% 50%"><span class="slot__label">사진 들어갈 곳: <br>images/estate-case8.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>원거리정리</strong><span class="qcard__price">[ 전화 견적 ]</span></p>
+            <p class="qcard__body">멀리 살아 자주 오갈 수 없어 미뤄 오셨죠. 어떻게 확인받으며 진행할지 상담 때 함께 정하고, 그대로 진행합니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/estate-case9.jpg" style="background-position:88% 50%"><span class="slot__label">사진 들어갈 곳: <br>images/estate-case9.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>유품전달</strong><span class="qcard__price">[ 전화 견적 ]</span></p>
+            <p class="qcard__body">버려도 되는지 가족끼리도 정하기 어려우셨죠. 결정하기 어려운 물건은 버리지 않고 따로 모아 여쭙니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+        </ul>
+      </div>
+      <div class="wrap">
+        <div class="qmore reveal">
+          <div class="qmore__ghosts" aria-hidden="true">
+            <i style="background-image:url(images/estate-case2.jpg);background-position:50% 30%"></i>
+            <i style="background-image:url(images/estate-case8.jpg);background-position:50% 30%"></i>
+            <i style="background-image:url(images/estate-case5.jpg);background-position:50% 30%"></i>
           </div>
-          <div class="story__text reveal">
-            <p class="eyebrow">이 일을 대하는 마음</p>
-            <h2 class="h-serif h2">물건이 아니라<br>한 사람의 시간을 정리합니다.</h2>
-            <p class="lead">버릴 것과 남길 것을 저희가 정하지 않습니다. 결정은 늘 가족의 몫입니다.</p>
-            <p>그래서 상자에 담기 전에 한 번 더 살핍니다. 서랍 안쪽의 사진, 책갈피에 끼워 둔 편지처럼 가족도 몰랐던 것이 나오기 때문입니다.</p>
-            <p><span class="todo">기억에 남는 실제 유품정리 이야기를 3~4문장으로 넣어 주세요 (고객 동의 필요)</span></p>
+          <p class="qmore__pill"><i aria-hidden="true"></i><span>여기 다 담지 못한 집이 훨씬 더 많습니다</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 전후 영상 + 작업 순서 -->
+    <section class="qnow qnow--proof" id="proof">
+      <div class="wrap">
+        <p class="hlcopy reveal">말보다 먼저,<br><mark>정리된 모습으로 보여 드립니다</mark></p>
+        <div class="onoff reveal">
+          <figure class="onoff__half">
+            <div class="onoff__media" data-video="images/estate-before.mp4"><span class="slot__label">영상 들어갈 곳: 정리 진행 중 모습 · images/estate-before.mp4</span></div>
+            <figcaption><b>정리 진행 중</b><svg class="onoff__spin" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32.0" cy="8.0" r="3.4"/><circle cx="44.0" cy="11.2" r="3.4"/><circle cx="52.8" cy="20.0" r="3.4"/><circle cx="56.0" cy="32.0" r="3.4"/><circle cx="52.8" cy="44.0" r="3.4"/><circle cx="44.0" cy="52.8" r="3.4"/><circle cx="32.0" cy="56.0" r="3.4"/><circle cx="20.0" cy="52.8" r="3.4"/><circle cx="11.2" cy="44.0" r="3.4"/><circle cx="8.0" cy="32.0" r="3.4"/><circle cx="11.2" cy="20.0" r="3.4"/><circle cx="20.0" cy="11.2" r="3.4"/></svg></figcaption>
+          </figure>
+          <figure class="onoff__half onoff__half--done">
+            <div class="onoff__media" data-video="images/estate-after.mp4"><span class="slot__label">영상 들어갈 곳: 정리 완료 모습 · images/estate-after.mp4</span></div>
+            <figcaption><b>정리 완료</b><svg class="onoff__done" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path d="M20 33l8.5 8.5L45 24"/></svg></figcaption>
+          </figure>
+          <p class="onoff__brand">duda</p>
+        </div>
+      </div>
+      <div class="wrap">
+        <p class="hlcopy hlcopy--next reveal">순서가 바뀌면 되찾을 수 없습니다,<br><mark>그래서 찾는 일을 먼저 합니다</mark></p>
+        <div class="svc svc--flow reveal" id="services">
+          <h2 class="svc__title">미리보는 <em>두다</em> 유품정리</h2>
+          <p class="svc__sub">남길 것을 먼저 찾고, 그다음에 비웁니다.</p>
+          <ol class="flow">
+            <li class="flow__step" style="--i:0"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 30l10 10" stroke="#2b4a7a" stroke-width="6.5" stroke-linecap="round"/><circle cx="20.5" cy="20.5" r="13.5" fill="#cfeaff" stroke="#3b8bff" stroke-width="4.5"/><path d="M20.5 12.5c.9 4.8 3.2 7.1 8 8-4.8.9-7.1 3.2-8 8-.9-4.8-3.2-7.1-8-8 4.8-.9 7.1-3.2 8-8z" fill="#fff"/></svg></span><span class="flow__no">STEP 1</span><b>사전 상담</b><small>꼭 찾을 물건부터 여쭙니다</small></li>
+            <li class="flow__step" style="--i:1"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="10" rx="3" fill="#a86f38"/><path d="M8 19h32v19a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z" fill="#d9a066"/><rect x="18" y="24" width="12" height="5" rx="2.5" fill="#fff"/></svg></span><span class="flow__no">STEP 2</span><b>유품 분류</b><small>귀중품·서류·사진을 가려냅니다</small></li>
+            <li class="flow__step" style="--i:2"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="11" width="26" height="21" rx="3.5" fill="#5cc8f8"/><path d="M29 17h8.5l7.5 8v7H29z" fill="#3b8bff"/><path d="M32.5 20.5h4l3.6 4.2h-7.6z" fill="#cfeaff"/><circle cx="13" cy="34.5" r="5.5" fill="#2b4a7a"/><circle cx="13" cy="34.5" r="2" fill="#fff"/><circle cx="35" cy="34.5" r="5.5" fill="#2b4a7a"/><circle cx="35" cy="34.5" r="2" fill="#fff"/></svg></span><span class="flow__no">STEP 3</span><b>반출 처리</b><small>재활용과 폐기로 나눠 내보냅니다</small></li>
+            <li class="flow__step" style="--i:3"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="21.8" y="3" width="4.4" height="23" rx="2.2" fill="#c98a4b"/><rect x="14" y="23" width="20" height="7" rx="2.5" fill="#f0564a"/><path d="M14.5 30h19l3.3 12.4a2 2 0 0 1-1.9 2.6H13.1a2 2 0 0 1-1.9-2.6z" fill="#ffd23f"/><rect x="18.4" y="35" width="2.8" height="10" rx="1.4" fill="#f2a82a"/><rect x="26.8" y="35" width="2.8" height="10" rx="1.4" fill="#f2a82a"/></svg></span><span class="flow__no">STEP 4</span><b>정리 청소</b><small>비운 공간을 청소합니다</small></li>
+            <li class="flow__step" style="--i:4"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3.5l16.5 6v11.5c0 11-6.5 19-16.5 23.5C14 40 7.5 32 7.5 21V9.5z" fill="#2fcf8f"/><path d="M24 3.5l16.5 6v11.5c0 11-6.5 19-16.5 23.5z" fill="#21b87b"/><path d="M15.5 23.5l6 6L33 18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="flow__no">STEP 5</span><b>유품 전달</b><small>모아 둔 물건을 전해 드립니다</small></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 누가 오나요? + 후기 -->
+    <section class="whosec">
+      <div class="wrap">
+        <div class="who" id="who">
+          <div class="who__head reveal">
+            <h2 class="who__q">부모님 댁에 <em>누가 오나요?</em></h2>
+            <p class="who__sub">두다의 직영팀이 직접 방문합니다.</p>
+            <p class="who__count">이 외에도 총 <b>32+</b>명의 팀장님이 두다와 함께하고 있습니다.</p>
           </div>
+          <ul class="who__cols" data-auto data-speed="32" tabindex="0" aria-label="두다 현장 팀장 소개, 옆으로 흘러갑니다">
+            <li class="who__col">
+              <div class="who__fig"><img src="images/team-park-jihun.jpg" alt="박지훈 팀장" loading="lazy" decoding="async" style="object-position:52% 20%"></div>
+              <p class="who__name"><b>박지훈</b><span>팀장</span></p>
+              <p class="who__tag">“어쩌다 이렇게 됐는지 묻지 않습니다. 오늘부터 어떻게 치울지만 같이 이야기하겠습니다.”</p>
+            </li>
+            <li class="who__col">
+              <div class="who__fig"><img src="images/team-kim-gyeonghyeon.jpg" alt="김경현 팀장" loading="lazy" decoding="async" style="object-position:50% 20%"></div>
+              <p class="who__name"><b>김경현</b><span>팀장</span></p>
+              <p class="who__tag">“집에서 본 것은 집에 두고 나옵니다. 편하게 문만 열어 주세요.”</p>
+            </li>
+            <li class="who__col">
+              <div class="who__fig"><img src="images/team-kim-jinyeong.jpg" alt="김진영 팀장" loading="lazy" decoding="async" style="object-position:50% 20%"></div>
+              <p class="who__name"><b>김진영</b><span>팀장</span></p>
+              <p class="who__tag">“이웃이 모르도록 조용히 다녀가겠습니다. 걱정은 저희에게 맡겨 주세요.”</p>
+            </li>
+            <li class="who__col">
+              <div class="who__fig"><img src="images/team-park-juyeong.jpg" alt="박주영 팀장" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
+              <p class="who__name"><b>박주영</b><span>팀장</span></p>
+              <p class="who__tag">“끝났다고 먼저 말하지 않습니다. 같이 둘러보고, 괜찮다고 하실 때 마칩니다.”</p>
+            </li>
+            <li class="who__col">
+              <div class="who__fig"><img src="images/team-seo-yeongju.jpg" alt="서영주 팀장" loading="lazy" decoding="async" style="object-position:50% 20%"></div>
+              <p class="who__name"><b>서영주</b><span>팀장</span></p>
+              <p class="who__tag">“처음 말씀드린 금액 그대로 받습니다. 달라질 일이 있으면 시작 전에 먼저 말씀드리겠습니다.”</p>
+            </li>
+            <li class="who__col">
+              <div class="who__fig"><img src="images/team-kim-yeongjun.jpg" alt="김영준 팀장" loading="lazy" decoding="async" style="object-position:50% 15%"></div>
+              <p class="who__name"><b>김영준</b><span>팀장</span></p>
+              <p class="who__tag">“마친 뒤 3일 안에 불편한 점이 있으면 연락 주세요. 다시 가서 봐 드리겠습니다.”</p>
+            </li>
+          </ul>
         </div>
       </div>
-    </section>
-
-    <!-- ④ 가치 입증 1: 방법 -->
-    <section class="section section--white" id="method">
       <div class="wrap">
-        <div class="section-head reveal">
-          <p class="eyebrow">작업 방식</p>
-          <h2 class="h-serif h2">남길 것을 먼저 찾고,<br>그다음에 비웁니다.</h2>
-          <p class="lead">순서가 바뀌면 되찾을 수 없는 것이 생깁니다.</p>
+        <div class="talks">
+          <h2 class="talks__title reveal">막막한 마음으로 전화 주셨던 분들이,<br><em>끝나고 보내 주신 말</em>입니다</h2>
+          <p class="talks__sub reveal">동의를 받아, 받은 그대로 옮겼습니다.</p>
+          <ul class="talks__list">
+            <li class="talk reveal">
+              <p class="talk__sample todo">예시 대화 · 실제 캡처로 교체</p>
+              <div class="talk__top"><i aria-hidden="true">‹</i><b>김OO 고객님</b><span aria-hidden="true">☰</span></div>
+              <div class="talk__body">
+                <p class="talk__date">2026년 0월 0일</p>
+                <p class="talk__msg talk__msg--you"><span>팀장님 오늘 정말 감사했습니다</span></p>
+                <p class="talk__msg talk__msg--you"><span>어머니 사진첩 찾아 주셔서 한참 봤어요</span><time>오후 5:20</time></p>
+                <p class="talk__msg talk__msg--me"><span>통장과 서류는 봉투에 따로 담아 두었습니다</span><time>오후 5:20</time></p>
+                <p class="talk__msg talk__msg--you"><span>네 확인했어요. 잘 보내 드린 것 같아요</span><time>오후 5:20</time></p>
+              </div>
+            </li>
+            <li class="talk reveal">
+              <p class="talk__sample todo">예시 대화 · 실제 캡처로 교체</p>
+              <div class="talk__top"><i aria-hidden="true">‹</i><b>이OO 고객님</b><span aria-hidden="true">☰</span></div>
+              <div class="talk__body">
+                <p class="talk__date">2026년 0월 0일</p>
+                <p class="talk__msg talk__msg--you"><span>멀리 있어서 못 가 봤는데</span></p>
+                <p class="talk__msg talk__msg--you"><span>사진으로 하나하나 보여 주셔서 안심됐습니다</span><time>오후 2:04</time></p>
+                <p class="talk__msg talk__msg--me"><span>남기실 물건은 박스에 담아 보내 드릴게요</span><time>오후 2:04</time></p>
+                <p class="talk__msg talk__msg--you"><span>네 주소 보내 드릴게요 감사합니다</span><time>오후 2:04</time></p>
+              </div>
+            </li>
+            <li class="talk reveal">
+              <p class="talk__sample todo">예시 대화 · 실제 캡처로 교체</p>
+              <div class="talk__top"><i aria-hidden="true">‹</i><b>박OO 고객님</b><span aria-hidden="true">☰</span></div>
+              <div class="talk__body">
+                <p class="talk__date">2026년 0월 0일</p>
+                <p class="talk__msg talk__msg--you"><span>계약 날짜 전에 끝내 주셔서 감사해요</span></p>
+                <p class="talk__msg talk__msg--you"><span>집주인분도 깨끗하다고 하셨어요</span><time>오전 10:31</time></p>
+                <p class="talk__msg talk__msg--me"><span>3일 안에 불편한 점 있으면 연락 주세요</span><time>오전 10:31</time></p>
+                <p class="talk__msg talk__msg--you"><span>네 덕분에 한시름 놨습니다</span><time>오전 10:31</time></p>
+              </div>
+            </li>
+          </ul>
         </div>
-        <ol class="steps">
-          <li class="reveal"><h3 class="h3">사전 상담</h3><p>남기실 물건과 꼭 찾아야 할 서류를 미리 여쭙니다.</p></li>
-          <li class="reveal"><h3 class="h3">분류</h3><p>귀중품, 서류, 사진을 먼저 가려내 따로 모읍니다.</p></li>
-          <li class="reveal"><h3 class="h3">반출 · 처리</h3><p>나머지를 재활용과 폐기로 나눠 반출합니다.</p></li>
-          <li class="reveal"><h3 class="h3">청소 · 인계</h3><p>비운 공간을 청소하고, 모아 둔 물건을 전달합니다.</p></li>
-        </ol>
-        <p class="note"><span class="todo">유품 소각·기부 등 실제로 하는 절차가 있다면 적어 주세요</span></p>
       </div>
     </section>
 
-    <!-- ④ 가치 입증 2: 기록 -->
-    <section class="section" id="proof">
+    <!-- 5. 누적 고객 수 + 전화 -->
+    <section class="qnow" id="contact">
       <div class="wrap">
-        <div class="section-head section-head--center reveal">
-          <p class="eyebrow">현장 기록</p>
-          <h2 class="h-serif h2">같은 공간의 전과 후</h2>
-          <p class="lead">고객 동의를 받은 현장만 공개하며, 고인과 가족을 알 수 있는 부분은 가립니다.</p>
+        <div class="tally reveal">
+          <p class="tally__label">두다를 찾아주신 고객</p>
+          <i class="tally__line tally__line--top" aria-hidden="true"></i>
+          <p class="tally__big"><span class="tally__num" data-count="8320">8,320</span><span class="tally__unit">명</span><b>+</b></p>
+          <i class="tally__line" aria-hidden="true"></i>
+          <p class="tally__text"><em>소중한 정리</em>를 두다에 맡기셨습니다.</p>
+          <i class="tally__line tally__line--call" aria-hidden="true"></i>
+          <a class="tally__call" href="#" data-phone><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i><small>24시간 상담</small><span data-phone-text></span></a>
         </div>
-        <div class="pairs">
-          <figure class="pair reveal">
-            <div class="slot" data-img="images/estate1-before.jpg" data-alt="유품정리 작업 전"><span class="slot__badge">전</span><span class="slot__label">images/<br>estate1-before.jpg</span></div>
-            <div class="slot" data-img="images/estate1-after.jpg" data-alt="유품정리 작업 후"><span class="slot__badge">후</span><span class="slot__label">images/<br>estate1-after.jpg</span></div>
-            <figcaption><span class="todo">현장 설명</span></figcaption>
-          </figure>
-          <figure class="pair reveal">
-            <div class="slot" data-img="images/estate2-before.jpg" data-alt="유품정리 작업 전"><span class="slot__badge">전</span><span class="slot__label">images/<br>estate2-before.jpg</span></div>
-            <div class="slot" data-img="images/estate2-after.jpg" data-alt="유품정리 작업 후"><span class="slot__badge">후</span><span class="slot__label">images/<br>estate2-after.jpg</span></div>
-            <figcaption><span class="todo">현장 설명</span></figcaption>
-          </figure>
-          <figure class="pair reveal">
-            <div class="slot" data-img="images/estate3-before.jpg" data-alt="유품정리 작업 전"><span class="slot__badge">전</span><span class="slot__label">images/<br>estate3-before.jpg</span></div>
-            <div class="slot" data-img="images/estate3-after.jpg" data-alt="유품정리 작업 후"><span class="slot__badge">후</span><span class="slot__label">images/<br>estate3-after.jpg</span></div>
-            <figcaption><span class="todo">현장 설명</span></figcaption>
-          </figure>
-        </div>
-        <div class="reviews">
-          <figure class="review reveal"><blockquote><span class="todo">유품정리 고객 후기를 넣어 주세요</span></blockquote><cite><span class="todo">지역 · 고객 표기</span></cite></figure>
-          <figure class="review reveal"><blockquote><span class="todo">유품정리 고객 후기를 넣어 주세요</span></blockquote><cite><span class="todo">지역 · 고객 표기</span></cite></figure>
-          <figure class="review reveal"><blockquote><span class="todo">유품정리 고객 후기를 넣어 주세요</span></blockquote><cite><span class="todo">지역 · 고객 표기</span></cite></figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ④ 가치 입증 3: 비용의 근거 -->
-    <section class="section section--tint" id="cost">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="eyebrow">비용</p>
-          <h2 class="h-serif h2">비용은 이 세 가지로 정해집니다.</h2>
-          <p class="lead">현장을 확인하지 않고 금액을 단정하지 않습니다. 대신 무엇이 금액을 정하는지 먼저 알려드립니다.</p>
-        </div>
-        <ol class="factors">
-          <li class="factor reveal"><h3 class="h3">살림의 양</h3><p>방의 수보다 물건이 얼마나 있는지가 작업 인원과 시간을 정합니다.</p></li>
-          <li class="factor reveal"><h3 class="h3">집의 조건</h3><p>층수, 엘리베이터, 차량이 들어올 수 있는지에 따라 반출 방법이 달라집니다.</p></li>
-          <li class="factor reveal"><h3 class="h3">함께 필요한 작업</h3><p>청소, 소독, 특수청소가 같이 필요한지에 따라 범위가 정해집니다.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- 마지막 망설임 해소 -->
-    <section class="section section--white" id="faq">
-      <div class="wrap split">
-        <div class="section-head split__head reveal">
-          <p class="eyebrow">자주 묻는 질문</p>
-          <h2 class="h-serif h2">유품정리,<br>많이 물으시는 것들</h2>
-          <p class="lead">여기에 없는 질문은 전화로 편하게 물어보세요.</p>
-        </div>
-        <div class="faq reveal">
-          <details>
-            <summary>가족이 현장에 꼭 있어야 하나요?</summary>
-            <p><span class="todo">실제 운영 방식을 적어 주세요</span></p>
-          </details>
-          <details>
-            <summary>귀중품이나 서류가 나오면 어떻게 하나요?</summary>
-            <p>현금, 통장, 인감, 계약서, 사진 등은 발견하는 대로 따로 모아 전달해 드립니다. 꼭 찾아야 할 것이 있다면 미리 말씀해 주세요.</p>
-          </details>
-          <details>
-            <summary>쓸 만한 가전이나 가구는 어떻게 되나요?</summary>
-            <p><span class="todo">매입·기증·폐기 중 실제 처리 방식을 적어 주세요</span></p>
-          </details>
-          <details>
-            <summary>원하는 날짜에 맞출 수 있나요?</summary>
-            <p>원하시는 날짜가 있으면 상담 때 말씀해 주세요. 그 일정에 맞춰 계획을 잡습니다.</p>
-          </details>
-          <details>
-            <summary>작업은 며칠이나 걸리나요?</summary>
-            <p><span class="todo">일반적인 소요 기간을 적어 주세요</span></p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- ⑤ CTA -->
-    <section class="cta" id="contact">
-      <div class="wrap">
-        <p class="eyebrow">유품정리 상담</p>
-        <h2 class="h-serif h2">서두르지 않으셔도 됩니다.<br>준비되셨을 때 연락 주세요.</h2>
-        <p class="lead">언제까지 비워야 하는지, 꼭 찾아야 할 물건이 무엇인지만 알려 주셔도 상담이 가능합니다.</p>
-        <a class="cta__phone" href="#contact" data-phone data-phone-text></a>
-        <div class="btn-row">
-          <a class="btn btn--call" href="#contact" data-phone>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            지금 전화하기
-          </a>
-          <a class="btn btn--ghost" href="index.html#services">다른 서비스 보기</a>
-        </div>
-        <p class="call-note">24시간 상담</p>
       </div>
     </section>
   </main>

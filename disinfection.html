@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>소독 · 방역 | 두다종합환경</title>
-  <meta name="description" content="세균·바이러스 소독, 해충 방제, 악취 제거. 공간의 상태와 쓰임새에 맞는 방법으로 처리하는 두다종합환경입니다.">
+  <meta name="description" content="세균과 바이러스 소독, 해충 방제, 악취 제거까지. 약을 많이 뿌리는 대신 원인부터 찾아 없앱니다. 두다종합환경 소독·방역.">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
 <body>
   <a class="skip" href="#main">본문으로 건너뛰기</a>
 
-  <header class="header">
+  <header class="header is-solid" data-solid>
     <div class="wrap header__in">
       <a class="logo" href="index.html" aria-label="두다종합환경 홈"><span class="logo__word">DUDA</span><span class="logo__sub">두다종합환경</span></a>
       <nav class="nav" id="nav" aria-label="주요 메뉴">
@@ -39,174 +39,252 @@
   </header>
 
   <main id="main">
-    <!-- ① 후킹 -->
-    <section class="hero hero--sub">
-      <div class="hero__media" data-img="images/disinfect-hero.jpg"></div>
+    <!-- 배너 -->
+    <section class="banner">
       <div class="wrap">
-        <div class="hero__copy">
-          <p class="crumb"><a href="index.html">홈</a> / 소독 · 방역</p>
-          <h1 class="h-serif h1">보이지 않아서<br>더 불안한 것들,<br><em class="point">원인부터 없앱니다.</em></h1>
-          <p class="lead">세균과 바이러스 소독, 해충 방제, 악취 제거까지. 공간의 상태와 쓰임새에 맞는 방법으로 처리합니다.</p>
-          <div class="btn-row">
-            <a class="btn btn--call" href="#contact" data-phone>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              <span>전화 상담 <span data-phone-text></span></span>
-            </a>
-            <a class="btn btn--ghost" href="#method">어떻게 작업하는지 보기</a>
+        <div class="banner__card banner__card--bright banner__card--sp ">
+          <div class="banner__media">
+            <img src="images/svc-disinfect.jpg" alt="" style="object-position:50% 30%">
+          </div>
+          <div class="banner__copy">
+            <p class="sphero__ask">보이지 않아서 더 불안하셨죠?</p>
+            <h1 class="sphero__title">
+              <span class="sphero__rot" aria-hidden="true"><span><b>바퀴벌레</b><b>세균 · 바이러스</b><b>곰팡이 냄새</b><b>담배 냄새</b><b>반려동물 냄새</b><b>바퀴벌레</b></span></span>
+              <span class="sphero__sr">바퀴벌레, 세균 · 바이러스, 곰팡이 냄새, 담배 냄새, 반려동물 냄새.</span>
+              <span class="sphero__rest">원인부터 없앱니다.</span>
+            </h1>
+            <ul class="sphero__all" aria-hidden="true"><li>바퀴벌레</li><li>세균 · 바이러스</li><li>곰팡이 냄새</li><li>담배 냄새</li><li>반려동물 냄새</li></ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ② 공감: 내 경우도 해당되는지 -->
-    <section class="section" id="cases">
-      <div class="wrap split">
-        <div class="section-head split__head reveal">
-          <p class="eyebrow">이런 때 연락 주십니다</p>
-          <h2 class="h-serif h2">보이지 않는 문제일수록<br>진단이 먼저입니다.</h2>
-        </div>
-        <ul class="rows rows--stack">
-          <li class="reveal"><h3 class="h3">해충이 계속 나올 때</h3><p>바퀴벌레, 개미, 좀벌레처럼 잡아도 다시 나오는 해충은 서식처와 들어오는 길을 찾아 처리합니다.</p></li>
-          <li class="reveal"><h3 class="h3">감염이 걱정될 때</h3><p>환자가 머문 공간이나 여러 사람이 함께 쓰는 시설을 살균 소독합니다.</p></li>
-          <li class="reveal"><h3 class="h3">냄새가 빠지지 않을 때</h3><p>담배, 반려동물, 곰팡이, 하수 냄새의 원인을 찾아 없앤 뒤 탈취합니다.</p></li>
-          <li class="reveal"><h3 class="h3">정기 소독이 필요한 시설</h3><p>어린이집, 학원, 음식점, 사무실처럼 주기적으로 관리해야 하는 공간의 소독 일정을 맡습니다.</p></li>
+    <!-- 1. 공감 -->
+    <section class="qnow" id="empathy">
+      <div class="wrap qnow__ask">
+        <ul class="askrow reveal">
+          <li>잡아도 잡아도 <strong>왜 다시 나올까요?</strong></li>
+          <li>아이나 반려동물이 있는데 <strong>약을 써도 괜찮을까요?</strong></li>
+          <li>한 번 하면 <strong>정말 해결될까요?</strong></li>
         </ul>
       </div>
     </section>
 
-    <!-- ③ 스토리: 이 일을 대하는 태도 -->
-    <section class="section section--dark" id="story">
+    <!-- 1-2. 서비스 범위 -->
+    <section class="qnow scopesec" id="scope">
       <div class="wrap">
-        <div class="story story--flip">
-          <div class="slot slot--tall reveal" data-img="images/disinfect-work.jpg" data-alt="소독 장비로 작업 중인 모습">
-            <span class="slot__label">소독 장비로 작업 중인 모습 사진<br>images/disinfect-work.jpg</span>
+        <p class="hlcopy reveal">보이지 않는 문제,<br><mark>전부 소독·방역으로 잡습니다</mark></p>
+        <ul class="spscope reveal" aria-label="소독 · 방역에 해당하는 일">
+          <li><i aria-hidden="true"></i>바퀴벌레 · 개미 · 좀벌레</li>
+          <li><i aria-hidden="true"></i>살균 소독</li>
+          <li><i aria-hidden="true"></i>담배 냄새</li>
+          <li><i aria-hidden="true"></i>반려동물 냄새</li>
+          <li><i aria-hidden="true"></i>곰팡이 냄새</li>
+          <li><i aria-hidden="true"></i>하수 냄새</li>
+          <li><i aria-hidden="true"></i>어린이집 · 학원 정기 소독</li>
+          <li><i aria-hidden="true"></i>음식점 · 사무실 정기 소독</li>
+        </ul>
+        <p class="spscope__call reveal">하나라도 해당되면, <a href="#contact" data-phone>두다에 연락 주시면 됩니다<span aria-hidden="true">→</span></a></p>
+        <p class="spscope__note reveal">목록에 없어도 괜찮습니다. 전화로 상황만 말씀해 주세요.</p>
+      </div>
+    </section>
+
+    <!-- 2. 유형 카드 (3 x 2) -->
+    <section class="qsec" id="quotes">
+      <div class="wrap">
+        <ul class="qcards" tabindex="0" aria-label="유형별 소독 · 방역 안내">
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/disinfect-case1.jpg"><span class="slot__label">사진 들어갈 곳: 해충이 나오는 주방<br>images/disinfect-case1.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>해충방제</strong><span class="qcard__price">[ 전화 견적 ]</span></p>
+            <p class="qcard__body">잡아도 며칠 뒤면 다시 보여 지치셨죠. 서식처와 들어오는 길을 찾아 처리합니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/disinfect-case2.jpg"><span class="slot__label">사진 들어갈 곳: 살균 소독 중인 공간<br>images/disinfect-case2.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>살균소독</strong><span class="qcard__price">[ 전화 견적 ]</span></p>
+            <p class="qcard__body">환자가 머문 공간이라 그냥 쓰기 찜찜하셨을 겁니다. 공간 전체를 살균 소독합니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/disinfect-case3.jpg"><span class="slot__label">사진 들어갈 곳: 냄새가 밴 방<br>images/disinfect-case3.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>악취제거</strong><span class="qcard__price">[ 전화 견적 ]</span></p>
+            <p class="qcard__body">방향제로도 가려지지 않아 손님 부르기 꺼려지셨죠. 담배·반려동물·하수 냄새의 원인을 찾아 없앤 뒤 탈취합니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/disinfect-case4.jpg"><span class="slot__label">사진 들어갈 곳: 곰팡이가 핀 벽<br>images/disinfect-case4.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>곰팡이제거</strong><span class="qcard__price">[ 전화 견적 ]</span></p>
+            <p class="qcard__body">닦아도 다시 피는 곰팡이에 지치셨을 겁니다. 냄새의 원인이 되는 곰팡이를 찾아 없애고 소독합니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/disinfect-case5.jpg"><span class="slot__label">사진 들어갈 곳: 어린이집 · 학원<br>images/disinfect-case5.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>정기소독</strong><span class="qcard__price">[ 전화 견적 ]</span></p>
+            <p class="qcard__body">아이들이 쓰는 공간이라 더 신경 쓰이셨죠. 어린이집·학원·음식점의 소독 일정을 맡아 관리합니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/disinfect-case6.jpg"><span class="slot__label">사진 들어갈 곳: 여럿이 쓰는 사무실<br>images/disinfect-case6.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>사무실소독</strong><span class="qcard__price">[ 전화 견적 ]</span></p>
+            <p class="qcard__body">여러 사람이 함께 쓰는 공간이라 걱정되셨을 겁니다. 정해진 주기에 맞춰 소독합니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+        </ul>
+      </div>
+      <div class="wrap">
+        <div class="qmore reveal">
+          <div class="qmore__ghosts" aria-hidden="true">
+            <i style="background-image:url(images/svc-disinfect.jpg);background-position:15% 40%"></i>
+            <i style="background-image:url(images/svc-disinfect.jpg);background-position:50% 40%"></i>
+            <i style="background-image:url(images/svc-disinfect.jpg);background-position:85% 40%"></i>
           </div>
-          <div class="story__text reveal">
-            <p class="eyebrow">일하는 방식</p>
-            <h2 class="h-serif h2">약을 많이 뿌리는 것이<br>방역이 아닙니다.</h2>
-            <p class="lead">어디에서, 왜 생겼는지를 알아야 다시 생기지 않습니다.</p>
-            <p>아이와 반려동물이 있는 집, 음식을 다루는 매장처럼 공간마다 써도 되는 방법이 다릅니다. 무엇을 어디에 쓰는지 작업 전에 설명해 드립니다.</p>
-            <p><span class="todo">소독업 신고 정보와 사용하는 약제 종류를 적어 주세요</span></p>
+          <p class="qmore__pill"><i aria-hidden="true"></i><span>여기 다 담지 못한 현장이 훨씬 더 많습니다</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 전후 영상 + 작업 순서 -->
+    <section class="qnow qnow--proof" id="proof">
+      <div class="wrap">
+        <p class="hlcopy reveal">말보다 먼저,<br><mark>달라진 공간으로 보여 드립니다</mark></p>
+        <div class="onoff reveal">
+          <figure class="onoff__half">
+            <div class="onoff__media" data-video="images/disinfect-before.mp4"><span class="slot__label">영상 들어갈 곳: 방역 진행 중 모습 · images/disinfect-before.mp4</span></div>
+            <figcaption><b>방역 진행 중</b><svg class="onoff__spin" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32.0" cy="8.0" r="3.4"/><circle cx="44.0" cy="11.2" r="3.4"/><circle cx="52.8" cy="20.0" r="3.4"/><circle cx="56.0" cy="32.0" r="3.4"/><circle cx="52.8" cy="44.0" r="3.4"/><circle cx="44.0" cy="52.8" r="3.4"/><circle cx="32.0" cy="56.0" r="3.4"/><circle cx="20.0" cy="52.8" r="3.4"/><circle cx="11.2" cy="44.0" r="3.4"/><circle cx="8.0" cy="32.0" r="3.4"/><circle cx="11.2" cy="20.0" r="3.4"/><circle cx="20.0" cy="11.2" r="3.4"/></svg></figcaption>
+          </figure>
+          <figure class="onoff__half onoff__half--done">
+            <div class="onoff__media" data-video="images/disinfect-after.mp4"><span class="slot__label">영상 들어갈 곳: 방역 완료 모습 · images/disinfect-after.mp4</span></div>
+            <figcaption><b>방역 완료</b><svg class="onoff__done" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path d="M20 33l8.5 8.5L45 24"/></svg></figcaption>
+          </figure>
+          <p class="onoff__brand">duda</p>
+        </div>
+      </div>
+      <div class="wrap">
+        <p class="hlcopy hlcopy--next reveal">약을 많이 뿌리는 것이 방역이 아닙니다,<br><mark>어디서 왜 생겼는지부터 찾습니다</mark></p>
+        <div class="svc svc--flow reveal" id="services">
+          <h2 class="svc__title">미리보는 <em>두다</em> 소독·방역</h2>
+          <p class="svc__sub">진단하고, 처리하고, 다시 확인합니다.</p>
+          <ol class="flow">
+            <li class="flow__step" style="--i:0"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 30l10 10" stroke="#2b4a7a" stroke-width="6.5" stroke-linecap="round"/><circle cx="20.5" cy="20.5" r="13.5" fill="#cfeaff" stroke="#3b8bff" stroke-width="4.5"/><path d="M20.5 12.5c.9 4.8 3.2 7.1 8 8-4.8.9-7.1 3.2-8 8-.9-4.8-3.2-7.1-8-8 4.8-.9 7.1-3.2 8-8z" fill="#fff"/></svg></span><span class="flow__no">STEP 1</span><b>진단</b><small>원인과 범위를 확인합니다</small></li>
+            <li class="flow__step" style="--i:1"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="8" width="30" height="36" rx="5" fill="#cfeaff"/><rect x="17" y="4" width="14" height="9" rx="3.5" fill="#3b8bff"/><rect x="15" y="20" width="18" height="3.4" rx="1.7" fill="#5f7896"/><rect x="15" y="27" width="18" height="3.4" rx="1.7" fill="#5f7896"/><rect x="15" y="34" width="11" height="3.4" rx="1.7" fill="#5f7896"/></svg></span><span class="flow__no">STEP 2</span><b>방법 안내</b><small>약제와 주의할 점을 설명합니다</small></li>
+            <li class="flow__step" style="--i:2"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="19" y="5" width="10" height="6" rx="2.5" fill="#5f7896"/><rect x="7" y="9" width="34" height="6.5" rx="3.2" fill="#5f7896"/><path d="M10.5 17.5h27l-2 21.9a4 4 0 0 1-4 3.6h-15a4 4 0 0 1-4-3.6z" fill="#9dbde3"/><rect x="17" y="22" width="3.4" height="15" rx="1.7" fill="#5f7896"/><rect x="27.6" y="22" width="3.4" height="15" rx="1.7" fill="#5f7896"/></svg></span><span class="flow__no">STEP 3</span><b>원인 제거</b><small>서식처와 냄새 원인을 없앱니다</small></li>
+            <li class="flow__step" style="--i:3"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="7" cy="7" r="1.8" fill="#bfe6ff"/><circle cx="4.5" cy="11.5" r="1.8" fill="#bfe6ff"/><circle cx="7" cy="16" r="1.8" fill="#bfe6ff"/><rect x="11" y="9" width="8" height="5" rx="2" fill="#2b4a7a"/><path d="M17 7h13.5a3.5 3.5 0 0 1 3.5 3.5V15H17z" fill="#2b4a7a"/><rect x="28" y="14" width="4.5" height="8" rx="2.2" fill="#f0564a"/><rect x="18.5" y="14" width="8" height="7" fill="#3b8bff"/><rect x="13" y="20" width="19" height="25" rx="5.5" fill="#5cc8f8"/><rect x="16.5" y="28" width="12" height="9" rx="2.5" fill="#fff"/></svg></span><span class="flow__no">STEP 4</span><b>소독 시공</b><small>공간에 맞는 방법으로 처리합니다</small></li>
+            <li class="flow__step" style="--i:4"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3.5l16.5 6v11.5c0 11-6.5 19-16.5 23.5C14 40 7.5 32 7.5 21V9.5z" fill="#2fcf8f"/><path d="M24 3.5l16.5 6v11.5c0 11-6.5 19-16.5 23.5z" fill="#21b87b"/><path d="M15.5 23.5l6 6L33 18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="flow__no">STEP 5</span><b>결과 확인</b><small>확인하고 관리법을 알려 드립니다</small></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 누가 오나요? + 후기 -->
+    <section class="whosec">
+      <div class="wrap">
+        <div class="who" id="who">
+          <div class="who__head reveal">
+            <h2 class="who__q">우리 집에 <em>누가 오나요?</em></h2>
+            <p class="who__sub">두다의 직영팀이 직접 방문합니다.</p>
+            <p class="who__count">이 외에도 총 <b>32+</b>명의 팀장님이 두다와 함께하고 있습니다.</p>
           </div>
+          <ul class="who__cols" data-auto data-speed="32" tabindex="0" aria-label="두다 현장 팀장 소개, 옆으로 흘러갑니다">
+            <li class="who__col">
+              <div class="who__fig"><img src="images/team-park-jihun.jpg" alt="박지훈 팀장" loading="lazy" decoding="async" style="object-position:52% 20%"></div>
+              <p class="who__name"><b>박지훈</b><span>팀장</span></p>
+              <p class="who__tag">“어쩌다 이렇게 됐는지 묻지 않습니다. 오늘부터 어떻게 치울지만 같이 이야기하겠습니다.”</p>
+            </li>
+            <li class="who__col">
+              <div class="who__fig"><img src="images/team-kim-gyeonghyeon.jpg" alt="김경현 팀장" loading="lazy" decoding="async" style="object-position:50% 20%"></div>
+              <p class="who__name"><b>김경현</b><span>팀장</span></p>
+              <p class="who__tag">“집에서 본 것은 집에 두고 나옵니다. 편하게 문만 열어 주세요.”</p>
+            </li>
+            <li class="who__col">
+              <div class="who__fig"><img src="images/team-kim-jinyeong.jpg" alt="김진영 팀장" loading="lazy" decoding="async" style="object-position:50% 20%"></div>
+              <p class="who__name"><b>김진영</b><span>팀장</span></p>
+              <p class="who__tag">“이웃이 모르도록 조용히 다녀가겠습니다. 걱정은 저희에게 맡겨 주세요.”</p>
+            </li>
+            <li class="who__col">
+              <div class="who__fig"><img src="images/team-park-juyeong.jpg" alt="박주영 팀장" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
+              <p class="who__name"><b>박주영</b><span>팀장</span></p>
+              <p class="who__tag">“끝났다고 먼저 말하지 않습니다. 같이 둘러보고, 괜찮다고 하실 때 마칩니다.”</p>
+            </li>
+            <li class="who__col">
+              <div class="who__fig"><img src="images/team-seo-yeongju.jpg" alt="서영주 팀장" loading="lazy" decoding="async" style="object-position:50% 20%"></div>
+              <p class="who__name"><b>서영주</b><span>팀장</span></p>
+              <p class="who__tag">“처음 말씀드린 금액 그대로 받습니다. 달라질 일이 있으면 시작 전에 먼저 말씀드리겠습니다.”</p>
+            </li>
+            <li class="who__col">
+              <div class="who__fig"><img src="images/team-kim-yeongjun.jpg" alt="김영준 팀장" loading="lazy" decoding="async" style="object-position:50% 15%"></div>
+              <p class="who__name"><b>김영준</b><span>팀장</span></p>
+              <p class="who__tag">“마친 뒤 3일 안에 불편한 점이 있으면 연락 주세요. 다시 가서 봐 드리겠습니다.”</p>
+            </li>
+          </ul>
         </div>
       </div>
-    </section>
-
-    <!-- ④ 가치 입증 1: 방법 -->
-    <section class="section section--white" id="method">
       <div class="wrap">
-        <div class="section-head reveal">
-          <p class="eyebrow">작업 방식</p>
-          <h2 class="h-serif h2">진단하고, 처리하고,<br>다시 확인합니다.</h2>
-          <p class="lead">한 번으로 끝나는 문제인지, 관리가 필요한 문제인지부터 알려드립니다.</p>
+        <div class="talks">
+          <h2 class="talks__title reveal">보이지 않아 더 불안하던 분들이,<br><em>끝나고 보내 주신 말</em>입니다</h2>
+          <p class="talks__sub reveal">동의를 받아, 받은 그대로 옮겼습니다.</p>
+          <ul class="talks__list">
+            <li class="talk reveal">
+              <p class="talk__sample todo">예시 대화 · 실제 캡처로 교체</p>
+              <div class="talk__top"><i aria-hidden="true">‹</i><b>김OO 고객님</b><span aria-hidden="true">☰</span></div>
+              <div class="talk__body">
+                <p class="talk__date">2026년 0월 0일</p>
+                <p class="talk__msg talk__msg--you"><span>일주일 지났는데 한 마리도 안 보여요</span></p>
+                <p class="talk__msg talk__msg--you"><span>어디서 들어오는지 알려 주셔서 속이 시원했습니다</span><time>오후 5:20</time></p>
+                <p class="talk__msg talk__msg--me"><span>싱크대 아래 틈은 막아 두었습니다</span><time>오후 5:20</time></p>
+                <p class="talk__msg talk__msg--you"><span>네 감사합니다!!</span><time>오후 5:20</time></p>
+              </div>
+            </li>
+            <li class="talk reveal">
+              <p class="talk__sample todo">예시 대화 · 실제 캡처로 교체</p>
+              <div class="talk__top"><i aria-hidden="true">‹</i><b>이OO 고객님</b><span aria-hidden="true">☰</span></div>
+              <div class="talk__body">
+                <p class="talk__date">2026년 0월 0일</p>
+                <p class="talk__msg talk__msg--you"><span>아이들 있는 곳이라 걱정했는데</span></p>
+                <p class="talk__msg talk__msg--you"><span>약제 설명을 잘 해 주셔서 안심됐어요</span><time>오후 2:04</time></p>
+                <p class="talk__msg talk__msg--me"><span>다음 달 일정도 미리 잡아 두겠습니다</span><time>오후 2:04</time></p>
+                <p class="talk__msg talk__msg--you"><span>네 부탁드려요</span><time>오후 2:04</time></p>
+              </div>
+            </li>
+            <li class="talk reveal">
+              <p class="talk__sample todo">예시 대화 · 실제 캡처로 교체</p>
+              <div class="talk__top"><i aria-hidden="true">‹</i><b>박OO 고객님</b><span aria-hidden="true">☰</span></div>
+              <div class="talk__body">
+                <p class="talk__date">2026년 0월 0일</p>
+                <p class="talk__msg talk__msg--you"><span>담배 냄새 진짜 없어졌어요</span></p>
+                <p class="talk__msg talk__msg--you"><span>세입자분이 바로 계약하셨어요</span><time>오전 10:31</time></p>
+                <p class="talk__msg talk__msg--me"><span>3일 안에 냄새가 다시 나면 연락 주세요</span><time>오전 10:31</time></p>
+                <p class="talk__msg talk__msg--you"><span>네 감사합니다</span><time>오전 10:31</time></p>
+              </div>
+            </li>
+          </ul>
         </div>
-        <ol class="steps">
-          <li class="reveal"><h3 class="h3">진단</h3><p>문제의 원인과 범위를 확인합니다.</p></li>
-          <li class="reveal"><h3 class="h3">방법 안내</h3><p>사용할 약제와 방법, 주의할 점을 설명합니다.</p></li>
-          <li class="reveal"><h3 class="h3">시공</h3><p>공간의 쓰임새에 맞는 방법으로 처리합니다.</p></li>
-          <li class="reveal"><h3 class="h3">확인 · 사후 안내</h3><p>결과를 확인하고, 재발을 줄이는 관리 방법을 알려드립니다.</p></li>
-        </ol>
-        <p class="note"><span class="todo">보유 장비(예: 초미립자 분무기, 오존 탈취기)를 적어 주세요</span></p>
       </div>
     </section>
 
-    <!-- ④ 가치 입증 2: 기록 -->
-    <section class="section" id="proof">
+    <!-- 5. 누적 고객 수 + 전화 -->
+    <section class="qnow" id="contact">
       <div class="wrap">
-        <div class="section-head section-head--center reveal">
-          <p class="eyebrow">현장 기록</p>
-          <h2 class="h-serif h2">같은 공간의 전과 후</h2>
-          <p class="lead">고객 동의를 받은 현장만 공개합니다.</p>
+        <div class="tally reveal">
+          <p class="tally__label">두다를 찾아주신 고객</p>
+          <i class="tally__line tally__line--top" aria-hidden="true"></i>
+          <p class="tally__big"><span class="tally__num" data-count="8320">8,320</span><span class="tally__unit">명</span><b>+</b></p>
+          <i class="tally__line" aria-hidden="true"></i>
+          <p class="tally__text"><em>보이지 않는 걱정</em>을 두다에 맡기셨습니다.</p>
+          <i class="tally__line tally__line--call" aria-hidden="true"></i>
+          <a class="tally__call" href="#" data-phone><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i><small>24시간 상담</small><span data-phone-text></span></a>
         </div>
-        <div class="pairs">
-          <figure class="pair reveal">
-            <div class="slot" data-img="images/disinfect1-before.jpg" data-alt="소독 · 방역 작업 전"><span class="slot__badge">전</span><span class="slot__label">images/<br>disinfect1-before.jpg</span></div>
-            <div class="slot" data-img="images/disinfect1-after.jpg" data-alt="소독 · 방역 작업 후"><span class="slot__badge">후</span><span class="slot__label">images/<br>disinfect1-after.jpg</span></div>
-            <figcaption><span class="todo">현장 설명</span></figcaption>
-          </figure>
-          <figure class="pair reveal">
-            <div class="slot" data-img="images/disinfect2-before.jpg" data-alt="소독 · 방역 작업 전"><span class="slot__badge">전</span><span class="slot__label">images/<br>disinfect2-before.jpg</span></div>
-            <div class="slot" data-img="images/disinfect2-after.jpg" data-alt="소독 · 방역 작업 후"><span class="slot__badge">후</span><span class="slot__label">images/<br>disinfect2-after.jpg</span></div>
-            <figcaption><span class="todo">현장 설명</span></figcaption>
-          </figure>
-          <figure class="pair reveal">
-            <div class="slot" data-img="images/disinfect3-before.jpg" data-alt="소독 · 방역 작업 전"><span class="slot__badge">전</span><span class="slot__label">images/<br>disinfect3-before.jpg</span></div>
-            <div class="slot" data-img="images/disinfect3-after.jpg" data-alt="소독 · 방역 작업 후"><span class="slot__badge">후</span><span class="slot__label">images/<br>disinfect3-after.jpg</span></div>
-            <figcaption><span class="todo">현장 설명</span></figcaption>
-          </figure>
-        </div>
-        <div class="reviews">
-          <figure class="review reveal"><blockquote><span class="todo">소독 · 방역 고객 후기를 넣어 주세요</span></blockquote><cite><span class="todo">지역 · 고객 표기</span></cite></figure>
-          <figure class="review reveal"><blockquote><span class="todo">소독 · 방역 고객 후기를 넣어 주세요</span></blockquote><cite><span class="todo">지역 · 고객 표기</span></cite></figure>
-          <figure class="review reveal"><blockquote><span class="todo">소독 · 방역 고객 후기를 넣어 주세요</span></blockquote><cite><span class="todo">지역 · 고객 표기</span></cite></figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ④ 가치 입증 3: 비용의 근거 -->
-    <section class="section section--tint" id="cost">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="eyebrow">비용</p>
-          <h2 class="h-serif h2">비용은 이 세 가지로 정해집니다.</h2>
-          <p class="lead">현장을 확인하지 않고 금액을 단정하지 않습니다. 대신 무엇이 금액을 정하는지 먼저 알려드립니다.</p>
-        </div>
-        <ol class="factors">
-          <li class="factor reveal"><h3 class="h3">공간의 면적과 종류</h3><p>가정집인지 매장·시설인지, 면적이 얼마인지가 기본이 됩니다.</p></li>
-          <li class="factor reveal"><h3 class="h3">문제의 종류와 정도</h3><p>해충의 종류, 냄새의 원인, 퍼진 범위에 따라 방법이 달라집니다.</p></li>
-          <li class="factor reveal"><h3 class="h3">시공 횟수</h3><p>한 번으로 끝나는지, 주기적인 관리가 필요한지에 따라 정해집니다.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- 마지막 망설임 해소 -->
-    <section class="section section--white" id="faq">
-      <div class="wrap split">
-        <div class="section-head split__head reveal">
-          <p class="eyebrow">자주 묻는 질문</p>
-          <h2 class="h-serif h2">소독 · 방역,<br>많이 물으시는 것들</h2>
-          <p class="lead">여기에 없는 질문은 전화로 편하게 물어보세요.</p>
-        </div>
-        <div class="faq reveal">
-          <details>
-            <summary>아이나 반려동물이 있어도 괜찮은가요?</summary>
-            <p><span class="todo">사용 약제의 안전 정보와 주의 사항을 적어 주세요</span></p>
-          </details>
-          <details>
-            <summary>작업 뒤 바로 들어가도 되나요?</summary>
-            <p><span class="todo">환기 시간 등 실제 안내 기준을 적어 주세요</span></p>
-          </details>
-          <details>
-            <summary>소독 증명서를 받을 수 있나요?</summary>
-            <p><span class="todo">발급 가능 여부를 적어 주세요</span></p>
-          </details>
-          <details>
-            <summary>한 번으로 해결되나요?</summary>
-            <p>문제의 종류에 따라 다릅니다. 해충은 번식 주기 때문에 여러 번 처리해야 하는 경우가 있어, 진단 뒤에 필요한 횟수를 먼저 알려드립니다.</p>
-          </details>
-          <details>
-            <summary>정기 계약도 가능한가요?</summary>
-            <p><span class="todo">정기 계약 조건을 적어 주세요</span></p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- ⑤ CTA -->
-    <section class="cta" id="contact">
-      <div class="wrap">
-        <p class="eyebrow">소독 · 방역 상담</p>
-        <h2 class="h-serif h2">어떤 증상인지만<br>말씀해 주세요.</h2>
-        <p class="lead">언제부터, 어디에서 생겼는지 알려 주시면 원인을 좁혀 보겠습니다.</p>
-        <a class="cta__phone" href="#contact" data-phone data-phone-text></a>
-        <div class="btn-row">
-          <a class="btn btn--call" href="#contact" data-phone>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            지금 전화하기
-          </a>
-          <a class="btn btn--ghost" href="index.html#services">다른 서비스 보기</a>
-        </div>
-        <p class="call-note">24시간 상담</p>
       </div>
     </section>
   </main>
