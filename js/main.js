@@ -164,3 +164,32 @@ document.querySelectorAll("[data-video]").forEach((slot) => {
   }, { once: true });
   video.src = slot.dataset.video;
 });
+
+// 숫자 올라가는 효과: data-count="8320" 이 화면 가운데쯤 올라오면 0부터 올라갑니다.
+(() => {
+  const els = document.querySelectorAll("[data-count]");
+  if (!els.length) return;
+  const fmt = (n) => Math.round(n).toLocaleString("ko-KR");
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const run = (el) => {
+    const end = Number(el.dataset.count);
+    const dur = 4000;
+    let t0;
+    const step = (t) => {
+      t0 = t0 || t;
+      const p = Math.min((t - t0) / dur, 1);
+      el.textContent = fmt(end * (1 - Math.pow(1 - p, 2.2))); // 천천히 올라가다 끝에서 부드럽게 멈춤
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  if (still || !("IntersectionObserver" in window)) return; // 글자는 이미 최종 숫자입니다.
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      setTimeout(() => run(e.target), 500); // 화면에 자리 잡고 나서 반 박자 뒤에 시작
+    });
+  }, { threshold: 1, rootMargin: "0px 0px -30% 0px" }); // 숫자가 화면 아래 30%를 지나 올라왔을 때
+  els.forEach((el) => { el.textContent = "0"; io.observe(el); });
+})();

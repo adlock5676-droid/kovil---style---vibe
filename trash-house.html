@@ -42,18 +42,18 @@
     <!-- 배너 -->
     <section class="banner">
       <div class="wrap">
-        <div class="banner__card banner__card--bright">
+        <div class="banner__card banner__card--bright banner__card--hook">
           <div class="banner__media">
             <video style="object-position:38% 12%" autoplay muted loop playsinline preload="metadata" poster="images/th-hero-poster.jpg" aria-hidden="true" tabindex="-1">
               <source src="images/th-hero.mp4" type="video/mp4">
             </video>
           </div>
           <div class="banner__copy">
-            <p class="banner__label"><span>쓰레기집 청소</span></p>
-            <h1 class="banner__title">정정당당한 가격에 전문성 있는<br><em>청소업체를 찾고 계시나요?</em></h1>
-            <div class="banner__foot">
-              <p class="banner__sub">청소 진행 시, <a href="#help">방역 1회 무료 진행 <span aria-hidden="true">↓</span></a></p>
-            </div>
+            <p class="hook__ask">부르는 게 값일까 봐 망설이셨죠?</p>
+            <p class="hook__tag"><b>쓰레기집 청소</b><span>견적 = 청구 금액</span></p>
+            <h1 class="hook__title"><span class="hook__lead">말없이 붙는 추가 요금</span><strong class="hook__num">0원</strong></h1>
+            <i class="hook__line" aria-hidden="true"></i>
+            <p class="hook__close">금액부터 <mark>정하고</mark> 시작합니다.</p>
           </div>
         </div>
       </div>
@@ -68,11 +68,105 @@
           <li>이 집을 남에게 <strong>보여 줘도 괜찮을까요?</strong></li>
         </ul>
       </div>
+    </section>
+
+    <!-- 2. 견적 카드뉴스 (3 x 3) -->
+    <section class="qsec" id="quotes">
+      <div class="wrap">
+        <ul class="qcards" tabindex="0" aria-label="집 유형별 청소 서비스 아홉 가지">
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/th-case1.jpg" style="background-position:50% 60%"><span class="slot__label">사진 들어갈 곳: 배달 용기가 쌓인 원룸<br>images/th-case1.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>쓰레기집청소</strong><span class="qcard__price">[ 30만 원~ ]</span></p>
+            <p class="qcard__body">치워야지 하다가 몇 달이 지났을 뿐입니다. 용기와 페트병을 종류별로 담아 내보내고, 바닥과 벽에 밴 냄새까지 닦아 냅니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/th-case2.jpg" style="background-position:50% 45%"><span class="slot__label">사진 들어갈 곳: 문이 다 열리지 않는 방<br>images/th-case2.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>쓰레기집청소</strong><span class="qcard__price">[ 30만 원~ ]</span></p>
+            <p class="qcard__body">어디서부터 손대야 할지 몰라 문을 닫아 두셨죠. 입구부터 한 칸씩 길을 내고, 남기실 물건은 버리지 않고 따로 모아 둡니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/th-case3.jpg" style="background-position:50% 40%"><span class="slot__label">사진 들어갈 곳: 혼자 사시는 부모님 댁<br>images/th-case3.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>쓰레기집청소</strong><span class="qcard__price">[ 30만 원~ ]</span></p>
+            <p class="qcard__body">버리자고 하면 다툼이 될까 봐 미뤄 오셨을 겁니다. 버릴 것과 남길 것을 가족과 먼저 정하고, 통장·서류·사진은 치우기 전에 따로 챙깁니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/th-case6.jpg" style="background-position:50% 55%"><span class="slot__label">사진 들어갈 곳: 이사 날짜가 정해진 집<br>images/th-case6.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>쓰레기집청소</strong><span class="qcard__price">[ 30만 원~ ]</span></p>
+            <p class="qcard__body">날짜는 정해졌는데 혼자서는 도저히 안 될 것 같으셨죠. 집을 보고 며칠이 걸리는지부터 말씀드리고, 그 날짜 안에 비우고 청소까지 마칩니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/th-case4.jpg" style="background-position:50% 60%"><span class="slot__label">사진 들어갈 곳: 세입자가 두고 떠난 집<br>images/th-case4.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>폐기물처리</strong><span class="qcard__price">[ 20만 원~ ]</span></p>
+            <p class="qcard__body">다음 계약은 다가오는데 집은 그대로라 답답하셨죠. 남은 짐과 쓰레기를 한 번에 내보내고, 다음 분이 바로 들어올 수 있는 상태까지 청소합니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/th-quote7.jpg" style="background-position:50% 50%"><span class="slot__label">사진 들어갈 곳: 베란다까지 가득 찬 집<br>images/th-quote7.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>부분청소</strong><span class="qcard__price">[ 10만 원~ ]</span></p>
+            <p class="qcard__body">창문을 연 지 얼마나 됐는지 기억나지 않으실 겁니다. 베란다와 창고의 짐까지 모두 내보내고, 막혀 있던 창과 배수구 주변을 닦습니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/th-quote9.jpg" style="background-position:50% 50%"><span class="slot__label">사진 들어갈 곳: 주방과 화장실을 못 쓰게 된 집<br>images/th-quote9.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>부분청소</strong><span class="qcard__price">[ 10만 원~ ]</span></p>
+            <p class="qcard__body">씻고 먹는 일조차 집 밖에서 해결하고 계셨을 겁니다. 쌓인 것을 비우고 묵은 때와 곰팡이를 닦아, 다시 쓸 수 있는 주방과 화장실로 돌려놓습니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/th-case5.jpg" style="background-position:40% 50%"><span class="slot__label">사진 들어갈 곳: 냄새와 벌레가 생긴 집<br>images/th-case5.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>특수청소</strong><span class="qcard__price">[ 50만 원~ ]</span></p>
+            <p class="qcard__body">이웃이 알아챌까 봐 문 여는 것도 조심스러우셨죠. 냄새의 원인인 음식물부터 치우고, 벌레가 생긴 자리를 찾아내 청소와 소독까지 한 번에 합니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+          <li class="qcard">
+            <div class="qcard__bg" data-img="images/th-quote8.jpg" style="background-position:50% 50%"><span class="slot__label">사진 들어갈 곳: 반려동물과 함께 살던 집<br>images/th-quote8.jpg</span></div>
+            <p class="qcard__top"><i aria-hidden="true"></i></p>
+            <i class="qcard__rule" aria-hidden="true"></i>
+            <p class="qcard__cost"><strong>특수청소</strong><span class="qcard__price">[ 50만 원~ ]</span></p>
+            <p class="qcard__body">아이들을 탓할 수도, 누구를 부를 수도 없어 미뤄 오셨죠. 배설물과 털이 쌓인 자리를 치우고, 바닥과 벽에 밴 냄새를 청소와 소독으로 잡습니다.</p>
+            <p class="qcard__foot"><span>duda</span><span>두다종합환경</span><span>서비스</span></p>
+          </li>
+        </ul>
+      </div>
+      <div class="wrap">
+        <div class="qmore reveal">
+          <div class="qmore__ghosts" aria-hidden="true">
+            <i style="background-image:url(images/th-case5.jpg)"></i>
+            <i style="background-image:url(images/th-case2.jpg)"></i>
+            <i style="background-image:url(images/th-case3.jpg)"></i>
+          </div>
+          <p class="qmore__pill"><i aria-hidden="true"></i><span>여기 다 담지 못한 집이 훨씬 더 많습니다</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 전후 영상 + 서비스 순서 -->
+    <section class="qnow qnow--proof" id="proof">
       <div class="wrap">
         <p class="hlcopy reveal">말보다 먼저,<br><mark>달라진 모습으로 보여 드립니다</mark></p>
         <div class="onoff reveal">
           <figure class="onoff__half">
-            <div class="onoff__media" data-video="images/th-before.mp4"><span class="slot__label">영상 들어갈 곳: 청소 중인 모습 · images/th-before.mp4</span></div>
+            <div class="onoff__media has-video"><img src="images/th-before.gif" alt="쓰레기집을 청소하고 있는 현장 모습" width="640" height="360" loading="lazy" decoding="async"></div>
             <figcaption><b>청소 진행 중</b><svg class="onoff__spin" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32.0" cy="8.0" r="3.4"/><circle cx="44.0" cy="11.2" r="3.4"/><circle cx="52.8" cy="20.0" r="3.4"/><circle cx="56.0" cy="32.0" r="3.4"/><circle cx="52.8" cy="44.0" r="3.4"/><circle cx="44.0" cy="52.8" r="3.4"/><circle cx="32.0" cy="56.0" r="3.4"/><circle cx="20.0" cy="52.8" r="3.4"/><circle cx="11.2" cy="44.0" r="3.4"/><circle cx="8.0" cy="32.0" r="3.4"/><circle cx="11.2" cy="20.0" r="3.4"/><circle cx="20.0" cy="11.2" r="3.4"/></svg></figcaption>
           </figure>
           <figure class="onoff__half onoff__half--done">
@@ -83,355 +177,120 @@
         </div>
       </div>
       <div class="wrap">
-        <div class="svc reveal">
+        <p class="hlcopy hlcopy--next reveal">버리는 데서 끝나지 않습니다,<br><mark>냄새와 세균까지 한 번에 잡습니다</mark></p>
+        <div class="svc svc--flow reveal" id="services">
           <h2 class="svc__title">미리보는 <em>두다</em> 서비스</h2>
-          <div class="svc__grid">
-            <div class="svc__panel">
-              <p class="svc__tab">기본 서비스</p>
-              <ul class="svc__list">
-              <li><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="19" y="5" width="10" height="6" rx="2.5" fill="#5f7896"/><rect x="7" y="9" width="34" height="6.5" rx="3.2" fill="#5f7896"/><path d="M10.5 17.5h27l-2 21.9a4 4 0 0 1-4 3.6h-15a4 4 0 0 1-4-3.6z" fill="#9dbde3"/><rect x="17" y="22" width="3.4" height="15" rx="1.7" fill="#5f7896"/><rect x="27.6" y="22" width="3.4" height="15" rx="1.7" fill="#5f7896"/></svg></span><b>폐기물 처리</b></li>
-              <li><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="21.8" y="3" width="4.4" height="23" rx="2.2" fill="#c98a4b"/><rect x="14" y="23" width="20" height="7" rx="2.5" fill="#f0564a"/><path d="M14.5 30h19l3.3 12.4a2 2 0 0 1-1.9 2.6H13.1a2 2 0 0 1-1.9-2.6z" fill="#ffd23f"/><rect x="18.4" y="35" width="2.8" height="10" rx="1.4" fill="#f2a82a"/><rect x="26.8" y="35" width="2.8" height="10" rx="1.4" fill="#f2a82a"/></svg></span><b>기본 청소</b></li>
-              <li><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 30l10 10" stroke="#2b4a7a" stroke-width="6.5" stroke-linecap="round"/><circle cx="20.5" cy="20.5" r="13.5" fill="#cfeaff" stroke="#3b8bff" stroke-width="4.5"/><path d="M20.5 12.5c.9 4.8 3.2 7.1 8 8-4.8.9-7.1 3.2-8 8-.9-4.8-3.2-7.1-8-8 4.8-.9 7.1-3.2 8-8z" fill="#fff"/></svg></span><b>정밀 청소</b></li>
-              <li><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="7" cy="7" r="1.8" fill="#bfe6ff"/><circle cx="4.5" cy="11.5" r="1.8" fill="#bfe6ff"/><circle cx="7" cy="16" r="1.8" fill="#bfe6ff"/><rect x="11" y="9" width="8" height="5" rx="2" fill="#2b4a7a"/><path d="M17 7h13.5a3.5 3.5 0 0 1 3.5 3.5V15H17z" fill="#2b4a7a"/><rect x="28" y="14" width="4.5" height="8" rx="2.2" fill="#f0564a"/><rect x="18.5" y="14" width="8" height="7" fill="#3b8bff"/><rect x="13" y="20" width="19" height="25" rx="5.5" fill="#5cc8f8"/><rect x="16.5" y="28" width="12" height="9" rx="2.5" fill="#fff"/></svg></span><b>살균 서비스</b></li>
-              </ul>
-            </div>
-            <span class="svc__plus" aria-hidden="true">+</span>
-            <div class="svc__panel svc__panel--free">
-              <p class="svc__tab">무료 서비스</p>
-              <ul class="svc__list">
-                <li><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3.5l16.5 6v11.5c0 11-6.5 19-16.5 23.5C14 40 7.5 32 7.5 21V9.5z" fill="#2fcf8f"/><path d="M24 3.5l16.5 6v11.5c0 11-6.5 19-16.5 23.5z" fill="#21b87b"/><path d="M15.5 23.5l6 6L33 18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>방역 <em>1회 무료</em></b></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="qnow__in">
-        <svg class="qnow__star qnow__star--a" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg>
-        <svg class="qnow__star qnow__star--b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg>
-        <h2 class="qnow__title"><span class="qnow__top">바로</span><span class="qnow__box">견적확인</span></h2>
-        <span class="qnow__arrows" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 1h8v11h6L12 23 2 12h6z"/></svg><svg viewBox="0 0 24 24"><path d="M8 1h8v11h6L12 23 2 12h6z"/></svg><svg viewBox="0 0 24 24"><path d="M8 1h8v11h6L12 23 2 12h6z"/></svg></span>
-        <p class="qnow__sub">예상 견적비용을 지금 바로 확인하세요!</p>
-      </div>
-    </section>
-
-    <!-- 1-2. 견적 카드뉴스 (3 x 3) -->
-    <section class="qsec" id="quotes">
-      <div class="wrap">
-        <ul class="qcards" tabindex="0" aria-label="집 유형별 견적 비용 아홉 가지">
-          <li class="qcard">
-            <div class="qcard__bg" data-img="images/th-case1.jpg" style="background-position:50% 60%"><span class="slot__label">사진 들어갈 곳: 배달 용기가 쌓인 원룸<br>images/th-case1.jpg</span></div>
-            <p class="qcard__top"><i aria-hidden="true"></i></p>
-            <i class="qcard__rule" aria-hidden="true"></i>
-            <p class="qcard__cost">견적 비용<strong>[ 000만 원 ]</strong></p>
-            <p class="qcard__body">용기와 페트병을 종류별로 나눠 담아 반출하고, 바닥과 벽에 밴 냄새까지 청소로 마무리합니다.</p>
-            <p class="qcard__foot"><span>duda</span><span>배달 용기가 쌓인 원룸</span><span>견적</span></p>
-          </li>
-          <li class="qcard">
-            <div class="qcard__bg" data-img="images/th-case2.jpg" style="background-position:50% 45%"><span class="slot__label">사진 들어갈 곳: 문이 다 열리지 않는 방<br>images/th-case2.jpg</span></div>
-            <p class="qcard__top"><i aria-hidden="true"></i></p>
-            <i class="qcard__rule" aria-hidden="true"></i>
-            <p class="qcard__cost">견적 비용<strong>[ 000만 원 ]</strong></p>
-            <p class="qcard__body">입구에서부터 한 칸씩 길을 내며 들어갑니다. 남길 물건이 나오면 따로 모아 둡니다.</p>
-            <p class="qcard__foot"><span>duda</span><span>문이 다 열리지 않는 방</span><span>견적</span></p>
-          </li>
-          <li class="qcard">
-            <div class="qcard__bg" data-img="images/th-case3.jpg" style="background-position:50% 40%"><span class="slot__label">사진 들어갈 곳: 혼자 사시는 부모님 댁<br>images/th-case3.jpg</span></div>
-            <p class="qcard__top"><i aria-hidden="true"></i></p>
-            <i class="qcard__rule" aria-hidden="true"></i>
-            <p class="qcard__cost">견적 비용<strong>[ 000만 원 ]</strong></p>
-            <p class="qcard__body">버릴 것과 남길 것을 가족과 먼저 정합니다. 통장, 서류, 사진은 치우기 전에 따로 챙깁니다.</p>
-            <p class="qcard__foot"><span>duda</span><span>혼자 사시는 부모님 댁</span><span>견적</span></p>
-          </li>
-          <li class="qcard">
-            <div class="qcard__bg" data-img="images/th-case4.jpg" style="background-position:50% 60%"><span class="slot__label">사진 들어갈 곳: 세입자가 두고 떠난 집<br>images/th-case4.jpg</span></div>
-            <p class="qcard__top"><i aria-hidden="true"></i></p>
-            <i class="qcard__rule" aria-hidden="true"></i>
-            <p class="qcard__cost">견적 비용<strong>[ 000만 원 ]</strong></p>
-            <p class="qcard__body">남은 짐과 쓰레기를 한 번에 반출하고, 다음 분이 들어올 수 있는 상태까지 청소합니다.</p>
-            <p class="qcard__foot"><span>duda</span><span>세입자가 두고 떠난 집</span><span>견적</span></p>
-          </li>
-          <li class="qcard">
-            <div class="qcard__bg" data-img="images/th-case5.jpg" style="background-position:40% 50%"><span class="slot__label">사진 들어갈 곳: 냄새와 벌레가 생긴 집<br>images/th-case5.jpg</span></div>
-            <p class="qcard__top"><i aria-hidden="true"></i></p>
-            <i class="qcard__rule" aria-hidden="true"></i>
-            <p class="qcard__cost">견적 비용<strong>[ 000만 원 ]</strong></p>
-            <p class="qcard__body">음식물과 용기를 먼저 치우고, 냄새와 벌레가 생긴 자리를 찾아 청소와 소독을 함께 합니다.</p>
-            <p class="qcard__foot"><span>duda</span><span>냄새와 벌레가 생긴 집</span><span>견적</span></p>
-          </li>
-          <li class="qcard">
-            <div class="qcard__bg" data-img="images/th-case6.jpg" style="background-position:50% 55%"><span class="slot__label">사진 들어갈 곳: 이사 날짜가 정해진 집<br>images/th-case6.jpg</span></div>
-            <p class="qcard__top"><i aria-hidden="true"></i></p>
-            <i class="qcard__rule" aria-hidden="true"></i>
-            <p class="qcard__cost">견적 비용<strong>[ 000만 원 ]</strong></p>
-            <p class="qcard__body">집을 보고 며칠이 걸리는지부터 말씀드립니다. 정해진 날짜 안에 비우고 청소까지 마칩니다.</p>
-            <p class="qcard__foot"><span>duda</span><span>이사 날짜가 정해진 집</span><span>견적</span></p>
-          </li>
-          <li class="qcard">
-            <div class="qcard__bg" data-img="images/th-quote7.jpg" style="background-position:50% 50%"><span class="slot__label">사진 들어갈 곳: 베란다까지 가득 찬 집<br>images/th-quote7.jpg</span></div>
-            <p class="qcard__top"><i aria-hidden="true"></i></p>
-            <i class="qcard__rule" aria-hidden="true"></i>
-            <p class="qcard__cost">견적 비용<strong>[ 000만 원 ]</strong></p>
-            <p class="qcard__body">베란다와 창고에 쌓인 짐까지 모두 반출하고, 막혀 있던 창과 배수구 주변을 청소합니다.</p>
-            <p class="qcard__foot"><span>duda</span><span>베란다까지 가득 찬 집</span><span>견적</span></p>
-          </li>
-          <li class="qcard">
-            <div class="qcard__bg" data-img="images/th-quote8.jpg" style="background-position:50% 50%"><span class="slot__label">사진 들어갈 곳: 반려동물과 함께 살던 집<br>images/th-quote8.jpg</span></div>
-            <p class="qcard__top"><i aria-hidden="true"></i></p>
-            <i class="qcard__rule" aria-hidden="true"></i>
-            <p class="qcard__cost">견적 비용<strong>[ 000만 원 ]</strong></p>
-            <p class="qcard__body">배설물과 털이 쌓인 자리를 치우고, 바닥과 벽의 냄새를 청소와 소독으로 잡습니다.</p>
-            <p class="qcard__foot"><span>duda</span><span>반려동물과 함께 살던 집</span><span>견적</span></p>
-          </li>
-          <li class="qcard">
-            <div class="qcard__bg" data-img="images/th-quote9.jpg" style="background-position:50% 50%"><span class="slot__label">사진 들어갈 곳: 주방과 화장실을 못 쓰게 된 집<br>images/th-quote9.jpg</span></div>
-            <p class="qcard__top"><i aria-hidden="true"></i></p>
-            <i class="qcard__rule" aria-hidden="true"></i>
-            <p class="qcard__cost">견적 비용<strong>[ 000만 원 ]</strong></p>
-            <p class="qcard__body">주방과 화장실에 쌓인 것을 비우고, 묵은 때와 곰팡이를 닦아 다시 쓸 수 있게 합니다.</p>
-            <p class="qcard__foot"><span>duda</span><span>주방과 화장실을 못 쓰게 된 집</span><span>견적</span></p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 2. 이런 집들 (카드뉴스) -->
-    <section class="section section--flow section--gray" id="cases">
-      <div class="wrap">
-        <div class="plainhead reveal">
-          <h2>어떤 집이든<br><em>처음 보는 집이 아닙니다</em></h2>
-          <p>아래 중 하나라도 비슷하다면, 저희가 해 온 일입니다.</p>
-        </div>
-      </div>
-      <ul class="ncards" data-auto tabindex="0" aria-label="저희가 찾아가는 집 여섯 가지">
-        <li class="ncard">
-          <img src="images/th-case1.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 60%">
-          <h3 class="ncard__title">배달 용기가<br>쌓인 원룸</h3>
-          <div class="ncard__main">
-            <p class="ncard__plus">치울 틈 없이 지나간 몇 달이 바닥에 쌓였습니다.</p>
-            <p class="ncard__body">용기와 페트병을 종류별로 나눠 담고, 바닥이 드러날 때까지 반출합니다. 비운 뒤에는 바닥과 벽에 밴 냄새까지 청소로 마무리합니다.</p>
-          </div>
-          <p class="ncard__foot"><span>1/6</span><i aria-hidden="true"></i></p>
-        </li>
-        <li class="ncard">
-          <img src="images/th-case2.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 45%">
-          <h3 class="ncard__title">문이 다 열리지<br>않는 방</h3>
-          <div class="ncard__main">
-            <p class="ncard__plus">들어갈 길부터 내야 하는 집도 있습니다.</p>
-            <p class="ncard__body">입구에서부터 한 칸씩 길을 내며 들어갑니다. 안쪽에 무엇이 있는지 모르는 상태에서 시작하기 때문에, 남길 물건이 나오면 따로 모아 둡니다.</p>
-          </div>
-          <p class="ncard__foot"><span>2/6</span><i aria-hidden="true"></i></p>
-        </li>
-        <li class="ncard">
-          <img src="images/th-case3.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 40%">
-          <h3 class="ncard__title">혼자 사시는<br>부모님 댁</h3>
-          <div class="ncard__main">
-            <p class="ncard__plus">버리지 못한 물건이 방을 채운 집입니다.</p>
-            <p class="ncard__body">버릴 것과 남길 것을 가족과 먼저 정하고 시작합니다. 통장, 서류, 사진처럼 다시 구할 수 없는 것은 치우기 전에 따로 챙깁니다.</p>
-          </div>
-          <p class="ncard__foot"><span>3/6</span><i aria-hidden="true"></i></p>
-        </li>
-        <li class="ncard">
-          <img src="images/th-case4.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 60%">
-          <h3 class="ncard__title">세입자가<br>두고 떠난 집</h3>
-          <div class="ncard__main">
-            <p class="ncard__plus">다음 계약 전에 비워야 하는 집입니다.</p>
-            <p class="ncard__body">남은 짐과 쓰레기를 한 번에 반출하고, 다음 분이 들어올 수 있는 상태까지 청소합니다. 날짜가 정해져 있다면 그 일정에 맞춥니다.</p>
-          </div>
-          <p class="ncard__foot"><span>4/6</span><i aria-hidden="true"></i></p>
-        </li>
-        <li class="ncard">
-          <img src="images/th-case5.jpg" alt="" loading="lazy" decoding="async" style="object-position:40% 50%">
-          <h3 class="ncard__title">냄새와 벌레가<br>생긴 집</h3>
-          <div class="ncard__main">
-            <p class="ncard__plus">이웃이 먼저 알아채기 시작한 집입니다.</p>
-            <p class="ncard__body">음식물과 용기를 먼저 치우고, 냄새와 벌레가 생긴 자리를 찾아 청소와 소독을 함께 합니다.</p>
-          </div>
-          <p class="ncard__foot"><span>5/6</span><i aria-hidden="true"></i></p>
-        </li>
-        <li class="ncard">
-          <img src="images/th-case6.jpg" alt="" loading="lazy" decoding="async" style="object-position:50% 55%">
-          <h3 class="ncard__title">이사 날짜가<br>정해진 집</h3>
-          <div class="ncard__main">
-            <p class="ncard__plus">남은 시간이 며칠뿐인 집입니다.</p>
-            <p class="ncard__body">집을 보고 며칠이 걸리는지부터 말씀드립니다. 정해진 날짜 안에 비우고 청소까지 마칠 수 있는지 먼저 확인합니다.</p>
-          </div>
-          <p class="ncard__foot"><span>6/6</span><i aria-hidden="true"></i></p>
-        </li>
-      </ul>
-    </section>
-
-    <!-- 3. 담담한 메시지 -->
-    <section class="section section--flow vowsec" id="help">
-      <div class="vow vow--slot reveal">
-        <div class="slot vow__bg" data-img="images/th-calm.jpg" data-alt="청소를 마친 뒤 햇빛이 드는 방"><span class="slot__label">배경 사진 들어갈 곳: 다 치운 방에 창으로 햇빛이 들어오는 모습 (사람 없이, 밝고 조용한 느낌)<br>images/th-calm.jpg</span></div>
-        <div class="vow__in">
-          <p class="vow__no">괜찮습니다</p>
-          <h2>저희가<br><em>도와드리겠습니다.</em></h2>
-          <p class="vow__quote">어쩌다 이렇게 됐는지 묻지 않습니다.<br>언제부터였는지도 묻지 않습니다.<br>오늘부터 어떻게 치울지만 이야기합니다.</p>
-          <p class="vow__logo" aria-hidden="true"><span class="logo__word">DUDA</span><span class="logo__sub">두다종합환경</span></p>
+          <p class="svc__sub">부르시면, 이 순서로 끝냅니다.</p>
+          <ol class="flow">
+            <li class="flow__step" style="--i:0"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="19" y="5" width="10" height="6" rx="2.5" fill="#5f7896"/><rect x="7" y="9" width="34" height="6.5" rx="3.2" fill="#5f7896"/><path d="M10.5 17.5h27l-2 21.9a4 4 0 0 1-4 3.6h-15a4 4 0 0 1-4-3.6z" fill="#9dbde3"/><rect x="17" y="22" width="3.4" height="15" rx="1.7" fill="#5f7896"/><rect x="27.6" y="22" width="3.4" height="15" rx="1.7" fill="#5f7896"/></svg></span><span class="flow__no">STEP 1</span><b>폐기물 처리</b><small>쌓인 것부터 전부 내보냅니다</small></li>
+            <li class="flow__step" style="--i:1"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="21.8" y="3" width="4.4" height="23" rx="2.2" fill="#c98a4b"/><rect x="14" y="23" width="20" height="7" rx="2.5" fill="#f0564a"/><path d="M14.5 30h19l3.3 12.4a2 2 0 0 1-1.9 2.6H13.1a2 2 0 0 1-1.9-2.6z" fill="#ffd23f"/><rect x="18.4" y="35" width="2.8" height="10" rx="1.4" fill="#f2a82a"/><rect x="26.8" y="35" width="2.8" height="10" rx="1.4" fill="#f2a82a"/></svg></span><span class="flow__no">STEP 2</span><b>기본 청소</b><small>드러난 바닥과 벽을 닦습니다</small></li>
+            <li class="flow__step" style="--i:2"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 30l10 10" stroke="#2b4a7a" stroke-width="6.5" stroke-linecap="round"/><circle cx="20.5" cy="20.5" r="13.5" fill="#cfeaff" stroke="#3b8bff" stroke-width="4.5"/><path d="M20.5 12.5c.9 4.8 3.2 7.1 8 8-4.8.9-7.1 3.2-8 8-.9-4.8-3.2-7.1-8-8 4.8-.9 7.1-3.2 8-8z" fill="#fff"/></svg></span><span class="flow__no">STEP 3</span><b>정밀 청소</b><small>틈새와 묵은 때까지 잡습니다</small></li>
+            <li class="flow__step" style="--i:3"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="7" cy="7" r="1.8" fill="#bfe6ff"/><circle cx="4.5" cy="11.5" r="1.8" fill="#bfe6ff"/><circle cx="7" cy="16" r="1.8" fill="#bfe6ff"/><rect x="11" y="9" width="8" height="5" rx="2" fill="#2b4a7a"/><path d="M17 7h13.5a3.5 3.5 0 0 1 3.5 3.5V15H17z" fill="#2b4a7a"/><rect x="28" y="14" width="4.5" height="8" rx="2.2" fill="#f0564a"/><rect x="18.5" y="14" width="8" height="7" fill="#3b8bff"/><rect x="13" y="20" width="19" height="25" rx="5.5" fill="#5cc8f8"/><rect x="16.5" y="28" width="12" height="9" rx="2.5" fill="#fff"/></svg></span><span class="flow__no">STEP 4</span><b>살균 서비스</b><small>냄새와 세균을 잡습니다</small></li>
+            <li class="flow__step flow__step--free" style="--i:4"><span class="svc__ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3.5l16.5 6v11.5c0 11-6.5 19-16.5 23.5C14 40 7.5 32 7.5 21V9.5z" fill="#2fcf8f"/><path d="M24 3.5l16.5 6v11.5c0 11-6.5 19-16.5 23.5z" fill="#21b87b"/><path d="M15.5 23.5l6 6L33 18" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="flow__no">무료</span><b>방역 1회</b><small>마지막에 무료로 해 드립니다</small></li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <!-- 4. 청소 절차 (단계별 영상) -->
-    <section class="section section--flow uflow" id="process">
+    <!-- 4. 누가 오나요? -->
+    <section class="whosec">
       <div class="wrap">
-        <div class="uflow__top reveal">
-          <p class="uflow__label">청소 과정</p>
-          <h2>전화 한 통부터 <em>끝난 뒤 3일까지</em></h2>
-          <p>정해진 다섯 단계를 건너뛰지 않습니다.</p>
+        <div class="who" id="who">
+          <div class="who__head reveal">
+            <h2 class="who__q">우리 집에 <em>누가 오나요?</em></h2>
+            <p class="who__sub">두다의 직영팀이 직접 방문합니다.</p>
+            <p class="who__count">이 외에도 총 <b>32+</b>명의 팀장님이 두다와 함께하고 있습니다.</p>
+          </div>
+          <ul class="who__cols" data-auto data-speed="32" tabindex="0" aria-label="두다 현장 팀장 소개, 옆으로 흘러갑니다">
+            <li class="who__col">
+              <div class="who__fig"><img src="images/team-park-jihun.jpg" alt="박지훈 팀장" loading="lazy" decoding="async" style="object-position:52% 20%"></div>
+              <p class="who__name"><b>박지훈</b><span>팀장</span></p>
+              <p class="who__tag">“어쩌다 이렇게 됐는지 묻지 않습니다. 오늘부터 어떻게 치울지만 같이 이야기하겠습니다.”</p>
+            </li>
+            <li class="who__col">
+              <div class="who__fig"><img src="images/team-kim-gyeonghyeon.jpg" alt="김경현 팀장" loading="lazy" decoding="async" style="object-position:50% 20%"></div>
+              <p class="who__name"><b>김경현</b><span>팀장</span></p>
+              <p class="who__tag">“집에서 본 것은 집에 두고 나옵니다. 편하게 문만 열어 주세요.”</p>
+            </li>
+            <li class="who__col">
+              <div class="who__fig"><img src="images/team-kim-jinyeong.jpg" alt="김진영 팀장" loading="lazy" decoding="async" style="object-position:50% 20%"></div>
+              <p class="who__name"><b>김진영</b><span>팀장</span></p>
+              <p class="who__tag">“이웃이 모르도록 조용히 다녀가겠습니다. 걱정은 저희에게 맡겨 주세요.”</p>
+            </li>
+            <li class="who__col">
+              <div class="who__fig"><img src="images/team-park-juyeong.jpg" alt="박주영 팀장" loading="lazy" decoding="async" style="object-position:50% 30%"></div>
+              <p class="who__name"><b>박주영</b><span>팀장</span></p>
+              <p class="who__tag">“끝났다고 먼저 말하지 않습니다. 같이 둘러보고, 괜찮다고 하실 때 마칩니다.”</p>
+            </li>
+            <li class="who__col">
+              <div class="who__fig"><img src="images/team-seo-yeongju.jpg" alt="서영주 팀장" loading="lazy" decoding="async" style="object-position:50% 20%"></div>
+              <p class="who__name"><b>서영주</b><span>팀장</span></p>
+              <p class="who__tag">“처음 말씀드린 금액 그대로 받습니다. 달라질 일이 있으면 시작 전에 먼저 말씀드리겠습니다.”</p>
+            </li>
+            <li class="who__col">
+              <div class="who__fig"><img src="images/team-kim-yeongjun.jpg" alt="김영준 팀장" loading="lazy" decoding="async" style="object-position:50% 15%"></div>
+              <p class="who__name"><b>김영준</b><span>팀장</span></p>
+              <p class="who__tag">“마친 뒤 3일 안에 불편한 점이 있으면 연락 주세요. 다시 가서 봐 드리겠습니다.”</p>
+            </li>
+          </ul>
         </div>
-        <ol class="uflow__list reveal">
-          <li class="uflow__col">
-            <div class="uflow__head"><b>Step 1</b><h3>상담</h3></div>
-            <div class="uflow__media" data-video="images/th-step1.mp4"><span class="slot__label">영상 들어갈 곳: 상담 전화를 받는 직원의 손과 수화기 (얼굴 없이)<br>세로 영상 5~10초, 소리 없음<br>images/th-step1.mp4</span></div>
-            <p class="uflow__pill">전화로 집 상황을 먼저 듣습니다</p>
-          </li>
-          <li class="uflow__col">
-            <div class="uflow__head"><b>Step 2</b><h3>견적 방문</h3></div>
-            <div class="uflow__media" data-video="images/th-step2.mp4"><span class="slot__label">영상 들어갈 곳: 현관에서 집 안을 둘러보며 메모하는 모습<br>세로 영상 5~10초, 소리 없음<br>images/th-step2.mp4</span></div>
-            <p class="uflow__pill">집을 직접 보고 양과 범위를 확인합니다</p>
-          </li>
-          <li class="uflow__col">
-            <div class="uflow__head"><b>Step 3</b><h3>작업</h3></div>
-            <div class="uflow__media" data-video="images/th-step3.mp4"><span class="slot__label">영상 들어갈 곳: 작업복 차림으로 봉투에 담아 밖으로 나르는 모습<br>세로 영상 5~10초, 소리 없음<br>images/th-step3.mp4</span></div>
-            <p class="uflow__pill">분류하고, 담고, 반출합니다</p>
-          </li>
-          <li class="uflow__col">
-            <div class="uflow__head"><b>Step 4</b><h3>청소</h3></div>
-            <div class="uflow__media" data-video="images/th-step4.mp4"><span class="slot__label">영상 들어갈 곳: 비워진 바닥을 닦는 모습<br>세로 영상 5~10초, 소리 없음<br>images/th-step4.mp4</span></div>
-            <p class="uflow__pill">비운 자리를 청소로 마무리합니다</p>
-          </li>
-          <li class="uflow__col">
-            <div class="uflow__head"><b>Step 5</b><h3>3일 이내 A/S</h3></div>
-            <div class="uflow__media" data-video="images/th-step5.mp4"><span class="slot__label">영상 들어갈 곳: 다 끝난 방을 다시 둘러보며 확인하는 모습<br>세로 영상 5~10초, 소리 없음<br>images/th-step5.mp4</span></div>
-            <p class="uflow__pill">3일 안에 말씀하시면 다시 봐 드립니다</p>
-          </li>
-        </ol>
+      </div>
+      <div class="wrap">
+        <div class="talks">
+          <h2 class="talks__title reveal">전화 한 통을 망설이던 분들이,<br><em>끝나고 보내 주신 말</em>입니다</h2>
+          <p class="talks__sub reveal">동의를 받아, 받은 그대로 옮겼습니다.</p>
+          <ul class="talks__list">
+            <li class="talk reveal">
+              <p class="talk__sample todo">예시 대화 · 실제 캡처로 교체</p>
+              <div class="talk__top"><i aria-hidden="true">‹</i><b>김OO 고객님</b><span aria-hidden="true">☰</span></div>
+              <div class="talk__body">
+                <p class="talk__date">2026년 0월 0일</p>
+                <p class="talk__msg talk__msg--you"><span>팀장님 오늘 정말 감사했습니다</span></p>
+                <p class="talk__msg talk__msg--you"><span>전화드릴 때 많이 부끄러웠는데 아무것도 안 물어보셔서 마음이 편했어요</span><time>오후 6:42</time></p>
+                <p class="talk__msg talk__msg--me"><span>저희가 감사하죠. 오늘은 푹 쉬세요 :)</span><time>오후 6:42</time></p>
+                <p class="talk__msg talk__msg--you"><span>추가금도 없이 처음 말씀하신 금액 그대로라 더 놀랐어요</span><time>오후 6:42</time></p>
+              </div>
+            </li>
+            <li class="talk reveal">
+              <p class="talk__sample todo">예시 대화 · 실제 캡처로 교체</p>
+              <div class="talk__top"><i aria-hidden="true">‹</i><b>이OO 고객님</b><span aria-hidden="true">☰</span></div>
+              <div class="talk__body">
+                <p class="talk__date">2026년 0월 0일</p>
+                <p class="talk__msg talk__msg--you"><span>어머니 댁 정리 잘 끝났다고 들었어요</span></p>
+                <p class="talk__msg talk__msg--you"><span>통장이랑 사진 따로 챙겨 주셔서 감사합니다 ㅠㅠ</span><time>오후 3:15</time></p>
+                <p class="talk__msg talk__msg--me"><span>박스에 담아 안방에 두었습니다. 확인 부탁드려요</span><time>오후 3:15</time></p>
+                <p class="talk__msg talk__msg--you"><span>네 확인했어요! 동생한테도 소개할게요</span><time>오후 3:15</time></p>
+              </div>
+            </li>
+            <li class="talk reveal">
+              <p class="talk__sample todo">예시 대화 · 실제 캡처로 교체</p>
+              <div class="talk__top"><i aria-hidden="true">‹</i><b>박OO 고객님</b><span aria-hidden="true">☰</span></div>
+              <div class="talk__body">
+                <p class="talk__date">2026년 0월 0일</p>
+                <p class="talk__msg talk__msg--you"><span>이웃분들 모르게 조용히 해 주셔서 감사해요</span></p>
+                <p class="talk__msg talk__msg--you"><span>냄새도 하나도 안 나요 신기해요</span><time>오전 11:08</time></p>
+                <p class="talk__msg talk__msg--me"><span>3일 안에 불편한 점 있으시면 편하게 말씀 주세요</span><time>오전 11:08</time></p>
+                <p class="talk__msg talk__msg--you"><span>네!! 진짜 새집 같아요</span></p>
+                <p class="talk__msg talk__msg--you"><span>다음에 본가도 부탁드릴게요</span><time>오전 11:09</time></p>
+              </div>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <!-- 5. 고객 이야기 (카드뉴스) -->
-    <section class="section section--flow rev rev--plain" id="stories">
+    <!-- 5. 누적 고객 수 -->
+    <section class="qnow" id="contact">
       <div class="wrap">
-        <div class="plainhead plainhead--light reveal">
-          <h2>먼저 맡기신 분들의<br>이야기입니다</h2>
-          <p>고객의 동의를 받은 사례만 싣습니다.</p>
+        <div class="tally reveal">
+          <p class="tally__label">두다를 찾아주신 고객</p>
+          <i class="tally__line tally__line--top" aria-hidden="true"></i>
+          <p class="tally__big"><span class="tally__num" data-count="8320">8,320</span><span class="tally__unit">명</span><b>+</b></p>
+          <i class="tally__line" aria-hidden="true"></i>
+          <p class="tally__text">두다와 <em>새 출발</em>을 함께하셨습니다.</p>
+          <i class="tally__line tally__line--call" aria-hidden="true"></i>
+          <a class="tally__call" href="#" data-phone><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></i><small>24시간 상담</small><span data-phone-text></span></a>
         </div>
-      </div>
-      <ul class="rcards" tabindex="0" aria-label="고객 사례 모음, 옆으로 넘겨 볼 수 있습니다">
-        <li class="rcard scard">
-          <div class="scard__pair">
-            <div class="slot " data-img="images/th-story1-before.jpg" data-alt="작업 전"><span class="slot__label">작업 전 사진<br>images/th-story1-before.jpg</span></div>
-            <div class="slot " data-img="images/th-story1-after.jpg" data-alt="작업 후"><span class="slot__label">작업 후 사진<br>images/th-story1-after.jpg</span></div>
-          </div>
-          <p class="rcard__top"><span class="rcard__tag"><span class="todo">집 형태 · 평수 (예: 원룸 · 8평)</span></span></p>
-          <h3 class="scard__title"><span class="todo">이야기 제목 (예: 2년 만에 창문을 연 날)</span></h3>
-          <dl class="scard__dl">
-            <div><dt>처음 상황</dt><dd><span class="todo">연락 주셨을 때의 상황 한두 줄</span></dd></div>
-            <div><dt>한 일</dt><dd><span class="todo">작업 인원 · 걸린 시간 · 나온 양</span></dd></div>
-            <div><dt>끝난 뒤</dt><dd><span class="todo">고객이 하신 말이나 달라진 점 한 줄</span></dd></div>
-          </dl>
-        </li>
-        <li class="rcard scard">
-          <div class="scard__pair">
-            <div class="slot " data-img="images/th-story2-before.jpg" data-alt="작업 전"><span class="slot__label">작업 전 사진<br>images/th-story2-before.jpg</span></div>
-            <div class="slot " data-img="images/th-story2-after.jpg" data-alt="작업 후"><span class="slot__label">작업 후 사진<br>images/th-story2-after.jpg</span></div>
-          </div>
-          <p class="rcard__top"><span class="rcard__tag"><span class="todo">집 형태 · 평수 (예: 원룸 · 8평)</span></span></p>
-          <h3 class="scard__title"><span class="todo">이야기 제목 (예: 2년 만에 창문을 연 날)</span></h3>
-          <dl class="scard__dl">
-            <div><dt>처음 상황</dt><dd><span class="todo">연락 주셨을 때의 상황 한두 줄</span></dd></div>
-            <div><dt>한 일</dt><dd><span class="todo">작업 인원 · 걸린 시간 · 나온 양</span></dd></div>
-            <div><dt>끝난 뒤</dt><dd><span class="todo">고객이 하신 말이나 달라진 점 한 줄</span></dd></div>
-          </dl>
-        </li>
-        <li class="rcard scard">
-          <div class="scard__pair">
-            <div class="slot " data-img="images/th-story3-before.jpg" data-alt="작업 전"><span class="slot__label">작업 전 사진<br>images/th-story3-before.jpg</span></div>
-            <div class="slot " data-img="images/th-story3-after.jpg" data-alt="작업 후"><span class="slot__label">작업 후 사진<br>images/th-story3-after.jpg</span></div>
-          </div>
-          <p class="rcard__top"><span class="rcard__tag"><span class="todo">집 형태 · 평수 (예: 원룸 · 8평)</span></span></p>
-          <h3 class="scard__title"><span class="todo">이야기 제목 (예: 2년 만에 창문을 연 날)</span></h3>
-          <dl class="scard__dl">
-            <div><dt>처음 상황</dt><dd><span class="todo">연락 주셨을 때의 상황 한두 줄</span></dd></div>
-            <div><dt>한 일</dt><dd><span class="todo">작업 인원 · 걸린 시간 · 나온 양</span></dd></div>
-            <div><dt>끝난 뒤</dt><dd><span class="todo">고객이 하신 말이나 달라진 점 한 줄</span></dd></div>
-          </dl>
-        </li>
-        <li class="rcard scard">
-          <div class="scard__pair">
-            <div class="slot " data-img="images/th-story4-before.jpg" data-alt="작업 전"><span class="slot__label">작업 전 사진<br>images/th-story4-before.jpg</span></div>
-            <div class="slot " data-img="images/th-story4-after.jpg" data-alt="작업 후"><span class="slot__label">작업 후 사진<br>images/th-story4-after.jpg</span></div>
-          </div>
-          <p class="rcard__top"><span class="rcard__tag"><span class="todo">집 형태 · 평수 (예: 원룸 · 8평)</span></span></p>
-          <h3 class="scard__title"><span class="todo">이야기 제목 (예: 2년 만에 창문을 연 날)</span></h3>
-          <dl class="scard__dl">
-            <div><dt>처음 상황</dt><dd><span class="todo">연락 주셨을 때의 상황 한두 줄</span></dd></div>
-            <div><dt>한 일</dt><dd><span class="todo">작업 인원 · 걸린 시간 · 나온 양</span></dd></div>
-            <div><dt>끝난 뒤</dt><dd><span class="todo">고객이 하신 말이나 달라진 점 한 줄</span></dd></div>
-          </dl>
-        </li>
-        <li class="rcard scard">
-          <div class="scard__pair">
-            <div class="slot " data-img="images/th-story5-before.jpg" data-alt="작업 전"><span class="slot__label">작업 전 사진<br>images/th-story5-before.jpg</span></div>
-            <div class="slot " data-img="images/th-story5-after.jpg" data-alt="작업 후"><span class="slot__label">작업 후 사진<br>images/th-story5-after.jpg</span></div>
-          </div>
-          <p class="rcard__top"><span class="rcard__tag"><span class="todo">집 형태 · 평수 (예: 원룸 · 8평)</span></span></p>
-          <h3 class="scard__title"><span class="todo">이야기 제목 (예: 2년 만에 창문을 연 날)</span></h3>
-          <dl class="scard__dl">
-            <div><dt>처음 상황</dt><dd><span class="todo">연락 주셨을 때의 상황 한두 줄</span></dd></div>
-            <div><dt>한 일</dt><dd><span class="todo">작업 인원 · 걸린 시간 · 나온 양</span></dd></div>
-            <div><dt>끝난 뒤</dt><dd><span class="todo">고객이 하신 말이나 달라진 점 한 줄</span></dd></div>
-          </dl>
-        </li>
-      </ul>
-      <div class="wrap"><p class="rev__hint">옆으로 넘겨 보세요 <span aria-hidden="true">→</span></p></div>
-    </section>
-
-    <!-- 6. 약속 -->
-    <section class="section section--flow section--gray" id="promise">
-      <div class="wrap">
-        <div class="plainhead reveal">
-          <h2>세 가지를<br><em>약속하겠습니다</em></h2>
-        </div>
-        <ol class="vows vows--word">
-          <li class="reveal">
-            <span class="vows__no">금액</span>
-            <div>
-              <p class="vows__q">“부르는 게 값이면 어쩌지?”</p>
-              <h3 class="vows__a">견적서 금액이 곧 청구 금액입니다.</h3>
-              <p class="vows__d">금액이 달라져야 할 때는 작업 전에 먼저 말씀드리고, 동의하실 때만 진행합니다.</p>
-            </div>
-          </li>
-          <li class="reveal">
-            <span class="vows__no">청소</span>
-            <div>
-              <p class="vows__q">“치우다 만 것처럼 끝나면 어쩌지?”</p>
-              <h3 class="vows__a">할 일을 적고, 끝나면 함께 확인하겠습니다.</h3>
-              <p class="vows__d">확인하신 뒤에 일을 마칩니다. 작업 후 3일 안에 말씀해 주시면 다시 봐 드립니다.</p>
-            </div>
-          </li>
-          <li class="reveal">
-            <span class="vows__no">비밀</span>
-            <div>
-              <p class="vows__q">“누가 알게 되면 어쩌지?”</p>
-              <h3 class="vows__a">현장에서 본 것은 현장에 두고 나옵니다.</h3>
-              <p class="vows__d">어쩌다 이렇게 됐는지 묻지 않습니다. 상담 내용과 집 안의 모습을 밖에서 말하지 않습니다.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- 7. CTA -->
-    <section class="cta cta--photo" id="contact">
-      <div class="wrap">
-        <h2 class="h-serif h2">어디서부터 말해야 할지<br>모르셔도 괜찮습니다.</h2>
-        <p class="lead">집 상태를 설명하지 않으셔도 됩니다.<br>필요한 것은 저희가 먼저 여쭤보겠습니다.</p>
-        <p class="lead"><strong>금액만 듣고 끊으셔도 됩니다.</strong></p>
-        <a class="cta__phone" href="#contact" data-phone data-phone-text></a>
-        <p class="call-note">24시간 상담</p>
       </div>
     </section>
   </main>
