@@ -2000,3 +2000,43 @@ body { background: #fff; color: var(--ink); }
 .dzrow__price .dzrow__save { font-size: clamp(11.5px, 1.2vw, 14px); font-weight: 700; }
 .dzrow__price .dzrow__num i { font-size: clamp(15px, 1.8vw, 21px); }
 .dzrow__off { display: none; }
+
+/* ── 어떤 화면에서도 깨지지 않게: 실측 점검(npm run audit)으로 찾은 곳 보강 ── */
+/* 장식이 화면 밖으로 조금 삐져나와도 옆으로 스크롤이 생기지 않게 합니다. */
+html, body { overflow-x: clip; }
+/* 전화번호는 어디서든 한 줄로 */
+[data-phone-text], .tally__call span, .cta__phone { white-space: nowrap; }
+.tally__call, .cta__phone, .dock__btn { max-width: 100%; }
+/* 좁은 PC 폭(901~1060px): 메뉴와 전화 버튼이 한 줄에 들어가도록 간격을 줄입니다. */
+@media (min-width: 901px) and (max-width: 1060px) {
+  .header__in { gap: 8px; }
+  .nav { gap: 0; }
+  .nav a { padding-left: 6px; padding-right: 6px; font-size: 14px; }
+  .header__call { padding-left: 12px; padding-right: 12px; font-size: 14px; gap: 6px; }
+}
+/* 작은 폰: 아래쪽 전화 버튼의 글자를 화면 폭에 맞춰 줄입니다. */
+@media (max-width: 420px) {
+  .tally__call { gap: 8px; padding-right: 14px; }
+  .tally__call small { padding-right: 8px; font-size: 12px; }
+  .tally__call span { font-size: clamp(13px, 5vw, 20px); }
+}
+@media (max-width: 340px) {
+  .tally__call small { display: none; }
+  .cta--final .cta__phone { padding: 12px 18px; gap: 8px; font-size: 15px; }
+  .callbar { gap: 6px; padding-left: 10px; padding-right: 10px; }
+  .callbar .btn { min-width: 0; padding-left: 8px; padding-right: 8px; font-size: 14px; }
+  .callbar .btn--call b { font-size: 14px; }
+  .dzrow__save { white-space: normal; }
+}
+/* 아주 좁은 화면(260px 이하): 버튼 안의 번호가 버튼 밖으로 밀리지 않게 */
+@media (max-width: 260px) {
+  .callbar .btn--call svg { display: none; }
+  .callbar .btn, .callbar .btn--call b { font-size: 13px; }
+  .tally__call { gap: 6px; padding-right: 10px; }
+  .tally__call i { width: 30px; }
+  .tally__call span { font-size: 12.5px; }
+  .dzrow { column-gap: 10px; padding: 10px; }
+  .dzrow__media { width: 52px; }
+  .dzrow__price strong { font-size: 21px; }
+  .dzrow__num { flex-wrap: wrap; }
+}

@@ -1,0 +1,635 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const { Duda, ROOT, makeWindow, jsonResponse, PAGE, GOOD, layout, flush, fs, path } = require("./helpers.js");
+
+const $ = (env, sel) => env.doc.querySelector(sel);
+const $$ = (env, sel) => Array.from(env.doc.querySelectorAll(sel));
+const start = (html = PAGE, opts = {}) => { const env = makeWindow(html, opts); env.ctl = Duda.init(env.win); return env; };
+
+test("기본값: 임시 전화번호와 빈 주소", () => {
+  assert.deepEqual(Duda.DEFAULT_SITE, { phone: "010-0000-0000", kakao: "", company: { owner: "", bizNo: "", address: "" } });
+});
+
+test("상담 버튼: 헤더·아래 바·오른쪽 아래 묶음이 만들어진다", () => {
+  const env = start();
+  const head = $(env, ".header__call");
+  assert.equal(head.getAttribute("aria-label"), "전화 상담");
+  assert.equal(head.textContent.trim(), "010-0000-0000"); // "전화 상담" 글자는 번호로 바뀜
+  assert.ok(head.querySelector("svg"));
+  assert.equal(head.previousElementSibling.className, "header__kakao");
+  assert.equal($(env, ".callbar .btn--call").textContent.trim(), "010-0000-0000");
+  assert.equal($(env, ".callbar").lastElementChild.className, "btn btn--kakao");
+  const dock = $(env, ".dock");
+  assert.equal(dock.getAttribute("aria-label"), "상담 연결");
+  assert.equal(dock.children.length, 2);
+  assert.equal(dock.children[0].textContent, "카카오톡 상담");
+  assert.equal(dock.children[1].textContent, "전화 상담 010-0000-0000");
+  assert.equal(dock.parentElement, env.doc.body);
+  assert.equal($$(env, "a[data-kakao]").length, 3);
+});
+
+test("상담 버튼: 두 번 불러도 겹쳐 만들지 않는다", () => {
+  const env = start();
+  Duda.init(env.win);
+  assert.equal($$(env, ".dock").length, 1);
+  assert.equal($$(env, ".header__kakao").length, 1);
+  assert.equal($$(env, ".header__call b").length, 1);
+  assert.equal($$(env, ".marquee__track li").length, 4);
+  assert.equal($$(env, "#auto li").length, 9);
+  assert.equal($$(env, "#v1 video").length, 0);
+});
+
+test("상담 버튼: 헤더와 아래 바가 없는 화면에서도 오류 없이 묶음만 만든다", () => {
+  const env = start("<!DOCTYPE html><body><p>본문</p></body>");
+  assert.equal($$(env, ".dock").length, 1);
+  assert.equal($$(env, "a[data-kakao]").length, 1);
+  env.win.dispatchEvent(new env.win.Event("scroll")); // 헤더가 없어도 스크롤 처리에서 오류 없음
+});
+
+test("전화번호 채우기: 링크는 전화 걸기 주소로, 글자 자리는 번호로", () => {
+  const env = start();
+  for (const sel of [".header__call", ".cta__phone", ".tally__call", ".callbar .btn--call", ".dock__btn--tel", ".nolabel"]) {
+    assert.equal($(env, sel).getAttribute("href"), "tel:01000000000", sel);
+  }
+  assert.equal($(env, ".cta__phone").textContent, "010-0000-0000");
+  assert.equal($(env, ".tally__call b").textContent, "010-0000-0000");
+  assert.equal($(env, ".plainphone").textContent, "010-0000-0000");
+  assert.equal($(env, ".plainphone").hasAttribute("href"), false); // 링크가 아니면 주소를 붙이지 않음
+  assert.equal($(env, ".nolabel").textContent, "전화"); // 번호 자리가 없으면 글자는 그대로
+  assert.equal($(env, ".footer dd[data-phone]").textContent, "010-0000-0000");
+});
+
+test("전화번호가 비어 있으면 안내 글자를 보여 주고 링크는 건드리지 않는다", () => {
+  const env = start();
+  env.ctl.applySite({ phone: "", kakao: "", company: { owner: "", bizNo: "", address: "" } });
+  assert.equal($(env, ".cta__phone").textContent, "전화번호 입력 필요");
+  assert.equal($(env, ".cta__phone").getAttribute("href"), "tel:01000000000"); // 앞서 채운 값 유지
+});
+
+test("카카오톡 버튼: 주소가 없으면 연락처 구간으로, 있으면 새 창으로", () => {
+  const env = start();
+  for (const a of $$(env, "a[data-kakao]")) {
+    assert.equal(a.getAttribute("href"), "#contact");
+    assert.equal(a.hasAttribute("target"), false);
+  }
+  env.ctl.applySite(GOOD);
+  for (const a of $$(env, "a[data-kakao]")) {
+    assert.equal(a.getAttribute("href"), "https://open.kakao.com/o/abc");
+    assert.equal(a.target, "_blank");
+    assert.equal(a.rel, "noopener");
+  }
+  env.ctl.applySite(Duda.DEFAULT_SITE); // 다시 비우면 원래대로
+  for (const a of $$(env, "a[data-kakao]")) {
+    assert.equal(a.getAttribute("href"), "#contact");
+    assert.equal(a.hasAttribute("target"), false);
+    assert.equal(a.hasAttribute("rel"), false);
+  }
+});
+
+test("사업자 정보: 값이 있는 칸만 채우고, 없는 칸은 '입력' 표시를 남긴다", () => {
+  const env = start();
+  const dd = () => $$(env, ".footer dl > div").map((row) => (row.querySelector("dd") ? row.querySelector("dd").textContent : null));
+  assert.deepEqual(dd(), ["입력", "입력", "입력", "010-0000-0000", null]);
+  env.ctl.applySite({ phone: "062-123-4567", kakao: "", company: { owner: "홍길동", bizNo: "", address: "광주 <b>북구</b>" } });
+  assert.deepEqual(dd(), ["홍길동", "입력", "광주 <b>북구</b>", "062-123-4567", null]);
+  assert.equal($$(env, ".footer dd b").length, 0); // 꺾쇠가 와도 글자로만 들어갑니다.
+});
+
+test("헤더: 스크롤하면 배경이 채워지고, data-solid 가 있으면 늘 채워져 있다", () => {
+  const env = start();
+  const header = $(env, ".header");
+  assert.equal(header.classList.contains("is-solid"), false);
+  env.win.scrollY = 25;
+  env.win.dispatchEvent(new env.win.Event("scroll"));
+  assert.equal(header.classList.contains("is-solid"), true);
+  env.win.scrollY = 24;
+  env.win.dispatchEvent(new env.win.Event("scroll"));
+  assert.equal(header.classList.contains("is-solid"), false);
+  const solid = start(PAGE.replace('<header class="header">', '<header class="header" data-solid>'));
+  assert.equal($(solid, ".header").classList.contains("is-solid"), true);
+});
+
+test("모바일 메뉴: 열고 닫기, 링크를 누르면 닫힘, Esc 로 닫힘", () => {
+  const env = start();
+  const btn = $(env, ".menu-btn");
+  const nav = $(env, ".nav");
+  const header = $(env, ".header");
+  btn.click();
+  assert.equal(nav.classList.contains("is-open"), true);
+  assert.equal(btn.getAttribute("aria-expanded"), "true");
+  assert.equal(header.classList.contains("is-solid"), true);
+  btn.click();
+  assert.equal(nav.classList.contains("is-open"), false);
+  assert.equal(btn.getAttribute("aria-expanded"), "false");
+  assert.equal(header.classList.contains("is-solid"), false);
+  btn.click();
+  $(env, ".nav .plain").click(); // 링크가 아닌 곳을 눌러서는 닫히지 않음
+  assert.equal(nav.classList.contains("is-open"), true);
+  $(env, ".nav a").addEventListener("click", (e) => e.preventDefault());
+  $(env, ".nav a").dispatchEvent(new env.win.MouseEvent("click", { bubbles: true, cancelable: true }));
+  assert.equal(nav.classList.contains("is-open"), false);
+  btn.click();
+  env.doc.dispatchEvent(new env.win.KeyboardEvent("keydown", { key: "a" }));
+  assert.equal(nav.classList.contains("is-open"), true);
+  env.doc.dispatchEvent(new env.win.KeyboardEvent("keydown", { key: "Escape" }));
+  assert.equal(nav.classList.contains("is-open"), false);
+  env.doc.dispatchEvent(new env.win.KeyboardEvent("keydown", { key: "Escape" })); // 닫힌 상태에서는 아무 일 없음
+  assert.equal(btn.getAttribute("aria-expanded"), "false");
+});
+
+test("모바일 메뉴: 헤더 없이 메뉴만 있어도 동작하고, 버튼이나 메뉴가 없으면 건너뛴다", () => {
+  const env = start('<!DOCTYPE html><body><nav class="nav"><a href="#a">a</a></nav><button class="menu-btn"></button></body>');
+  $(env, ".menu-btn").click();
+  assert.equal($(env, ".nav").classList.contains("is-open"), true);
+  const only = start('<!DOCTYPE html><body><button class="menu-btn"></button></body>');
+  $(only, ".menu-btn").click();
+  assert.equal($(only, ".menu-btn").hasAttribute("aria-expanded"), false);
+});
+
+test("로고 띠: 목록을 한 벌 더 붙여 흐르게 한다", () => {
+  const env = start();
+  const items = $$(env, ".marquee__track li");
+  assert.equal(items.length, 4);
+  assert.deepEqual(items.map((li) => li.getAttribute("aria-hidden")), [null, null, "true", "true"]);
+  assert.equal($(env, ".marquee__track").classList.contains("is-moving"), true);
+});
+
+test("사진 자리: 파일이 읽히면 배경으로 넣고, 설명이 있으면 그림으로 알려 준다", () => {
+  const env = start();
+  assert.equal(env.images.length, 2); // 주소가 빈 자리는 건너뜀
+  assert.equal(env.images[0].src, "images/a.jpg");
+  const a = $(env, "#img1");
+  assert.equal(a.classList.contains("has-img"), false); // 아직 읽히기 전
+  env.images[0].onload();
+  assert.equal(a.classList.contains("has-img"), true);
+  assert.equal(a.style.backgroundImage, 'url("images/a.jpg")');
+  assert.equal(a.getAttribute("role"), "img");
+  assert.equal(a.getAttribute("aria-label"), "설명");
+  env.images[1].onload();
+  assert.equal($(env, "#img2").hasAttribute("role"), false);
+  assert.equal($(env, "#img3").classList.contains("has-img"), false);
+});
+
+test("사진 자리: 주소에 따옴표가 섞여 있어도 스타일이 깨지지 않는다", () => {
+  const env = start('<!DOCTYPE html><body><div id="x" data-img=\'images/a".jpg\\\'></div></body>');
+  env.images[0].onload();
+  assert.equal($(env, "#x").style.backgroundImage, 'url("images/a.jpg")');
+});
+
+test("스크롤 등장: 화면에 들어온 것만 나타내고 한 번 나타낸 것은 더 지켜보지 않는다", () => {
+  const env = start();
+  const io = env.observers.find((o) => o.options && o.options.threshold === 0.12);
+  assert.equal(io.targets.length, 2);
+  const [r1, r2] = [$(env, "#r1"), $(env, "#r2")];
+  io.fire([{ isIntersecting: false, target: r1 }, { isIntersecting: true, target: r2 }]);
+  assert.equal(r1.classList.contains("is-in"), false);
+  assert.equal(r2.classList.contains("is-in"), true);
+  assert.deepEqual(io.targets, [r1]);
+});
+
+test("스크롤 등장: 지켜보는 기능이 없는 브라우저에서는 처음부터 다 보여 준다", () => {
+  const env = start(PAGE, { noIO: true });
+  assert.ok($$(env, ".reveal").every((el) => el.classList.contains("is-in")));
+  assert.equal($(env, "#c1").textContent, "8,320"); // 숫자도 최종 값 그대로
+  assert.equal($$(env, "#auto li").length, 9); // 자동 흐름은 그대로 동작
+});
+
+test("움직임 줄이기: 다 보여 주고, 영상은 멈추고, 흐르는 효과는 넣지 않는다", () => {
+  const env = start(PAGE, { reduced: true });
+  assert.ok($$(env, ".reveal").every((el) => el.classList.contains("is-in")));
+  const video = $(env, ".banner__media video");
+  assert.equal(video.hasAttribute("autoplay"), false);
+  assert.equal(video.pausedByTest, true);
+  assert.equal($$(env, ".marquee__track li").length, 2);
+  assert.equal($$(env, "#auto li").length, 3);
+  assert.equal($(env, "#auto").classList.contains("is-auto"), false);
+  assert.equal($(env, "#c1").textContent, "8,320");
+  assert.equal(env.observers.length, 0);
+  assert.equal(env.frames.length, 0);
+});
+
+test("움직임 줄이기를 켜지 않았으면 배너 영상은 그대로 둔다", () => {
+  const env = start();
+  assert.equal($(env, ".banner__media video").hasAttribute("autoplay"), true);
+});
+
+test("matchMedia 가 없는 브라우저에서도 동작한다", () => {
+  const env = start(PAGE, { noMatchMedia: true });
+  assert.equal($$(env, ".dock").length, 1);
+  assert.equal($$(env, "#auto li").length, 9);
+});
+
+test("카드 자동 흐름: 두 벌 더 붙이고 첫 카드를 가운데에 놓는다", () => {
+  const env = makeWindow(PAGE);
+  const list = $(env, "#auto");
+  // 카드 폭 100, 사이 0, 화면 폭 250 → 한 바퀴 300
+  const proto = env.win.HTMLElement.prototype;
+  Object.defineProperty(proto, "offsetLeft", { configurable: true, get() { return this.parentElement && this.parentElement.id === "auto" ? Array.from(this.parentElement.children).indexOf(this) * 100 : 0; } });
+  Object.defineProperty(proto, "offsetWidth", { configurable: true, get() { return 100; } });
+  layout(list, { clientWidth: 250 });
+  Duda.init(env.win);
+  assert.equal(list.children.length, 9);
+  assert.equal(list.classList.contains("is-auto"), true);
+  assert.ok(Array.from(list.children).slice(3).every((li) => li.getAttribute("aria-hidden") === "true"));
+  assert.equal(list.scrollLeft, 225); // 가운데(50) - 화면 절반(125) = -75 → 한 바퀴 더해 225
+  assert.equal($(env, "#auto-empty").classList.contains("is-auto"), false); // 빈 목록은 건너뜀
+});
+
+function autoEnv(opts = {}) {
+  const env = makeWindow(PAGE, opts);
+  const proto = env.win.HTMLElement.prototype;
+  env.cardWidth = 100;
+  Object.defineProperty(proto, "offsetLeft", { configurable: true, get() { return this.parentElement && this.parentElement.id === "auto" ? Array.from(this.parentElement.children).indexOf(this) * env.cardWidth : 0; } });
+  Object.defineProperty(proto, "offsetWidth", { configurable: true, get() { return env.cardWidth; } });
+  const list = env.doc.querySelector("#auto");
+  layout(list, { clientWidth: 100 });
+  env.list = list;
+  env.ctl = Duda.init(env.win);
+  return env;
+}
+
+test("카드 자동 흐름: 시간이 흐른 만큼 움직이고 한 바퀴를 넘으면 처음으로 돌아온다", () => {
+  const env = autoEnv();
+  const { list } = env;
+  assert.equal(list.scrollLeft, 0); // 가운데 정렬 값이 0
+  env.frame(1000); // 첫 프레임: 기준 시각만 잡음
+  assert.equal(list.scrollLeft, 0);
+  env.frame(1050); // 0.05초 × 100px/초 = 5px
+  assert.equal(list.scrollLeft, 5);
+  env.frame(5000); // 한 번에 너무 긴 시간은 0.1초로 자름 → 10px
+  assert.equal(list.scrollLeft, 15);
+  env.frame(4000); // 시계가 뒤로 가도 뒤로 움직이지 않음
+  assert.equal(list.scrollLeft, 15);
+  for (let t = 4100; list.scrollLeft >= 15; t += 100) env.frame(t); // 계속 흘려 한 바퀴(300) 넘기기
+  assert.ok(list.scrollLeft >= 0 && list.scrollLeft < 15);
+});
+
+test("카드 자동 흐름: 마우스·손가락·초점이 닿으면 멈추고, 떼면 다시 흐른다", () => {
+  const env = autoEnv();
+  const { list, win } = env;
+  const ev = (name) => list.dispatchEvent(new win.Event(name, { bubbles: true }));
+  env.frame(1000);
+  ev("mouseenter");
+  env.frame(1100);
+  assert.equal(list.scrollLeft, 0); // 멈춤
+  list.scrollLeft = 40; // 손으로 넘김
+  ev("mouseleave");
+  assert.equal(env.runTimers(0), 1);
+  env.frame(1200);
+  assert.equal(list.scrollLeft, 50); // 넘긴 자리에서 이어서 흐름
+  ev("touchstart");
+  env.frame(1300);
+  assert.equal(list.scrollLeft, 50);
+  ev("touchend");
+  env.frame(1400);
+  assert.equal(list.scrollLeft, 50); // 손을 떼고 2.5초 동안은 기다림
+  ev("touchstart"); // 기다리는 중에 다시 만지면 예약 취소
+  assert.equal(env.runTimers(2500), 0);
+  ev("touchcancel");
+  assert.equal(env.runTimers(2500), 1);
+  env.frame(1500);
+  assert.equal(list.scrollLeft, 60);
+  ev("focusin");
+  env.frame(1600);
+  assert.equal(list.scrollLeft, 60);
+  ev("focusout");
+  env.runTimers(0);
+  env.frame(1700);
+  assert.equal(list.scrollLeft, 70);
+});
+
+test("카드 자동 흐름: 화면 밖에 있으면 쉬고, 멈춘 채 한 바퀴를 넘겨 넘기면 자리를 되돌린다", () => {
+  const env = autoEnv();
+  const { list } = env;
+  const io = env.observers.find((o) => o.targets.includes(list));
+  env.frame(1000);
+  io.fire([{ isIntersecting: false }]);
+  env.frame(1100);
+  assert.equal(list.scrollLeft, 0);
+  list.scrollLeft = 320; // 쉬는 동안 손으로 한 바퀴(300) 넘게 넘김
+  env.frame(1200);
+  assert.equal(list.scrollLeft, 20);
+  io.fire([{ isIntersecting: true }]);
+  env.frame(1300);
+  assert.equal(list.scrollLeft, 10); // 다시 보이면 흐름 재개(멈추기 전 위치 0 에서 이어감)
+});
+
+test("카드 자동 흐름: 카드 폭을 알 수 없으면(숨겨진 상태) 움직이지 않고, 보이면 흐르기 시작한다", () => {
+  const env = autoEnv();
+  env.cardWidth = 0;
+  env.list.scrollLeft = 0;
+  env.frame(1000);
+  env.frame(1100);
+  assert.equal(env.list.scrollLeft, 0);
+  env.cardWidth = 100;
+  env.frame(1200);
+  assert.equal(env.list.scrollLeft, 10);
+});
+
+test("카드 자동 흐름: 처음부터 폭이 0 이면 위치를 0 으로 두고, 속도 값이 이상하면 기본 속도(40)", () => {
+  const env = makeWindow(PAGE.replace('data-speed="100"', 'data-speed="-3"'));
+  Duda.init(env.win); // jsdom 은 모든 폭이 0
+  const list = $(env, "#auto");
+  assert.equal(list.scrollLeft, 0);
+  assert.ok(!Number.isNaN(list.scrollLeft));
+  const proto = env.win.HTMLElement.prototype;
+  Object.defineProperty(proto, "offsetLeft", { configurable: true, get() { return this.parentElement && this.parentElement.id === "auto" ? Array.from(this.parentElement.children).indexOf(this) * 100 : 0; } });
+  env.frame(1000);
+  env.frame(1100);
+  assert.equal(list.scrollLeft, 4);
+});
+
+test("카드 자동 흐름: 지켜보는 기능이나 프레임 기능이 없어도 흐른다", () => {
+  const env = autoEnv({ noIO: true, noRaf: true });
+  assert.equal(env.frames.length, 0);
+  const before = env.timers.filter((t) => t.ms === 16).length;
+  assert.ok(before >= 1); // 프레임 기능 대신 16밀리초 타이머로 돌림
+  env.runTimers(16);
+  assert.ok(env.timers.filter((t) => t.ms === 16 && !t.cleared).length >= 1);
+});
+
+test("영상 자리: 읽히면 맨 앞에 넣고 재생한다(자동 재생이 막혀도 오류 없음)", async () => {
+  const env = start();
+  const slot = $(env, "#v1");
+  assert.equal(slot.querySelector("video"), null); // 읽히기 전에는 넣지 않음
+  assert.equal($(env, "#v2").classList.contains("has-video"), false);
+  // 만들어 둔 영상 요소 찾기: loadeddata 를 받을 요소는 아직 화면 밖에 있으므로 createElement 를 가로챕니다.
+  const env2 = makeWindow(PAGE);
+  const made = [];
+  const orig = env2.doc.createElement.bind(env2.doc);
+  env2.doc.createElement = (tag) => { const el = orig(tag); if (tag === "video") made.push(el); return el; };
+  Duda.init(env2.win);
+  assert.equal(made.length, 1); // 주소가 빈 자리는 만들지 않음
+  const video = made[0];
+  assert.equal(video.muted, true);
+  assert.equal(video.loop, true);
+  assert.equal(video.hasAttribute("playsinline"), true);
+  assert.equal(video.getAttribute("aria-hidden"), "true");
+  assert.equal(video.getAttribute("src"), "images/v.mp4");
+  video.dispatchEvent(new env2.win.Event("loadeddata"));
+  const slot2 = env2.doc.querySelector("#v1");
+  assert.equal(slot2.firstElementChild, video);
+  assert.equal(slot2.classList.contains("has-video"), true);
+  assert.equal(video.playedByTest, true);
+  await flush(); // 재생 거절이 처리되지 않은 오류로 남지 않는지
+  video.dispatchEvent(new env2.win.Event("loadeddata")); // 두 번 와도 한 번만
+  assert.equal(slot2.querySelectorAll("video").length, 1);
+});
+
+test("영상 자리: 움직임 줄이기면 넣기만 하고 재생하지 않는다 / 오래된 브라우저(play 가 약속을 안 줌)도 괜찮다", () => {
+  for (const opts of [{ reduced: true }, { play() { this.playedByTest = true; return undefined; } }]) {
+    const env = makeWindow(PAGE, opts);
+    const made = [];
+    const orig = env.doc.createElement.bind(env.doc);
+    env.doc.createElement = (tag) => { const el = orig(tag); if (tag === "video") made.push(el); return el; };
+    Duda.init(env.win);
+    made[0].dispatchEvent(new env.win.Event("loadeddata"));
+    assert.equal(env.doc.querySelector("#v1").classList.contains("has-video"), true);
+    assert.equal(Boolean(made[0].playedByTest), !opts.reduced);
+  }
+});
+
+test("숫자 올라가기: 화면에 들어오면 0 에서 최종 값까지 오른다", () => {
+  const env = start();
+  const c1 = $(env, "#c1");
+  assert.equal(c1.textContent, "0");
+  assert.equal($(env, "#c2").textContent, "글자"); // 숫자가 아닌 값은 건드리지 않음
+  assert.equal($(env, "#c3").textContent, "빈칸");
+  assert.equal($(env, "#c4").textContent, "-5");
+  const io = env.observers.find((o) => o.options && o.options.threshold === 1);
+  assert.deepEqual(io.targets, [c1]);
+  io.fire([{ isIntersecting: false, target: c1 }]);
+  assert.equal(env.runTimers(500), 0);
+  io.fire([{ isIntersecting: true, target: c1 }]);
+  assert.deepEqual(io.targets, []);
+  env.frames.length = 0; // 다른 효과의 프레임은 비워 두고 숫자만 봅니다.
+  assert.equal(env.runTimers(500), 1);
+  env.frame(10000);
+  assert.equal(c1.textContent, "0");
+  env.frame(12000);
+  const mid = Number(c1.textContent.replace(/,/g, ""));
+  assert.ok(mid > 0 && mid < 8320, c1.textContent);
+  env.frame(9000); // 시계가 뒤로 가도 음수가 되지 않음
+  assert.equal(c1.textContent, "0");
+  env.frame(14000);
+  assert.equal(c1.textContent, "8,320");
+  assert.equal(env.frame(20000), 0); // 끝난 뒤에는 더 돌지 않음
+  assert.equal(c1.textContent, "8,320");
+});
+
+test("서버 없이 파일로 열면 서버에 묻지 않는다", async () => {
+  let called = 0;
+  const env = start(PAGE, { url: "file:///C:/site/index.html", fetch: () => { called += 1; return jsonResponse(GOOD); } });
+  const state = await env.ctl.ready;
+  assert.equal(called, 0);
+  assert.equal(state.online, false);
+  assert.equal($(env, ".cta__phone").textContent, "010-0000-0000");
+});
+
+test("fetch 가 없는 브라우저에서도 기본값으로 동작한다", async () => {
+  const env = start(PAGE, { fetch: null });
+  assert.equal((await env.ctl.ready).online, false);
+});
+
+test("서버 값 받기: 올바른 값이면 화면 전체에 반영한다", async () => {
+  const env = start(PAGE, { fetch: () => jsonResponse(GOOD) });
+  const state = await env.ctl.ready;
+  assert.equal(env.fetches.length, 1);
+  assert.equal(env.fetches[0][0], "api/site"); // 하위 폴더에 올려도 되도록 상대 주소
+  assert.equal(env.fetches[0][1].cache, "no-store");
+  assert.ok(env.fetches[0][1].signal);
+  assert.equal(state.online, true);
+  assert.deepEqual(state.errors, []);
+  assert.deepEqual(state.site, GOOD);
+  for (const sel of [".header__call", ".cta__phone", ".tally__call", ".callbar .btn--call", ".dock__btn--tel"]) {
+    assert.equal($(env, sel).getAttribute("href"), "tel:0621234567", sel);
+  }
+  assert.equal($(env, ".header__call").textContent.trim(), "062-123-4567");
+  assert.equal($(env, ".footer dd[data-phone]").textContent, "062-123-4567");
+  assert.equal($(env, ".header__kakao").getAttribute("href"), "https://open.kakao.com/o/abc");
+  assert.deepEqual($$(env, ".footer dd").slice(0, 3).map((d) => d.textContent), ["홍길동", "123-45-67890", "광주광역시 북구"]);
+  const timer = env.timers.find((t) => t.ms === 4000);
+  assert.equal(timer.cleared, true); // 시간 제한 타이머는 정리
+});
+
+test("서버 값 받기: 규칙에 맞지 않는 항목은 버리고 기본값을 지킨다", async () => {
+  const bad = { phone: "<img src=x onerror=alert(1)>", kakao: "javascript:alert(1)", company: { owner: "<script>", bizNo: "abc", address: "정상 주소" } };
+  const env = start(PAGE, { fetch: () => jsonResponse(bad) });
+  const state = await env.ctl.ready;
+  assert.deepEqual(state.errors, ["phone", "kakao", "company.owner", "company.bizNo"]);
+  assert.equal(state.online, true);
+  assert.equal($(env, ".cta__phone").textContent, "010-0000-0000");
+  assert.equal($(env, ".cta__phone").getAttribute("href"), "tel:01000000000");
+  assert.equal($(env, ".header__kakao").getAttribute("href"), "#contact");
+  assert.deepEqual($$(env, ".footer dd").slice(0, 3).map((d) => d.textContent), ["입력", "입력", "정상 주소"]);
+  assert.equal(env.doc.querySelectorAll("img, script").length, 0);
+});
+
+test("서버 값 받기: 여러 가지 이상한 답에도 화면은 기본값 그대로", async () => {
+  const answers = [
+    () => jsonResponse(null), () => jsonResponse([]), () => jsonResponse("text"), () => jsonResponse(42), () => jsonResponse({}),
+    () => jsonResponse({ phone: 1012345678 }), () => jsonResponse({ phone: "010-1234-5678", company: "x" }),
+    () => jsonResponse(GOOD, { ok: false }), () => jsonResponse(GOOD, { type: "text/html" }), () => jsonResponse(GOOD, { type: null }),
+    () => jsonResponse(new SyntaxError("JSON 아님")), () => Promise.reject(new TypeError("연결 실패")), () => { throw new Error("바로 실패"); },
+  ];
+  for (const [i, answer] of answers.entries()) {
+    let env;
+    try { env = start(PAGE, { fetch: answer }); } catch (err) { assert.equal(i, 12, `${i}: ${err.message}`); continue; }
+    const state = await env.ctl.ready;
+    const phone = $(env, ".cta__phone").textContent;
+    if (i === 6) { // 전화번호는 맞고 company 만 틀림 → 번호는 쓰고 사업자 정보는 기본값
+      assert.equal(phone, "010-1234-5678");
+      assert.deepEqual(state.errors, ["company"]);
+      assert.deepEqual($$(env, ".footer dd").slice(0, 3).map((d) => d.textContent), ["입력", "입력", "입력"]);
+    } else assert.equal(phone, "010-0000-0000", `답 ${i}`);
+    assert.equal(state.online, i === 4 || i === 5 || i === 6, `답 ${i}`);
+    assert.equal(env.timers.find((t) => t.ms === 4000).cleared, true);
+  }
+});
+
+test("서버 값 받기: fetch 가 바로 오류를 던져도 화면 준비는 끝난다", () => {
+  assert.throws(() => start(PAGE, { fetch: () => { throw new Error("바로 실패"); } }), /바로 실패/);
+});
+
+test("서버 값 받기: 4초 안에 답이 없으면 요청을 끊고 기본값으로 둔다", async () => {
+  let signal;
+  const env = start(PAGE, { fetch: (url, o) => { signal = o.signal; return new Promise((res, rej) => o.signal.addEventListener("abort", () => rej(new Error("끊음")))); } });
+  assert.equal(signal.aborted, false);
+  env.runTimers(4000);
+  assert.equal(signal.aborted, true);
+  const state = await env.ctl.ready;
+  assert.equal(state.online, false);
+  assert.equal($(env, ".cta__phone").textContent, "010-0000-0000");
+});
+
+test("서버 값 받기: 요청 끊기 기능이 없는 브라우저에서도 동작한다", async () => {
+  const env = makeWindow(PAGE, { fetch: () => jsonResponse(GOOD) });
+  env.win.AbortController = undefined;
+  const ctl = Duda.init(env.win);
+  env.runTimers(4000); // 끊을 수 없어도 오류 없음
+  const state = await ctl.ready;
+  assert.equal(env.fetches[0][1].signal, undefined);
+  assert.equal(state.site.phone, "062-123-4567");
+});
+
+test("값 합치기 함수", () => {
+  const base = Duda.DEFAULT_SITE;
+  assert.deepEqual(Duda.mergeSite(base, GOOD), { site: GOOD, errors: [] });
+  assert.deepEqual(Duda.mergeSite(base, null), { site: base, errors: ["site"] });
+  const custom = { phone: "02-111-2222", kakao: "https://pf.kakao.com/_x", company: { owner: "가", bizNo: "111-11-11111", address: "나" } };
+  assert.deepEqual(Duda.mergeSite(custom, { phone: "x", kakao: "y", company: 3 }), { site: custom, errors: ["phone", "kakao", "company"] });
+  assert.deepEqual(Duda.mergeSite(custom, { phone: "010-1234-5678" }).site, { phone: "010-1234-5678", kakao: "", company: { owner: "", bizNo: "", address: "" } });
+});
+
+const click = (env, sel) => { const el = env.doc.querySelector(sel); el.addEventListener("click", (e) => e.preventDefault()); el.dispatchEvent(new env.win.MouseEvent("click", { bubbles: true, cancelable: true })); };
+
+test("버튼 누름 알리기: 서버와 연결됐을 때만 페이지 이름과 종류를 보낸다", async () => {
+  const env = start(PAGE, { url: "http://localhost:3000/trash-house.html", fetch: () => jsonResponse(GOOD) });
+  click(env, ".cta__phone"); // 서버 답을 받기 전에는 보내지 않음
+  assert.equal(env.beacons.length, 0);
+  await env.ctl.ready;
+  click(env, ".cta__phone");
+  click(env, ".tally__call i"); // 버튼 안쪽 그림을 눌러도
+  click(env, ".header__kakao");
+  click(env, ".dock__btn--tel b");
+  assert.deepEqual(env.beacons, [
+    ["api/events", '{"type":"call","page":"trash-house"}'],
+    ["api/events", '{"type":"call","page":"trash-house"}'],
+    ["api/events", '{"type":"kakao","page":"trash-house"}'],
+    ["api/events", '{"type":"call","page":"trash-house"}'],
+  ]);
+  click(env, ".nav a"); // 상담 버튼이 아닌 링크
+  click(env, ".plainphone"); // 링크가 아닌 번호 글자
+  click(env, "#r1");
+  assert.equal(env.beacons.length, 4);
+});
+
+test("버튼 누름 알리기: 연결할 곳이 없는 버튼은 세지 않는다", async () => {
+  const env = start(PAGE, { fetch: () => jsonResponse({ phone: "062-123-4567" }) });
+  await env.ctl.ready;
+  click(env, ".header__kakao"); // 카카오톡 주소가 아직 없음
+  assert.equal(env.beacons.length, 0);
+  $(env, ".nolabel").setAttribute("href", "#contact"); // 전화 주소가 아닌 링크
+  click(env, ".nolabel");
+  $(env, ".nolabel").removeAttribute("href");
+  click(env, ".nolabel");
+  assert.equal(env.beacons.length, 0);
+  click(env, ".cta__phone");
+  assert.equal(env.beacons.length, 1);
+});
+
+test("버튼 누름 알리기: 모르는 주소의 페이지에서는 보내지 않고, 주소 끝이 빗금이면 첫 화면으로 본다", async () => {
+  const unknown = start(PAGE, { url: "http://localhost:3000/secret-page.html", fetch: () => jsonResponse(GOOD) });
+  await unknown.ctl.ready;
+  click(unknown, ".cta__phone");
+  assert.equal(unknown.beacons.length, 0);
+  const home = start(PAGE, { url: "https://example.com/duda/", fetch: () => jsonResponse(GOOD) });
+  await home.ctl.ready;
+  click(home, ".cta__phone");
+  assert.deepEqual(home.beacons, [["api/events", '{"type":"call","page":"index"}']]);
+});
+
+test("버튼 누름 알리기: 서버에 연결되지 않았으면(파일로 열었거나 답이 이상하면) 보내지 않는다", async () => {
+  for (const opts of [{ url: "file:///C:/site/index.html" }, { fetch: () => jsonResponse(null) }, { fetch: () => Promise.reject(new Error("x")) }]) {
+    const env = start(PAGE, opts);
+    await env.ctl.ready;
+    click(env, ".cta__phone");
+    assert.equal(env.beacons.length, 0);
+  }
+});
+
+test("버튼 누름 알리기: sendBeacon 이 없으면 fetch 로 보내고, 실패해도 조용히 넘어간다", async () => {
+  const sent = [];
+  const env = start(PAGE, { beacon: null, fetch: (url, o) => { if (url === "api/site") return jsonResponse(GOOD); sent.push([url, o]); return Promise.reject(new Error("전송 실패")); } });
+  Object.defineProperty(env.win.navigator, "sendBeacon", { configurable: true, value: undefined });
+  await env.ctl.ready;
+  click(env, ".cta__phone");
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0][0], "api/events");
+  assert.deepEqual({ method: sent[0][1].method, body: sent[0][1].body, keepalive: sent[0][1].keepalive }, { method: "POST", body: '{"type":"call","page":"index"}', keepalive: true });
+  await flush();
+});
+
+test("버튼 누름 알리기: 보내는 기능이 오류를 던져도 누른 동작은 막지 않는다", async () => {
+  const env = start(PAGE, { beacon: () => { throw new Error("막힘"); }, fetch: () => jsonResponse(GOOD) });
+  await env.ctl.ready;
+  click(env, ".cta__phone"); // 오류가 밖으로 나오지 않아야 함
+  const noNav = start(PAGE, { fetch: (url) => (url === "api/site" ? jsonResponse(GOOD) : Promise.resolve({})) });
+  await noNav.ctl.ready;
+  Object.defineProperty(noNav.win, "navigator", { configurable: true, value: undefined });
+  click(noNav, ".cta__phone");
+  assert.equal(noNav.fetches.length, 2);
+});
+
+test("버튼 누름 알리기: 글자 마디처럼 closest 가 없는 대상에서 온 누름은 무시한다", async () => {
+  const env = start(PAGE, { fetch: () => jsonResponse(GOOD) });
+  await env.ctl.ready;
+  const ev = new env.win.Event("click");
+  env.doc.dispatchEvent(ev); // 대상이 document 자체
+  assert.equal(env.beacons.length, 0);
+});
+
+test("브라우저에서 불러오면 스스로 시작하고 전역 Duda 로 올라간다", () => {
+  const env = makeWindow(PAGE, { url: "file:///C:/site/index.html" });
+  const rulesSrc = fs.readFileSync(path.join(ROOT, "js", "site-rules.js"), "utf8");
+  const mainSrc = fs.readFileSync(path.join(ROOT, "js", "main.js"), "utf8");
+  const self = env.win;
+  new Function("self", "module", rulesSrc)(self, undefined);
+  new Function("self", "module", mainSrc)(self, undefined);
+  assert.equal(typeof self.Duda.init, "function");
+  assert.equal(typeof self.Duda.controller.applySite, "function");
+  assert.equal(env.doc.querySelectorAll(".dock").length, 1);
+});
+
+test("규칙 파일을 못 읽었어도(스크립트 하나가 빠져도) 화면은 기본값으로 동작한다", async () => {
+  const env = makeWindow(PAGE, { fetch: () => jsonResponse(GOOD) });
+  const mainSrc = fs.readFileSync(path.join(ROOT, "js", "main.js"), "utf8");
+  new Function("self", "module", mainSrc)(env.win, undefined);
+  const state = await env.win.Duda.controller.ready;
+  assert.equal(env.fetches.length, 0);
+  assert.equal(state.online, false);
+  assert.equal(env.doc.querySelector(".cta__phone").textContent, "010-0000-0000");
+  click(env, ".cta__phone");
+  assert.equal(env.beacons.length, 0);
+});

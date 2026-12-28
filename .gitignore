@@ -1,0 +1,5 @@
+node_modules/
+coverage/
+data/events.json
+data/events.json.*
+*.log
