@@ -81,6 +81,8 @@ const MEASURE = `(async () => {
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   if (window.Duda && Duda.controller) await Duda.controller.ready;
   if (document.fonts && document.fonts.ready) await Promise.race([document.fonts.ready, sleep(3000)]);
+  // 부드럽게 움직이는 스크롤은 끕니다. 켜 두면 스크롤이 끝나기 전에 재게 되어 결과가 흔들립니다.
+  document.documentElement.style.scrollBehavior = "auto";
   // 아래로 끝까지 내려가며 늦게 읽는 그림을 모두 불러옵니다.
   const total = () => document.documentElement.scrollHeight;
   for (let y = 0; y < total(); y += Math.max(innerHeight * 0.8, 200)) { scrollTo(0, y); await sleep(40); }
@@ -170,9 +172,22 @@ const MEASURE = `(async () => {
   const hidden = [];
   const faint = (el) => parseFloat(getComputedStyle(el).opacity) < 0.05 && el.textContent.trim();
   const late = Array.from(document.querySelectorAll(".reveal")).filter(faint);
-  for (const el of late) { el.scrollIntoView({ block: "center", behavior: "instant" }); await sleep(150); }
+  // 세로로만 데려옵니다. 옆으로 넘기는 줄 안의 카드를 가운데로 끌어오면, 손님이 넘기기 전에는 안 보이는 문제를 놓칩니다.
+  for (const el of late) { scrollTo(0, Math.max(0, el.getBoundingClientRect().top + scrollY - innerHeight / 2)); await sleep(150); }
   if (late.length) await sleep(900);
   for (const el of late) if (faint(el) && hidden.length < 4) hidden.push({ el: name(el), text: el.textContent.trim().slice(0, 20) });
+  // 스크립트가 막힌 화면에서 흐리게(절반 미만) 남은 글자: "나타나기 전" 상태에 갇힌 것
+  const dim = [];
+  if (!window.Duda) {
+    for (const el of document.querySelectorAll("main *")) {
+      if (!ownTextOf(el) || el.closest("[aria-hidden='true']")) continue;
+      const r = el.getBoundingClientRect();
+      if (!visible(el, r)) continue;
+      let alpha = 1;
+      for (let n = el; n && n.nodeType === 1; n = n.parentElement) alpha *= parseFloat(getComputedStyle(n).opacity);
+      if (alpha < 0.5 && alpha >= 0.05 && dim.length < 4) dim.push({ el: name(el), text: el.textContent.trim().slice(0, 16), alpha: Math.round(alpha * 100) });
+    }
+  }
   // 글자도 그림도 이름도 없는 빈 버튼·링크
   const empty = [];
   for (const el of document.querySelectorAll("a, button")) {
@@ -247,7 +262,7 @@ const MEASURE = `(async () => {
   document.querySelectorAll(".footer dl > div").forEach((row) => { const dt = row.querySelector("dt"), dd = row.querySelector("dd"); if (dt && dd) footer[dt.textContent.trim()] = dd.textContent.trim(); });
   return {
     vw, pageOverflow: root.scrollWidth - root.clientWidth,
-    overflow, clipped, tiny, wrapped, widest, spill, hidden, empty, menu, anchors, covered, fixedShare, hasScript: Boolean(window.Duda),
+    overflow, clipped, tiny, wrapped, widest, spill, hidden, dim, empty, menu, anchors, covered, fixedShare, hasScript: Boolean(window.Duda),
     brokenImages: Array.from(document.images).filter((i) => i.complete && i.naturalWidth === 0 && i.getAttribute("src")).map((i) => i.getAttribute("src")),
     phoneTexts: Array.from(new Set(Array.from(document.querySelectorAll("[data-phone-text]")).map((e) => e.textContent.trim()))),
     telHrefs: Array.from(new Set(Array.from(document.querySelectorAll("a[data-phone]")).map((e) => e.getAttribute("href")))),
@@ -371,6 +386,7 @@ function report(results, site) {
     for (const t of d.tiny) add(r, "너무 작은 글자", `${t.el} (${t.size})`);
     for (const src of d.brokenImages) add(r, "깨진 그림", src);
     for (const h of d.hidden) add(r, "숨은 채 남은 내용", `${h.el} "${h.text}"`);
+    for (const x of d.dim) add(r, "흐리게 남은 글자", `${x.el} "${x.text}" (진하기 ${x.alpha}%)`);
     for (const e of d.empty) add(r, "빈 버튼", e.el);
     for (const m of d.menu) add(r, "모바일 메뉴", m.text ? `${m.what} "${m.text}" (위 ${m.top}, 아래 ${m.bottom}, 닿는 한계 ${m.floor})` : m.what);
     for (const a of d.anchors) add(r, "페이지 안 이동", a.top === undefined ? `#${a.id}: ${a.what}` : `#${a.id}: ${a.what} "${a.text}" (글자 위 ${a.top}, 헤더 아래 ${a.header})`);

@@ -87,7 +87,10 @@ test("임시 번호는 보이기만 하고 전화가 걸리지 않는다(서버 
   // 서버 답을 기다리는 동안
   for (const sel of links) assert.equal($(env, sel).getAttribute("href"), "#contact", sel);
   assert.equal($$(env, 'a[href^="tel:"]').length, 0);
-  assert.equal($(env, ".cta__phone").textContent, "010-0000-0000");
+  // 기다리는 동안에는 임시 번호조차 보여 주지 않고 "전화 상담" 글자를 둡니다.
+  assert.ok(!env.doc.body.textContent.includes("010-0000-0000"));
+  for (const sel of [".header__call", ".cta__phone", ".tally__call b", ".callbar .btn--call", ".plainphone", ".footer dd[data-phone]"]) assert.equal($(env, sel).textContent.trim(), "전화 상담", sel);
+  assert.equal($(env, ".dock__btn--tel").textContent.trim(), "전화 상담"); // 글자가 두 번 겹치지 않습니다.
   // 서버가 실제 번호를 주면 그때 걸 수 있게 됩니다.
   answer(await jsonResponse(GOOD));
   await env.ctl.ready;
@@ -322,7 +325,7 @@ test("카드 자동 흐름: 마우스·손가락·초점이 닿으면 멈추고,
   env.frame(1000);
   ev("mouseenter");
   env.frame(1100);
-  assert.equal(list.scrollLeft, 0); // 멈춤
+  assert.equal(list.scrollLeft, 300); // 멈춤(맨 앞에 멈췄을 때는 뒤로도 넘길 수 있게 한 바퀴 뒤 같은 모습 자리로 옮겨 둠)
   list.scrollLeft = 40; // 손으로 넘김
   ev("mouseleave");
   assert.equal(env.runTimers(0), 1);
@@ -370,7 +373,7 @@ test("카드 자동 흐름: 휴대전화에서 한 번 톡 눌러도 멈춘 채 
   // 실제 휴대전화가 한 번 누를 때 보내는 순서 그대로
   for (const name of ["touchstart", "touchend", "mouseenter", "focusin", "click"]) { ev(name); clock += 10; }
   env.frame(1100);
-  assert.equal(list.scrollLeft, 0); // 손을 뗀 직후에는 잠깐 기다림
+  assert.equal(list.scrollLeft % 300, 0); // 손을 뗀 직후에는 잠깐 기다림(같은 모습 자리)
   assert.equal(env.runTimers(2500), 1);
   env.frame(1200);
   assert.equal(list.scrollLeft, 10); // 2.5초 뒤 다시 흐름
@@ -794,4 +797,111 @@ test("모든 페이지: boot.js 는 머리에서, 규칙·본 스크립트는 �
     for (const m of html.matchAll(/<a\b[^>]*data-phone data-phone-text[^>]*>([^<]*)<\/a>/g)) assert.equal(m[1], "전화 상담", page);
     assert.ok(!html.includes('href="#" data-phone'), page);
   }
+});
+
+test("카드 자동 흐름: 멈춘 채 처음 쪽으로 넘겨도 벽에 닿지 않는다(한 바퀴 뒤 같은 자리로 옮김)", () => {
+  const env = autoEnv();
+  const { list, win } = env;
+  env.frame(1000);
+  env.frame(1500); // 흐르는 중: 10px
+  assert.equal(list.scrollLeft, 10);
+  list.dispatchEvent(new win.Event("touchstart"));
+  list.scrollLeft = 0; // 손으로 맨 앞까지 되넘김
+  env.frame(1600);
+  assert.equal(list.scrollLeft, 300); // 더 넘길 자리가 생김
+  list.scrollLeft = 250;
+  env.frame(1700);
+  assert.equal(list.scrollLeft, 250); // 중간에서는 건드리지 않음
+  // 흐르는 중(멈추지 않은 상태)에는 0 이어도 옮기지 않습니다.
+  const flowing = autoEnv();
+  flowing.frame(1000);
+  assert.equal(flowing.list.scrollLeft, 0);
+});
+
+test("서버 답을 기다리는 동안: 지난번에 받은 값이 있으면 그것을 먼저 보여 주고, 답이 오면 새 값으로 바꾼다", async () => {
+  const first = start(PAGE, { fetch: () => jsonResponse(GOOD) });
+  await first.ctl.ready;
+  const saved = first.win.localStorage.getItem("duda.site");
+  assert.deepEqual(JSON.parse(saved), GOOD);
+
+  let answer;
+  const env = makeWindow(PAGE, { fetch: () => new Promise((resolve) => { answer = resolve; }) });
+  env.win.localStorage.setItem("duda.site", saved);
+  env.ctl = Duda.init(env.win);
+  assert.equal($(env, ".cta__phone").textContent, "062-123-4567"); // 답이 오기 전인데도 실제 번호
+  assert.equal($(env, ".cta__phone").getAttribute("href"), "tel:0621234567");
+  answer(await jsonResponse({ ...GOOD, phone: "062-999-0000" }));
+  await env.ctl.ready;
+  assert.equal($(env, ".cta__phone").textContent, "062-999-0000");
+  assert.equal(JSON.parse(env.win.localStorage.getItem("duda.site")).phone, "062-999-0000");
+
+  // 서버가 끝내 답하지 않아도 지난번 값이 남습니다.
+  const slow = makeWindow(PAGE, { fetch: () => Promise.reject(new Error("끊김")) });
+  slow.win.localStorage.setItem("duda.site", saved);
+  slow.ctl = Duda.init(slow.win);
+  await slow.ctl.ready;
+  assert.equal($(slow, ".cta__phone").textContent, "062-123-4567");
+  assert.equal($(slow, ".cta__phone").getAttribute("href"), "tel:0621234567");
+  assert.equal(slow.ctl.state.online, false);
+});
+
+test("적어 둔 값이 이상하면(손댄 값·깨진 값) 쓰지 않는다", async () => {
+  const bad = ["{깨짐", "null", "[]", JSON.stringify({ phone: "<img onerror=x>" }), JSON.stringify({ ...GOOD, kakao: "javascript:alert(1)" }), JSON.stringify({ ...GOOD, company: { owner: "<script>" } })];
+  for (const text of bad) {
+    const env = makeWindow(PAGE, { fetch: () => new Promise(() => {}) });
+    env.win.localStorage.setItem("duda.site", text);
+    Duda.init(env.win);
+    assert.equal($(env, ".cta__phone").textContent, "전화 상담", text);
+    assert.equal($$(env, 'a[href^="tel:"]').length, 0, text);
+    assert.equal($(env, ".header__kakao").getAttribute("href"), "#contact", text);
+    assert.equal(env.doc.querySelectorAll("img, script").length, 0);
+  }
+});
+
+test("저장소를 쓸 수 없는 브라우저에서도 그대로 동작하고, 틀린 항목이 있는 답은 적어 두지 않는다", async () => {
+  const env = makeWindow(PAGE, { fetch: () => jsonResponse(GOOD) });
+  Object.defineProperty(env.win, "localStorage", { configurable: true, get() { throw new Error("막힘"); } });
+  const ctl = Duda.init(env.win);
+  assert.equal($(env, ".cta__phone").textContent, "전화 상담");
+  await ctl.ready;
+  assert.equal($(env, ".cta__phone").textContent, "062-123-4567");
+
+  const none = makeWindow(PAGE, { fetch: () => jsonResponse(GOOD) });
+  Object.defineProperty(none.win, "localStorage", { configurable: true, value: undefined });
+  await Duda.init(none.win).ready;
+  assert.equal($(none, ".cta__phone").textContent, "062-123-4567");
+
+  const full = makeWindow(PAGE, { fetch: () => jsonResponse(GOOD) });
+  full.win.Storage.prototype.setItem = () => { throw new Error("가득 참"); };
+  await Duda.init(full.win).ready;
+  assert.equal($(full, ".cta__phone").textContent, "062-123-4567");
+
+  const partial = start(PAGE, { fetch: () => jsonResponse({ ...GOOD, kakao: "javascript:alert(1)" }) });
+  await partial.ctl.ready;
+  assert.equal(partial.win.localStorage.getItem("duda.site"), null);
+});
+
+test("서버가 임시 번호를 그대로 주면: 글자는 보이지만 눌러도 전화·기록이 나가지 않는다", async () => {
+  const env = start(PAGE, { fetch: () => jsonResponse({ ...GOOD, phone: "010-0000-0000" }) });
+  await env.ctl.ready;
+  const link = $(env, ".cta__phone");
+  assert.equal(link.textContent, "010-0000-0000");
+  assert.equal(link.getAttribute("href"), "#contact");
+  link.addEventListener("click", (e) => e.preventDefault());
+  link.click();
+  assert.equal(env.beacons.length, 0);
+});
+
+test("모든 페이지: 번호 자리가 있는 링크에는 스크립트 없이도 보이는 글자가 있다", () => {
+  let found = 0;
+  for (const page of require("../../js/site-rules.js").PAGES) {
+    const html = fs.readFileSync(path.join(ROOT, page + ".html"), "utf8");
+    for (const m of html.matchAll(/<a\b[^>]*\bdata-phone\b[^>]*>([\s\S]*?)<\/a>/g)) {
+      found += 1;
+      const text = m[1].replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<[^>]+>/g, "").trim();
+      assert.ok(text.length > 0, `${page}: ${m[0].slice(0, 80)}`);
+    }
+    assert.ok(html.includes('id="contact"'), page); // 번호를 받기 전 링크가 향하는 곳
+  }
+  assert.ok(found >= 16, String(found)); // 페이지마다 적어도 헤더·아래 바 두 곳
 });

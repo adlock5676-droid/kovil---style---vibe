@@ -20,6 +20,7 @@
   // 임시 번호는 화면에 보이기만 하고, 눌러도 전화가 걸리지 않습니다(엉뚱한 곳으로 전화가 가지 않도록).
   const PLACEHOLDER_PHONE = DEFAULT_SITE.phone;
   const canDial = (phone) => Boolean(phone) && phone !== PLACEHOLDER_PHONE;
+  const CACHE_KEY = "duda.site"; // 지난번에 서버에서 받은 값을 브라우저에 적어 두는 이름
   const COMPANY_LABELS = { 대표: "owner", 사업자등록번호: "bizNo", 주소: "address" };
   const PHONE_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
   const TALK_ICO = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5c-5.25 0-9.5 3.3-9.5 7.4 0 2.6 1.75 4.9 4.4 6.2l-.9 3.4c-.1.4.3.7.65.45l4-2.7c.45.05.9.05 1.35.05 5.25 0 9.5-3.3 9.5-7.4S17.25 3.5 12 3.5z"/></svg>';
@@ -88,14 +89,16 @@
       doc.body.appendChild(dock);
     }
 
-    /* 전화번호·카카오톡 주소·사업자 정보를 화면에 채웁니다. 여러 번 불러도 됩니다. */
-    function applySite(site) {
+    /* 전화번호·카카오톡 주소·사업자 정보를 화면에 채웁니다. 여러 번 불러도 됩니다.
+       pending 이 참이면 "서버 답을 기다리는 중"입니다. 이때는 번호 자리에 임시 번호 대신 "전화 상담" 글자를 둡니다. */
+    function applySite(site, pending) {
       state.site = site;
+      const waiting = pending === true;
       doc.querySelectorAll("[data-phone]").forEach((el) => {
         // 번호를 글자로 보여 줄 자리(data-phone-text)가 있을 때만 글자를 바꿉니다.
         const label = el.matches("[data-phone-text]") ? el : el.querySelector("[data-phone-text]");
         if (el.tagName === "A") el.setAttribute("href", canDial(site.phone) ? "tel:" + site.phone.replace(/[^0-9]/g, "") : "#contact");
-        if (label) label.textContent = site.phone || "전화번호 입력 필요";
+        if (label) label.textContent = waiting ? (label.closest(".dock__btn") ? "" : "전화 상담") : site.phone || "전화번호 입력 필요";
       });
       doc.querySelectorAll("a[data-kakao]").forEach((a) => {
         if (site.kakao) {
@@ -115,7 +118,36 @@
         if (key && site.company[key]) dd.textContent = site.company[key];
       });
     }
-    applySite(DEFAULT_SITE);
+    /* 지난번에 서버에서 받아 적어 둔 값. 없거나 규칙에 맞지 않으면 null. */
+    const storage = () => {
+      try {
+        return win.localStorage || null;
+      } catch (err) {
+        return null; // 저장소를 막아 둔 브라우저
+      }
+    };
+    function readCache() {
+      try {
+        const merged = mergeSite(DEFAULT_SITE, JSON.parse(storage().getItem(CACHE_KEY)));
+        return merged.errors.length ? null : merged.site;
+      } catch (err) {
+        return null;
+      }
+    }
+    function writeCache(site) {
+      try {
+        storage().setItem(CACHE_KEY, JSON.stringify(site));
+      } catch (err) {
+        /* 적어 두지 못해도 화면에는 영향이 없습니다. */
+      }
+    }
+    // 서버에 물어볼 수 있는 환경인지(파일로 연 화면·규칙 파일이 없는 화면에서는 묻지 않습니다)
+    const online = Boolean(rules) && /^https?:$/.test(win.location.protocol) && typeof win.fetch === "function";
+    // 첫 화면: 서버에 물어볼 예정이면, 지난번 값이 있으면 그것을, 없으면 "전화 상담" 글자를 먼저 보여 줍니다.
+    // (답을 기다리는 동안 임시 번호가 손님 눈에 보이지 않게 하기 위해서입니다.)
+    const cached = online ? readCache() : null;
+    if (cached) applySite(cached);
+    else applySite(DEFAULT_SITE, online);
 
     // 헤더: 스크롤하면 배경 채우기
     const header = doc.querySelector(".header");
@@ -292,6 +324,8 @@
             list.scrollLeft = pos;
           } else if (loop > 0 && list.scrollLeft >= loop) {
             list.scrollLeft -= loop;
+          } else if (loop > 0 && paused && list.scrollLeft <= 0) {
+            list.scrollLeft += loop; // 손으로 처음 쪽으로 넘기다 벽에 닿지 않게 한 바퀴 뒤로 옮깁니다(보이는 모습은 같습니다).
           }
           raf(tick);
         };
@@ -373,7 +407,6 @@
     }
 
     /* 서버에서 사이트 정보를 받아 옵니다. 서버가 없거나(파일로 열었을 때) 답이 이상하면 기본값을 그대로 둡니다. */
-    const online = rules && /^https?:$/.test(win.location.protocol) && typeof win.fetch === "function";
     function loadSite() {
       if (!online) return Promise.resolve(state);
       const ctrl = typeof win.AbortController === "function" ? new win.AbortController() : null;
@@ -391,9 +424,12 @@
           state.errors = merged.errors;
           state.online = merged.errors.indexOf("site") === -1;
           applySite(merged.site);
+          if (state.online && !merged.errors.length) writeCache(merged.site);
         })
         .catch(() => {
-          state.online = false; // 서버 없이 보는 중: 기본값 유지
+          state.online = false;
+          // 서버 답을 받지 못함: 지난번 값이 있으면 그대로 두고, 없으면 기본값을 보여 줍니다.
+          if (!cached) applySite(DEFAULT_SITE);
         })
         .then(() => {
           win.clearTimeout(timer);
