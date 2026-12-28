@@ -17,6 +17,9 @@
     kakao: "", // 카카오톡 오픈 프로필(오픈채팅) 주소. 예: "https://open.kakao.com/o/xxxx"
     company: { owner: "", bizNo: "", address: "" },
   };
+  // 임시 번호는 화면에 보이기만 하고, 눌러도 전화가 걸리지 않습니다(엉뚱한 곳으로 전화가 가지 않도록).
+  const PLACEHOLDER_PHONE = DEFAULT_SITE.phone;
+  const canDial = (phone) => Boolean(phone) && phone !== PLACEHOLDER_PHONE;
   const COMPANY_LABELS = { 대표: "owner", 사업자등록번호: "bizNo", 주소: "address" };
   const PHONE_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
   const TALK_ICO = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5c-5.25 0-9.5 3.3-9.5 7.4 0 2.6 1.75 4.9 4.4 6.2l-.9 3.4c-.1.4.3.7.65.45l4-2.7c.45.05.9.05 1.35.05 5.25 0 9.5-3.3 9.5-7.4S17.25 3.5 12 3.5z"/></svg>';
@@ -41,6 +44,8 @@
   }
 
   function init(win) {
+    // 같은 화면에서 두 번 불려도 한 번만 준비합니다(버튼 동작·기록이 두 배가 되지 않게).
+    if (win.__dudaController) return win.__dudaController;
     const doc = win.document;
     const reduced = typeof win.matchMedia === "function" && win.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const hasIO = typeof win.IntersectionObserver === "function";
@@ -89,7 +94,7 @@
       doc.querySelectorAll("[data-phone]").forEach((el) => {
         // 번호를 글자로 보여 줄 자리(data-phone-text)가 있을 때만 글자를 바꿉니다.
         const label = el.matches("[data-phone-text]") ? el : el.querySelector("[data-phone-text]");
-        if (site.phone && el.tagName === "A") el.href = "tel:" + site.phone.replace(/[^0-9]/g, "");
+        if (el.tagName === "A") el.setAttribute("href", canDial(site.phone) ? "tel:" + site.phone.replace(/[^0-9]/g, "") : "#contact");
         if (label) label.textContent = site.phone || "전화번호 입력 필요";
       });
       doc.querySelectorAll("a[data-kakao]").forEach((a) => {
@@ -127,6 +132,7 @@
       const setOpen = (open) => {
         nav.classList.toggle("is-open", open);
         menuBtn.setAttribute("aria-expanded", String(open));
+        menuBtn.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
         if (open && header) header.classList.add("is-solid");
         else onScroll();
       };
@@ -215,6 +221,8 @@
         let visible = true;
         let last = 0;
         let resumeTimer;
+        let running = false;
+        let touchedAt = -Infinity;
         // 첫 화면: 양옆 여백 없이, 첫 카드가 화면 한가운데에 오도록 맞춥니다.
         const first = loopWidth();
         const centre = originals[0].offsetLeft + originals[0].offsetWidth / 2 - list.clientWidth / 2;
@@ -232,25 +240,53 @@
             paused = false;
           }, delay);
         };
-        list.addEventListener("mouseenter", pause);
+        // 휴대전화에서 한 번 톡 누르면 브라우저가 "마우스 올림"과 "초점" 신호도 함께 보냅니다.
+        // 그 신호 때문에 흐름이 멈춘 채 굳지 않도록, 손으로 만진 직후의 마우스 신호와 키보드가 아닌 초점은 무시합니다.
+        const touched = () => {
+          touchedAt = Date.now();
+        };
+        const keyboardFocus = (el) => {
+          try {
+            return el.matches(":focus-visible");
+          } catch (err) {
+            return true; // 이 표시를 모르는 브라우저에서는 예전처럼 멈춥니다.
+          }
+        };
+        list.addEventListener("mouseenter", () => {
+          if (Date.now() - touchedAt > 1000) pause();
+        });
         list.addEventListener("mouseleave", () => resume(0));
-        list.addEventListener("touchstart", pause, { passive: true });
-        list.addEventListener("touchend", () => resume(2500), { passive: true });
-        list.addEventListener("touchcancel", () => resume(2500), { passive: true });
-        list.addEventListener("focusin", pause);
-        list.addEventListener("focusout", () => resume(0));
-
-        if (hasIO) {
-          new win.IntersectionObserver((entries) => {
-            visible = entries[0].isIntersecting;
-          }).observe(list);
-        }
+        list.addEventListener(
+          "touchstart",
+          () => {
+            touched();
+            pause();
+          },
+          { passive: true }
+        );
+        const release = () => {
+          touched();
+          resume(2500);
+        };
+        list.addEventListener("touchend", release, { passive: true });
+        list.addEventListener("touchcancel", release, { passive: true });
+        list.addEventListener("focusin", (e) => {
+          if (keyboardFocus(e.target)) pause();
+        });
+        list.addEventListener("focusout", () => {
+          if (Date.now() - touchedAt > 1000) resume(0);
+        });
 
         const tick = (now) => {
+          // 화면 밖에 있는 동안에는 돌지 않습니다(배터리·성능). 다시 보이면 아래에서 새로 시작합니다.
+          if (!visible) {
+            running = false;
+            return;
+          }
           const dt = Math.min(Math.max(now - (last || now), 0), 100);
           last = now;
           const loop = loopWidth();
-          if (!paused && visible && loop > 0) {
+          if (!paused && loop > 0) {
             pos += (speed * dt) / 1000;
             if (pos >= loop) pos %= loop;
             list.scrollLeft = pos;
@@ -259,7 +295,19 @@
           }
           raf(tick);
         };
-        raf(tick);
+        const start = () => {
+          if (running) return;
+          running = true;
+          last = 0;
+          raf(tick);
+        };
+        if (hasIO) {
+          new win.IntersectionObserver((entries) => {
+            visible = entries[entries.length - 1].isIntersecting;
+            if (visible) start();
+          }).observe(list);
+        }
+        start();
       });
     }
 
@@ -330,8 +378,10 @@
       if (!online) return Promise.resolve(state);
       const ctrl = typeof win.AbortController === "function" ? new win.AbortController() : null;
       const timer = win.setTimeout(() => ctrl && ctrl.abort(), 4000);
-      return win
-        .fetch("api/site", { cache: "no-store", credentials: "same-origin", signal: ctrl ? ctrl.signal : undefined })
+      // fetch 가 그 자리에서 오류를 던지는 환경에서도 화면 준비가 중단되지 않도록 약속 안에서 부릅니다.
+      return new Promise((resolve) => {
+        resolve(win.fetch("api/site", { cache: "no-store", credentials: "same-origin", signal: ctrl ? ctrl.signal : undefined }));
+      })
         .then((res) => {
           if (!res.ok || !/json/i.test(res.headers.get("content-type") || "")) throw new Error("사이트 정보를 받지 못했습니다");
           return res.json();
@@ -369,9 +419,11 @@
       }
     });
 
-    const ready = loadSite();
-    return { ready: ready, applySite: applySite, state: state };
+    const controller = { ready: null, applySite: applySite, state: state };
+    win.__dudaController = controller;
+    controller.ready = loadSite();
+    return controller;
   }
 
-  return { init: init, mergeSite: mergeSite, DEFAULT_SITE: DEFAULT_SITE };
+  return { init: init, mergeSite: mergeSite, canDial: canDial, DEFAULT_SITE: DEFAULT_SITE };
 });

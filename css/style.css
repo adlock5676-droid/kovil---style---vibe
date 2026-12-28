@@ -280,12 +280,13 @@ a.case:hover { border-color: var(--blue); transform: translateY(-3px); box-shado
 .callbar { display: none; }
 
 /* 등장 */
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
-.reveal.is-in { opacity: 1; transform: none; }
+/* 스크립트가 도는 화면(html.js)에서만 숨겼다가 나타냅니다. 스크립트가 막힌 화면에서는 처음부터 보입니다. */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+.js .reveal.is-in { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
   * { transition-duration: 0.01ms !important; }
 }
 
@@ -2039,4 +2040,26 @@ html, body { overflow-x: clip; }
   .dzrow__media { width: 52px; }
   .dzrow__price strong { font-size: 21px; }
   .dzrow__num { flex-wrap: wrap; }
+}
+
+/* ── 리뷰 1라운드 보강 ── */
+/* 페이지 안 이동(#contact 등): 고정 헤더에 제목이 가려지지 않게 그만큼 띄워서 멈춥니다. */
+html { scroll-padding-top: 88px; }
+/* 푸터: 띄어쓰기 없는 긴 값(주소·이름)도 잘리지 않고 줄을 바꿉니다. */
+.footer dl div, .footer dd { min-width: 0; }
+.footer dd { overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  /* 모바일 메뉴: 화면이 낮으면(가로로 눕힌 휴대전화, 크게 확대한 화면) 메뉴 안에서 스크롤해 끝까지 닿을 수 있게 합니다. */
+  .nav { max-height: calc(100vh - 72px - 80px); max-height: calc(100dvh - 72px - 80px - env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; }
+}
+/* 낮은 화면: 아래 상담 바를 얇게 해서 내용이 보이는 자리를 넓힙니다. */
+@media (max-width: 900px) and (max-height: 420px) {
+  .callbar { padding-top: 6px; padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+  .callbar .btn { min-height: 0; height: 40px; padding-top: 0; padding-bottom: 0; }
+  .nav { max-height: calc(100vh - 72px - 54px); max-height: calc(100dvh - 72px - 54px - env(safe-area-inset-bottom)); }
+  .nav a { padding-top: 10px; padding-bottom: 10px; }
+}
+/* 오른쪽 아래 상담 버튼이 푸터의 저작권 글자를 덮지 않게, 좁은 PC 화면에서는 글자를 왼쪽 줄로 내립니다. */
+@media (min-width: 901px) and (max-width: 1179px) {
+  .footer__in > p { flex-basis: 100%; }
 }

@@ -40,6 +40,21 @@ test("상담 버튼: 두 번 불러도 겹쳐 만들지 않는다", () => {
   assert.equal($$(env, "#v1 video").length, 0);
 });
 
+test("두 번 불러도 한 번만 준비한다: 같은 조종기를 돌려주고, 메뉴와 기록이 두 배로 돌지 않는다", async () => {
+  const env = start(PAGE, { fetch: () => jsonResponse(GOOD) });
+  const again = Duda.init(env.win);
+  assert.equal(again, env.ctl);
+  assert.equal(env.fetches.length, 1); // 서버에도 한 번만 묻습니다.
+  await env.ctl.ready;
+  const btn = $(env, ".menu-btn");
+  btn.click(); // 두 번 준비됐다면 열렸다가 바로 닫혀 버립니다.
+  assert.equal($(env, ".nav").classList.contains("is-open"), true);
+  const link = $(env, ".cta__phone");
+  link.addEventListener("click", (e) => e.preventDefault());
+  link.click();
+  assert.equal(env.beacons.length, 1);
+});
+
 test("상담 버튼: 헤더와 아래 바가 없는 화면에서도 오류 없이 묶음만 만든다", () => {
   const env = start("<!DOCTYPE html><body><p>본문</p></body>");
   assert.equal($$(env, ".dock").length, 1);
@@ -49,22 +64,50 @@ test("상담 버튼: 헤더와 아래 바가 없는 화면에서도 오류 없�
 
 test("전화번호 채우기: 링크는 전화 걸기 주소로, 글자 자리는 번호로", () => {
   const env = start();
+  env.ctl.applySite({ ...Duda.DEFAULT_SITE, phone: "0507-1234-5678" });
   for (const sel of [".header__call", ".cta__phone", ".tally__call", ".callbar .btn--call", ".dock__btn--tel", ".nolabel"]) {
-    assert.equal($(env, sel).getAttribute("href"), "tel:01000000000", sel);
+    assert.equal($(env, sel).getAttribute("href"), "tel:050712345678", sel);
   }
-  assert.equal($(env, ".cta__phone").textContent, "010-0000-0000");
-  assert.equal($(env, ".tally__call b").textContent, "010-0000-0000");
-  assert.equal($(env, ".plainphone").textContent, "010-0000-0000");
+  assert.equal($(env, ".cta__phone").textContent, "0507-1234-5678");
+  assert.equal($(env, ".tally__call b").textContent, "0507-1234-5678");
+  assert.equal($(env, ".plainphone").textContent, "0507-1234-5678");
   assert.equal($(env, ".plainphone").hasAttribute("href"), false); // 링크가 아니면 주소를 붙이지 않음
   assert.equal($(env, ".nolabel").textContent, "전화"); // 번호 자리가 없으면 글자는 그대로
-  assert.equal($(env, ".footer dd[data-phone]").textContent, "010-0000-0000");
+  assert.equal($(env, ".footer dd[data-phone]").textContent, "0507-1234-5678");
 });
 
-test("전화번호가 비어 있으면 안내 글자를 보여 주고 링크는 건드리지 않는다", () => {
+test("임시 번호는 보이기만 하고 전화가 걸리지 않는다(서버 답을 받기 전·받지 못했을 때 포함)", async () => {
+  assert.equal(Duda.canDial("010-0000-0000"), false);
+  assert.equal(Duda.canDial(""), false);
+  assert.equal(Duda.canDial(undefined), false);
+  assert.equal(Duda.canDial("010-0000-0001"), true);
+  let answer;
+  const env = start(PAGE, { fetch: () => new Promise((resolve) => { answer = resolve; }) });
+  const links = [".header__call", ".cta__phone", ".tally__call", ".callbar .btn--call", ".dock__btn--tel", ".nolabel"];
+  // 서버 답을 기다리는 동안
+  for (const sel of links) assert.equal($(env, sel).getAttribute("href"), "#contact", sel);
+  assert.equal($$(env, 'a[href^="tel:"]').length, 0);
+  assert.equal($(env, ".cta__phone").textContent, "010-0000-0000");
+  // 서버가 실제 번호를 주면 그때 걸 수 있게 됩니다.
+  answer(await jsonResponse(GOOD));
+  await env.ctl.ready;
+  for (const sel of links) assert.equal($(env, sel).getAttribute("href"), "tel:0621234567", sel);
+  // 서버가 임시 번호를 그대로 주거나, 다시 임시 번호로 돌아가면 걸리지 않습니다.
+  env.ctl.applySite(Duda.DEFAULT_SITE);
+  assert.equal($$(env, 'a[href^="tel:"]').length, 0);
+  // 서버가 오류를 내면 끝까지 걸리지 않습니다.
+  const failed = start(PAGE, { fetch: () => jsonResponse(GOOD, { ok: false }) });
+  await failed.ctl.ready;
+  assert.equal($$(failed, 'a[href^="tel:"]').length, 0);
+  for (const sel of links) assert.equal($(failed, sel).getAttribute("href"), "#contact", sel);
+});
+
+test("전화번호가 비어 있으면 안내 글자를 보여 주고 링크는 연락처 구간으로 둔다", () => {
   const env = start();
+  env.ctl.applySite(GOOD);
   env.ctl.applySite({ phone: "", kakao: "", company: { owner: "", bizNo: "", address: "" } });
   assert.equal($(env, ".cta__phone").textContent, "전화번호 입력 필요");
-  assert.equal($(env, ".cta__phone").getAttribute("href"), "tel:01000000000"); // 앞서 채운 값 유지
+  assert.equal($(env, ".cta__phone").getAttribute("href"), "#contact"); // 앞서 채운 번호가 남아 있으면 안 됩니다.
 });
 
 test("카카오톡 버튼: 주소가 없으면 연락처 구간으로, 있으면 새 창으로", () => {
@@ -118,10 +161,12 @@ test("모바일 메뉴: 열고 닫기, 링크를 누르면 닫힘, Esc 로 닫�
   btn.click();
   assert.equal(nav.classList.contains("is-open"), true);
   assert.equal(btn.getAttribute("aria-expanded"), "true");
+  assert.equal(btn.getAttribute("aria-label"), "메뉴 닫기");
   assert.equal(header.classList.contains("is-solid"), true);
   btn.click();
   assert.equal(nav.classList.contains("is-open"), false);
   assert.equal(btn.getAttribute("aria-expanded"), "false");
+  assert.equal(btn.getAttribute("aria-label"), "메뉴 열기");
   assert.equal(header.classList.contains("is-solid"), false);
   btn.click();
   $(env, ".nav .plain").click(); // 링크가 아닌 곳을 눌러서는 닫히지 않음
@@ -265,9 +310,14 @@ test("카드 자동 흐름: 시간이 흐른 만큼 움직이고 한 바퀴를 �
   assert.ok(list.scrollLeft >= 0 && list.scrollLeft < 15);
 });
 
-test("카드 자동 흐름: 마우스·손가락·초점이 닿으면 멈추고, 떼면 다시 흐른다", () => {
+test("카드 자동 흐름: 마우스·손가락·초점이 닿으면 멈추고, 떼면 다시 흐른다", (t) => {
+  let clock = 100000;
+  t.mock.method(Date, "now", () => clock);
   const env = autoEnv();
   const { list, win } = env;
+  let keyboard = true;
+  const realMatches = list.matches.bind(list);
+  list.matches = (sel) => (sel === ":focus-visible" ? keyboard : realMatches(sel));
   const ev = (name) => list.dispatchEvent(new win.Event(name, { bubbles: true }));
   env.frame(1000);
   ev("mouseenter");
@@ -290,6 +340,7 @@ test("카드 자동 흐름: 마우스·손가락·초점이 닿으면 멈추고,
   assert.equal(env.runTimers(2500), 1);
   env.frame(1500);
   assert.equal(list.scrollLeft, 60);
+  clock += 5000; // 손으로 만진 지 한참 지난 뒤의 키보드 초점
   ev("focusin");
   env.frame(1600);
   assert.equal(list.scrollLeft, 60);
@@ -297,22 +348,81 @@ test("카드 자동 흐름: 마우스·손가락·초점이 닿으면 멈추고,
   env.runTimers(0);
   env.frame(1700);
   assert.equal(list.scrollLeft, 70);
+  keyboard = false; // 마우스로 눌러 생긴 초점은 멈추지 않습니다.
+  ev("focusin");
+  env.frame(1800);
+  assert.equal(list.scrollLeft, 80);
+  list.matches = () => { throw new Error("모르는 표시"); }; // 아주 오래된 브라우저: 예전처럼 멈춥니다.
+  ev("focusin");
+  env.frame(1900);
+  assert.equal(list.scrollLeft, 80);
 });
 
-test("카드 자동 흐름: 화면 밖에 있으면 쉬고, 멈춘 채 한 바퀴를 넘겨 넘기면 자리를 되돌린다", () => {
+test("카드 자동 흐름: 휴대전화에서 한 번 톡 눌러도 멈춘 채 굳지 않는다", (t) => {
+  let clock = 100000;
+  t.mock.method(Date, "now", () => clock);
+  const env = autoEnv();
+  const { list, win } = env;
+  const realMatches = list.matches.bind(list);
+  list.matches = (sel) => (sel === ":focus-visible" ? false : realMatches(sel));
+  const ev = (name) => list.dispatchEvent(new win.Event(name, { bubbles: true }));
+  env.frame(1000);
+  // 실제 휴대전화가 한 번 누를 때 보내는 순서 그대로
+  for (const name of ["touchstart", "touchend", "mouseenter", "focusin", "click"]) { ev(name); clock += 10; }
+  env.frame(1100);
+  assert.equal(list.scrollLeft, 0); // 손을 뗀 직후에는 잠깐 기다림
+  assert.equal(env.runTimers(2500), 1);
+  env.frame(1200);
+  assert.equal(list.scrollLeft, 10); // 2.5초 뒤 다시 흐름
+  // 다른 곳을 눌러 초점이 빠질 때(직후)에도 기다리는 시간이 사라지지 않습니다.
+  ev("touchstart");
+  ev("touchend");
+  ev("focusout");
+  assert.equal(env.runTimers(0), 0);
+  assert.equal(env.runTimers(2500), 1);
+  // 손으로 만진 지 1초가 넘은 뒤의 마우스 올림은 진짜 마우스이므로 멈춥니다.
+  clock += 1001;
+  env.frame(1300);
+  const at = list.scrollLeft;
+  ev("mouseenter");
+  env.frame(1400);
+  assert.equal(list.scrollLeft, at);
+});
+
+test("카드 자동 흐름: 화면 밖에 있으면 프레임 반복 자체를 멈추고, 다시 보이면 이어서 흐른다", () => {
   const env = autoEnv();
   const { list } = env;
   const io = env.observers.find((o) => o.targets.includes(list));
-  env.frame(1000);
+  assert.equal(env.frame(1000), 1);
+  assert.equal(env.frame(1100), 1);
+  assert.equal(list.scrollLeft, 10);
   io.fire([{ isIntersecting: false }]);
-  env.frame(1100);
-  assert.equal(list.scrollLeft, 0);
-  list.scrollLeft = 320; // 쉬는 동안 손으로 한 바퀴(300) 넘게 넘김
-  env.frame(1200);
+  assert.equal(env.frame(1200), 1); // 이미 예약된 한 번은 돌지만 아무것도 하지 않고 끝냅니다.
+  assert.equal(list.scrollLeft, 10);
+  assert.equal(env.frame(1300), 0); // 더는 돌지 않습니다.
+  assert.equal(env.frames.length, 0);
+  io.fire([{ isIntersecting: true }, { isIntersecting: false }]); // 여러 소식이 한꺼번에 오면 마지막 것이 지금 상태
+  assert.equal(env.frames.length, 0);
+  io.fire([{ isIntersecting: false }, { isIntersecting: true }]);
+  io.fire([{ isIntersecting: true }]); // 이미 돌고 있으면 또 시작하지 않습니다.
+  assert.equal(env.frames.length, 1);
+  env.frame(90000); // 쉬는 동안 흐른 시간은 치지 않습니다(다시 기준 시각만 잡음).
+  assert.equal(list.scrollLeft, 10);
+  env.frame(90100);
   assert.equal(list.scrollLeft, 20);
-  io.fire([{ isIntersecting: true }]);
-  env.frame(1300);
-  assert.equal(list.scrollLeft, 10); // 다시 보이면 흐름 재개(멈추기 전 위치 0 에서 이어감)
+});
+
+test("카드 자동 흐름: 멈춘 채 한 바퀴를 넘겨 넘기면 자리를 되돌린다", () => {
+  const env = autoEnv();
+  const { list, win } = env;
+  env.frame(1000);
+  list.dispatchEvent(new win.Event("touchstart"));
+  list.scrollLeft = 320; // 멈춘 동안 손으로 한 바퀴(300) 넘게 넘김
+  env.frame(1100);
+  assert.equal(list.scrollLeft, 20);
+  list.scrollLeft = 120; // 한 바퀴 안쪽이면 그대로
+  env.frame(1200);
+  assert.equal(list.scrollLeft, 120);
 });
 
 test("카드 자동 흐름: 카드 폭을 알 수 없으면(숨겨진 상태) 움직이지 않고, 보이면 흐르기 시작한다", () => {
@@ -460,7 +570,7 @@ test("서버 값 받기: 규칙에 맞지 않는 항목은 버리고 기본값�
   assert.deepEqual(state.errors, ["phone", "kakao", "company.owner", "company.bizNo"]);
   assert.equal(state.online, true);
   assert.equal($(env, ".cta__phone").textContent, "010-0000-0000");
-  assert.equal($(env, ".cta__phone").getAttribute("href"), "tel:01000000000");
+  assert.equal($(env, ".cta__phone").getAttribute("href"), "#contact");
   assert.equal($(env, ".header__kakao").getAttribute("href"), "#contact");
   assert.deepEqual($$(env, ".footer dd").slice(0, 3).map((d) => d.textContent), ["입력", "입력", "정상 주소"]);
   assert.equal(env.doc.querySelectorAll("img, script").length, 0);
@@ -474,8 +584,7 @@ test("서버 값 받기: 여러 가지 이상한 답에도 화면은 기본값 �
     () => jsonResponse(new SyntaxError("JSON 아님")), () => Promise.reject(new TypeError("연결 실패")), () => { throw new Error("바로 실패"); },
   ];
   for (const [i, answer] of answers.entries()) {
-    let env;
-    try { env = start(PAGE, { fetch: answer }); } catch (err) { assert.equal(i, 12, `${i}: ${err.message}`); continue; }
+    const env = start(PAGE, { fetch: answer });
     const state = await env.ctl.ready;
     const phone = $(env, ".cta__phone").textContent;
     if (i === 6) { // 전화번호는 맞고 company 만 틀림 → 번호는 쓰고 사업자 정보는 기본값
@@ -488,8 +597,14 @@ test("서버 값 받기: 여러 가지 이상한 답에도 화면은 기본값 �
   }
 });
 
-test("서버 값 받기: fetch 가 바로 오류를 던져도 화면 준비는 끝난다", () => {
-  assert.throws(() => start(PAGE, { fetch: () => { throw new Error("바로 실패"); } }), /바로 실패/);
+test("서버 값 받기: fetch 가 바로 오류를 던져도 화면 준비는 끝난다", async () => {
+  const env = start(PAGE, { fetch: () => { throw new Error("바로 실패"); } });
+  assert.ok(env.ctl && typeof env.ctl.applySite === "function");
+  assert.equal(env.win.__dudaController, env.ctl);
+  const state = await env.ctl.ready;
+  assert.equal(state.online, false);
+  assert.equal($$(env, ".dock").length, 1);
+  assert.equal(env.timers.find((t) => t.ms === 4000).cleared, true);
 });
 
 test("서버 값 받기: 4초 안에 답이 없으면 요청을 끊고 기본값으로 둔다", async () => {
@@ -632,4 +747,51 @@ test("규칙 파일을 못 읽었어도(스크립트 하나가 빠져도) 화면
   assert.equal(env.doc.querySelector(".cta__phone").textContent, "010-0000-0000");
   click(env, ".cta__phone");
   assert.equal(env.beacons.length, 0);
+});
+
+/* boot.js: 가장 먼저 도는 짧은 스크립트 */
+function runBoot(setup) {
+  const { JSDOM } = require("jsdom");
+  const dom = new JSDOM("<!DOCTYPE html><html><head></head><body></body></html>", { runScripts: "outside-only" });
+  const timers = [];
+  dom.window.setTimeout = (fn, ms) => { timers.push({ fn, ms }); return timers.length; };
+  if (setup) setup(dom.window);
+  dom.window.eval(fs.readFileSync(path.join(ROOT, "js", "boot.js"), "utf8"));
+  return { root: dom.window.document.documentElement, timers, win: dom.window };
+}
+
+test("boot.js: js 표시를 붙이고, main.js 가 3초 안에 돌지 않으면 표시를 떼어 내용을 그대로 보여 준다", () => {
+  const blocked = runBoot();
+  assert.equal(blocked.root.classList.contains("js"), true);
+  assert.deepEqual(blocked.timers.map((t) => t.ms), [3000]);
+  blocked.timers[0].fn();
+  assert.equal(blocked.root.classList.contains("js"), false); // main.js 가 막힘 → 숨기지 않음
+
+  const half = runBoot();
+  half.win.Duda = {}; // 읽히긴 했지만 준비 도중 오류로 멈춘 경우
+  half.timers[0].fn();
+  assert.equal(half.root.classList.contains("js"), false);
+
+  const fine = runBoot();
+  fine.win.Duda = { controller: {} };
+  fine.timers[0].fn();
+  assert.equal(fine.root.classList.contains("js"), true); // 정상: 효과 유지
+});
+
+test("모든 페이지: boot.js 는 머리에서, 규칙·본 스크립트는 맨 끝에서 읽고, 숨김 효과는 js 표시가 있을 때만 건다", () => {
+  const css = fs.readFileSync(path.join(ROOT, "css", "style.css"), "utf8");
+  // js 표시 없이 .reveal 을 숨기는 규칙이 다시 생기면 스크립트가 막힌 손님에게 내용이 보이지 않습니다.
+  const hiding = css.split("}").filter((rule) => /(^|[\s,{])\.reveal\b[^{]*\{[^}]*opacity:\s*0\b/.test(rule));
+  assert.ok(hiding.length >= 1);
+  for (const rule of hiding) assert.ok(/\.js \.reveal/.test(rule), rule.trim().slice(0, 80));
+  for (const page of require("../../js/site-rules.js").PAGES) {
+    const html = fs.readFileSync(path.join(ROOT, page + ".html"), "utf8");
+    const head = html.slice(0, html.indexOf("</head>"));
+    assert.ok(head.includes('<script src="js/boot.js"></script>'), page);
+    assert.equal(html.split("js/boot.js").length, 2, page);
+    assert.ok(!/<script(?![^>]*\bsrc=)[^>]*>/.test(html), page + ": 페이지 안에 직접 쓴 스크립트는 보안 정책(CSP)에 막힙니다");
+    // 스크립트가 돌지 않아도 전화 버튼이 빈 상자로 남지 않습니다.
+    for (const m of html.matchAll(/<a\b[^>]*data-phone data-phone-text[^>]*>([^<]*)<\/a>/g)) assert.equal(m[1], "전화 상담", page);
+    assert.ok(!html.includes('href="#" data-phone'), page);
+  }
 });
