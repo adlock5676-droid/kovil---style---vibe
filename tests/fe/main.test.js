@@ -8,7 +8,7 @@ const $$ = (env, sel) => Array.from(env.doc.querySelectorAll(sel));
 const start = (html = PAGE, opts = {}) => { const env = makeWindow(html, opts); env.ctl = Duda.init(env.win); return env; };
 
 test("기본값: 실제 전화번호와 카카오톡 주소(서버 없이 볼 때 쓰는 값)", () => {
-  assert.deepEqual(Duda.DEFAULT_SITE, { phone: "010-5966-5676", kakao: "https://open.kakao.com/o/scLM1p3i", company: { owner: "", bizNo: "", address: "" } });
+  assert.deepEqual(Duda.DEFAULT_SITE, { phone: "010-5966-5676", kakao: "https://open.kakao.com/o/scLM1p3i", company: { owner: "박주영", bizNo: "464-87-03916", address: "전남광주통합특별시 북구 금남로 75, 8층(유동, 제니스타워)" } });
 });
 
 test("상담 버튼: 헤더·아래 바·오른쪽 아래 묶음이 만들어진다", () => {
@@ -141,12 +141,12 @@ test("카카오톡 버튼: 주소가 없으면 연락처 구간으로, 있으면
   }
 });
 
-test("사업자 정보: 값이 있는 칸만 채우고, 없는 칸은 '입력' 표시를 남긴다", () => {
+test("사업자 정보: 값이 있는 칸만 바꾸고, 빈 값이 오면 앞서 채운 값을 그대로 둔다", () => {
   const env = start();
   const dd = () => $$(env, ".footer dl > div").map((row) => (row.querySelector("dd") ? row.querySelector("dd").textContent : null));
-  assert.deepEqual(dd(), ["입력", "입력", "입력", "010-5966-5676", null]);
+  assert.deepEqual(dd(), ["박주영", "464-87-03916", "전남광주통합특별시 북구 금남로 75, 8층(유동, 제니스타워)", "010-5966-5676", null]);
   env.ctl.applySite({ phone: "062-123-4567", kakao: "", company: { owner: "홍길동", bizNo: "", address: "광주 <b>북구</b>" } });
-  assert.deepEqual(dd(), ["홍길동", "입력", "광주 <b>북구</b>", "062-123-4567", null]);
+  assert.deepEqual(dd(), ["홍길동", "464-87-03916", "광주 <b>북구</b>", "062-123-4567", null]);
   assert.equal($$(env, ".footer dd b").length, 0); // 꺾쇠가 와도 글자로만 들어갑니다.
 });
 
@@ -583,7 +583,7 @@ test("서버 값 받기: 규칙에 맞지 않는 항목은 버리고 기본값�
   assert.equal($(env, ".cta__phone").textContent, "010-5966-5676");
   assert.equal($(env, ".cta__phone").getAttribute("href"), "tel:01059665676");
   assert.equal($(env, ".header__kakao").getAttribute("href"), "https://open.kakao.com/o/scLM1p3i");
-  assert.deepEqual($$(env, ".footer dd").slice(0, 3).map((d) => d.textContent), ["입력", "입력", "정상 주소"]);
+  assert.deepEqual($$(env, ".footer dd").slice(0, 3).map((d) => d.textContent), ["박주영", "464-87-03916", "정상 주소"]);
   assert.equal(env.doc.querySelectorAll("img, script").length, 0);
 });
 
@@ -601,7 +601,7 @@ test("서버 값 받기: 여러 가지 이상한 답에도 화면은 기본값 �
     if (i === 6) { // 전화번호는 맞고 company 만 틀림 → 번호는 쓰고 사업자 정보는 기본값
       assert.equal(phone, "010-1234-5678");
       assert.deepEqual(state.errors, ["company"]);
-      assert.deepEqual($$(env, ".footer dd").slice(0, 3).map((d) => d.textContent), ["입력", "입력", "입력"]);
+      assert.deepEqual($$(env, ".footer dd").slice(0, 3).map((d) => d.textContent), ["박주영", "464-87-03916", "전남광주통합특별시 북구 금남로 75, 8층(유동, 제니스타워)"]);
     } else assert.equal(phone, "010-5966-5676", `답 ${i}`);
     assert.equal(state.online, i === 4 || i === 5 || i === 6, `답 ${i}`);
     assert.equal(env.timers.find((t) => t.ms === 4000).cleared, true);

@@ -15,7 +15,7 @@
   const DEFAULT_SITE = {
     phone: "010-5966-5676",
     kakao: "https://open.kakao.com/o/scLM1p3i", // 카카오톡 오픈채팅 주소
-    company: { owner: "", bizNo: "", address: "" },
+    company: { owner: "박주영", bizNo: "464-87-03916", address: "전남광주통합특별시 북구 금남로 75, 8층(유동, 제니스타워)" },
   };
   // 임시 번호는 화면에 보이기만 하고, 눌러도 전화가 걸리지 않습니다(엉뚱한 곳으로 전화가 가지 않도록).
   const PLACEHOLDER_PHONE = "010-0000-0000";
