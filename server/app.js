@@ -88,6 +88,7 @@ function sameOrigin(req, { allowed = [], trustProxy = false } = {}) {
   } catch {
     return false;
   }
+  if (!/^https?:$/.test(url.protocol)) return false;
   if (url.host === req.headers.host) return true;
   if (allowed.includes(url.origin)) return true;
   if (trustProxy) {
@@ -137,11 +138,17 @@ function createApp({
   /* 손님을 구분하는 주소.
      프록시 뒤에서는 X-Forwarded-For 의 "맨 끝" 값만 믿습니다. 맨 끝은 우리 프록시가 직접 붙인 값이고,
      그 앞의 값들은 보내는 쪽이 마음대로 적을 수 있기 때문입니다. */
+  let warnedNoForward = false;
   const clientIp = (req) => {
     if (trustProxy) {
       const fwd = req.headers["x-forwarded-for"];
       const key = typeof fwd === "string" ? ipKey(fwd.split(",").pop()) : null;
       if (key) return key;
+      // 프록시가 손님 주소를 알려 주지 않으면 모든 손님이 한 사람(프록시)으로 보여 한도를 같이 씁니다. 한 번만 알립니다.
+      if (!warnedNoForward) {
+        warnedNoForward = true;
+        log(new Error("TRUST_PROXY 가 켜져 있는데 X-Forwarded-For 가 오지 않았습니다. 프록시 설정에 proxy_set_header X-Forwarded-For 를 넣어 주세요."));
+      }
     }
     return ipKey(req.socket.remoteAddress) || "unknown";
   };
@@ -180,11 +187,14 @@ function createApp({
     "/api/stats": {
       GET: (req, res) => {
         if (adminToken === "") return sendError(res, 404, "찾을 수 없습니다");
+        // 암호를 마구 넣어 보는 시도를 막습니다: 같은 곳에서 틀린 횟수가 한도를 넘으면,
+        // 그 시간 동안은 맞는 암호도 받지 않습니다(맞았는지 틀렸는지조차 알려 주지 않기 위해서입니다).
+        const ip = clientIp(req);
+        const gate = authLimiter.peek(ip);
+        if (!gate.allowed) return sendError(res, 429, "요청이 너무 많습니다", { "Retry-After": String(gate.retryAfter) });
         const m = /^Bearer (.+)$/.exec(req.headers.authorization || "");
         if (!m || !tokenMatches(m[1], adminToken)) {
-          // 암호를 마구 넣어 보는 시도를 막습니다: 틀린 횟수가 한도를 넘으면 잠시 받지 않습니다.
-          const gate = authLimiter.check(clientIp(req));
-          if (!gate.allowed) return sendError(res, 429, "요청이 너무 많습니다", { "Retry-After": String(gate.retryAfter) });
+          authLimiter.check(ip);
           return sendError(res, 401, "암호가 필요합니다", { "WWW-Authenticate": 'Bearer realm="stats"' });
         }
         return sendJson(res, 200, events.snapshot());
@@ -241,11 +251,20 @@ function createApp({
     closing ??= (async () => {
       const drained = new Promise((resolve) => server.close(() => resolve()));
       server.closeIdleConnections();
-      await events.flush(); // 기다리는 동안 강제로 꺼지더라도 지금까지의 기록은 남도록 먼저 저장
-      const timer = setTimeout(() => server.closeAllConnections(), closeGraceMs);
-      await drained;
+      // 정해 둔 시간이 지나면 남은 연결을 끊습니다. 저장이 멈춰 있어도(먹통이 된 디스크 등) 닫기는 끝나야 합니다.
+      let timer;
+      const grace = new Promise((resolve) => {
+        timer = setTimeout(() => {
+          server.closeAllConnections();
+          resolve("timeout");
+        }, closeGraceMs);
+      });
+      const quietly = (p) => Promise.resolve(p).catch((err) => log(err));
+      await Promise.race([quietly(events.flush()), grace]); // 기다리는 동안 강제로 꺼지더라도 지금까지의 기록은 남도록 먼저 저장
+      await Promise.race([drained, grace]);
+      const saved = await Promise.race([quietly(events.close()), grace]);
       clearTimeout(timer);
-      await events.close();
+      if (saved === "timeout") log(new Error("서버를 닫는 동안 집계 저장이 끝나지 않았습니다. 마지막 기록 일부가 빠졌을 수 있습니다."));
     })();
     return closing;
   }

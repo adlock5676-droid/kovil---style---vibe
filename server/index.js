@@ -76,7 +76,11 @@ async function start({ env = process.env, root = path.join(__dirname, ".."), log
 if (require.main === module) {
   start()
     .then((app) => {
-      const stop = () => app.close().then(() => process.exit(0));
+      const stop = () => {
+        // 닫기가 어떤 이유로든 끝나지 않으면 10초 뒤에는 꺼집니다.
+        setTimeout(() => process.exit(1), 10000).unref();
+        app.close().then(() => process.exit(0), () => process.exit(1));
+      };
       process.on("SIGINT", stop);
       process.on("SIGTERM", stop);
     })

@@ -53,7 +53,8 @@ test("Range 해석", () => {
   assert.deepEqual(parseRange("bytes=99-99", 100), { start: 99, end: 99 });
   assert.equal(parseRange("bytes=-0", 100), false);
   assert.equal(parseRange("bytes=100-", 100), false);
-  assert.equal(parseRange("bytes=50-10", 100), false);
+  assert.equal(parseRange("bytes=50-10", 100), null); // 끝이 시작보다 앞서면 무시(전체 전송)
+  assert.equal(parseRange("bytes=500-10", 100), null);
   assert.equal(parseRange("bytes=0-0", 0), false);
   assert.equal(parseRange("bytes=99999999999999999999-", 100), false);
   assert.equal(parseRange("bytes=0-99999999999999999999999", 100).end, 99);
@@ -61,7 +62,8 @@ test("Range 해석", () => {
 
 test("ETag 만들기와 비교", () => {
   const tag = etagFor({ size: 255, mtimeMs: 4096.7 });
-  assert.equal(tag, 'W/"ff-1000"');
+  assert.equal(tag, '"ff-1000"');
+  assert.equal(etagMatches('W/"ff-1000"', tag), true); // 바뀌었는지 묻는 비교는 약한 표시(W/)도 같은 것으로 봅니다.
   assert.equal(etagMatches(tag, tag), true);
   assert.equal(etagMatches('"ff-1000"', tag), true);
   assert.equal(etagMatches('"x", W/"ff-1000" ', tag), true);
@@ -123,7 +125,7 @@ test("파일 내보내기: 바뀌지 않았으면 304", async (t) => {
   const { port } = await startApp(t);
   const first = await rawRequest(port, { path: "/css/style.css" });
   const etag = first.headers.etag;
-  assert.match(etag, /^W\/"[0-9a-f]+-[0-9a-f]+"$/);
+  assert.match(etag, /^"[0-9a-f]+-[0-9a-f]+"$/);
   const again = await rawRequest(port, { path: "/css/style.css", headers: { "If-None-Match": etag } });
   assert.equal(again.status, 304);
   assert.equal(again.body.length, 0);
@@ -151,7 +153,10 @@ test("파일 내보내기: 영상 일부만 요청(Range)", async (t) => {
     assert.equal(res.headers["content-range"], contentRange, range);
     assert.equal(res.headers["content-length"], String(body.length), range);
   }
-  for (const range of ["bytes=20-", "bytes=30-40", "bytes=5-2", "bytes=-0"]) {
+  const backwards = await rawRequest(port, { path: "/images/a.mp4", headers: { Range: "bytes=5-2" } });
+  assert.equal(backwards.status, 200);
+  assert.equal(backwards.body.toString(), full);
+  for (const range of ["bytes=20-", "bytes=30-40", "bytes=-0"]) {
     const res = await rawRequest(port, { path: "/images/a.mp4", headers: { Range: range } });
     assert.equal(res.status, 416, range);
     assert.equal(res.headers["content-range"], "bytes */20");
@@ -182,10 +187,16 @@ test("파일 내보내기: 보내는 도중 오류가 나면 연결을 닫는다
   const origDestroy = res.destroy.bind(res);
   res.destroy = (...a) => { destroyed = true; return origDestroy(...a); };
   res.on("error", () => {});
-  const done = await serveStatic({ method: "GET", headers: {} }, res, root, "/images/a.mp4");
+  const done = await serveStatic({ method: "GET", headers: {}, socket: res.socket }, res, root, "/images/a.mp4");
   assert.equal(done, true);
   assert.equal(destroyed, true);
   assert.equal(socketDestroyed, true);
+  // 연결 정보가 아직 없는 요청(앞선 응답을 기다리는 중)이어도 오류 없이 끝납니다.
+  const res2 = new Writable({ write: (chunk, enc, cb) => cb(new Error("끊김")) });
+  res2.writeHead = () => {};
+  res2.on("error", () => {});
+  assert.equal(await serveStatic({ method: "GET", headers: {}, socket: null }, res2, root, "/images/a.mp4"), true);
+  assert.equal(res2.destroyed, true);
 });
 
 test("파일 내보내기: 대상이 아니면 아무것도 보내지 않고 false", async (t) => {
@@ -225,7 +236,7 @@ test("이어받기(If-Range): 파일이 그대로일 때만 일부를 보내고,
     assert.equal(res.status, 206, String(same));
     assert.equal(res.body.toString(), "0123456789");
   }
-  for (const stale of ['W/"1-1"', '"stale"', "Mon, 01 Jan 2001 00:00:00 GMT", "", "garbage"]) {
+  for (const stale of ['W/"1-1"', '"stale"', `W/${etag}`, "Mon, 01 Jan 2001 00:00:00 GMT", "", "garbage"]) {
     const res = await get(stale);
     assert.equal(res.status, 200, stale);
     assert.equal(res.body.toString(), "0123456789abcdefghij");
@@ -251,6 +262,11 @@ test("날짜로 묻기(If-Modified-Since): 바뀌지 않았으면 304", async (t
   assert.equal((await get({ "If-Modified-Since": "Wed, 04 Mar 2026 05:06:08 GMT" })).status, 304);
   assert.equal((await get({ "If-Modified-Since": "Wed, 04 Mar 2026 05:06:06 GMT" })).status, 200);
   assert.equal((await get({ "If-Modified-Since": "yesterday" })).status, 200);
+  assert.equal((await get({ "If-Modified-Since": "99999" })).status, 200); // 날짜 모양이 아니면 무시
+  assert.equal((await get({ "If-Modified-Since": "2026-03-04T05:06:07Z" })).status, 200);
+  assert.equal((await get({ "If-Modified-Since": "Fri, 01 Jan 2100 00:00:00 GMT" })).status, 200); // 앞날의 날짜는 믿지 않음
+  assert.equal(notModifiedSince("Thu, 01 Jan 1970 00:00:05 GMT", { mtimeMs: 1000 }, 4000), false);
+  assert.equal(notModifiedSince("Thu, 01 Jan 1970 00:00:05 GMT", { mtimeMs: 1000 }, 5000), true);
   // If-None-Match 가 같이 오면 그것만 봅니다.
   assert.equal((await get({ "If-None-Match": '"other"', "If-Modified-Since": first.headers["last-modified"] })).status, 200);
   assert.equal((await get({ "If-None-Match": first.headers.etag, "If-Modified-Since": "Mon, 01 Jan 2001 00:00:00 GMT" })).status, 304);
@@ -288,4 +304,32 @@ test("보내는 사이 파일이 줄어들면 연결을 끊어 받는 쪽이 기
   assert.ok(outcome.err, "약속한 크기를 못 채웠으므로 정상 완료로 끝나면 안 됩니다");
   t.mock.restoreAll();
   assert.equal((await rawRequest(port, { path: "/images/a.mp4" })).body.length, 20);
+});
+
+test("요청 두 개를 겹쳐 보내고(파이프라인) 받지 않은 채 끊어도 서버가 죽지 않는다", async (t) => {
+  const net = require("node:net");
+  const root = makeRoot(t);
+  fs.writeFileSync(path.join(root, "images", "big.mp4"), Buffer.alloc(24 * 1024 * 1024, 7));
+  const { port, base, app } = await startApp(t, { root });
+  const crashes = [];
+  const onCrash = (err) => crashes.push(err);
+  process.on("uncaughtException", onCrash);
+  t.after(() => process.off("uncaughtException", onCrash));
+  for (const count of [2, 3, 5]) {
+    await Promise.all(Array.from({ length: 6 }, () => new Promise((resolve) => {
+      const sock = net.connect(port, "127.0.0.1", () => {
+        sock.write("GET /images/big.mp4 HTTP/1.1\r\nHost: x\r\n\r\n".repeat(count));
+        sock.pause();
+        setTimeout(() => { sock.destroy(); resolve(); }, 150);
+      });
+      sock.on("error", () => resolve());
+    })));
+  }
+  await new Promise((r) => setTimeout(r, 400));
+  assert.deepEqual(crashes.map((e) => e.message), []);
+  assert.equal((await fetch(`${base}/api/health`)).status, 200);
+  const full = await rawRequest(port, { path: "/images/big.mp4" });
+  assert.equal(full.body.length, 24 * 1024 * 1024);
+  const open = await new Promise((resolve) => app.server.getConnections((err, n) => resolve(n)));
+  assert.ok(open <= 2, `남은 연결 ${open}`);
 });

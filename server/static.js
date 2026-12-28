@@ -72,6 +72,7 @@ function parseRange(header, size) {
     end = size - 1;
   } else {
     start = Number(a);
+    if (b !== "" && Number(b) < start) return null; // 끝이 시작보다 앞선 범위는 잘못 쓴 것이므로 무시하고 전체를 보냅니다.
     end = b === "" ? size - 1 : Math.min(Number(b), size - 1);
   }
   if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start > end || start >= size) return false;
@@ -79,7 +80,7 @@ function parseRange(header, size) {
 }
 
 function etagFor(stat) {
-  return `W/"${stat.size.toString(16)}-${Math.floor(stat.mtimeMs).toString(16)}"`;
+  return `"${stat.size.toString(16)}-${Math.floor(stat.mtimeMs).toString(16)}"`;
 }
 
 function etagMatches(header, etag) {
@@ -89,10 +90,13 @@ function etagMatches(header, etag) {
   return header.split(",").some((t) => t.trim().replace(/^W\//, "") === bare);
 }
 
-function notModifiedSince(header, stat) {
-  if (typeof header !== "string") return false;
+const HTTP_DATE_RE = /^[A-Z][a-z]{2}, \d{2} [A-Z][a-z]{2} \d{4} \d{2}:\d{2}:\d{2} GMT$/;
+
+function notModifiedSince(header, stat, now = Date.now()) {
+  // 정해진 날짜 모양만 받고, 앞날의 날짜는 믿지 않습니다.
+  if (typeof header !== "string" || !HTTP_DATE_RE.test(header.trim())) return false;
   const since = Date.parse(header);
-  return !Number.isNaN(since) && Math.floor(stat.mtimeMs / 1000) * 1000 <= since;
+  return !Number.isNaN(since) && since <= now && Math.floor(stat.mtimeMs / 1000) * 1000 <= since;
 }
 
 /* 파일 하나를 응답으로 내보냅니다. 파일이 없으면 false 를 돌려주고 아무것도 보내지 않습니다. */
@@ -155,7 +159,8 @@ async function serveStatic(req, res, root, urlPath) {
   await new Promise((resolve) => {
     const promised = end - start + 1;
     let sent = 0;
-    const socket = res.socket; // 응답이 끝나면 res 에서 떨어지므로 미리 잡아 둡니다.
+    // 연결은 요청 쪽에서 잡아 둡니다. 응답 쪽(res.socket)은 앞선 응답을 기다리는 동안이나 끝난 뒤에는 비어 있습니다.
+    const socket = req.socket;
     const file = fs.createReadStream(target.file, { start, end });
     file.on("data", (chunk) => {
       sent += chunk.length;
@@ -165,7 +170,7 @@ async function serveStatic(req, res, root, urlPath) {
     pipeline(file, res, (err) => {
       if (err || sent < promised) {
         res.destroy();
-        socket.destroy();
+        if (socket) socket.destroy();
       }
       resolve();
     });

@@ -26,7 +26,14 @@ class EventStore {
     this.retries = retries;
     this.retryMs = retryMs;
     this.retryFlushMs = retryFlushMs;
-    this.log = log;
+    // 기록 함수가 고장 나도 저장 흐름이 끊기지 않게 감쌉니다.
+    this.log = (err) => {
+      try {
+        log(err);
+      } catch {
+        /* 알릴 방법이 없으면 넘어갑니다. */
+      }
+    };
     this.tmp = `${file}.${tmpSuffix}`; // 프로세스마다 다른 임시 파일 이름
     this.counts = emptyCounts();
     this.updatedAt = null;
@@ -106,7 +113,8 @@ class EventStore {
 
   /* 지금까지의 숫자를 파일에 씁니다. 여러 번 불러도 한 번에 하나씩만 씁니다. */
   flush() {
-    this.chain = this.chain.then(() => this.write());
+    // 한 번의 실패가 뒤따르는 저장까지 모두 막지 않도록, 줄은 늘 "성공" 상태로 이어 갑니다.
+    this.chain = this.chain.then(() => this.write()).catch((err) => this.log(err));
     return this.chain;
   }
 
@@ -148,37 +156,72 @@ class EventStore {
       this.timer = null;
     }
     await this.flush();
+    if (this.dirty) this.log(new Error("서버를 닫는 중 집계를 저장하지 못했습니다. 마지막 기록 일부가 빠졌을 수 있습니다."));
   }
 }
 
 /* 같은 집계 파일을 두 서버가 함께 쓰면 서로의 숫자를 덮어씁니다.
    그래서 서버를 켤 때 "쓰는 중" 표시 파일을 만들고, 이미 다른 서버가 쓰고 있으면 켜지 않습니다.
-   돌려주는 함수를 부르면 표시를 지웁니다. 비정상 종료로 남은 표시(주인이 이미 없는 표시)는 넘겨받습니다. */
-function acquireLock(file, { pid = process.pid, isAlive = (p) => processAlive(p), fs = nodeFs } = {}) {
+   - 표시 파일에는 주인 프로세스 번호를 적고, 주인은 몇 초마다 파일 시각을 새로 고칩니다(살아 있다는 신호).
+   - 신호가 끊긴 지 오래된 표시, 주인이 이미 없는 표시는 비정상 종료로 남은 것으로 보고 넘겨받습니다.
+     (프로세스 번호만 믿으면, 재부팅 뒤 같은 번호를 다른 프로그램이 쓰거나 도커처럼 번호가 늘 같을 때 영영 켜지지 않습니다.)
+   돌려주는 함수를 부르면 표시를 지웁니다. */
+const HELD = new Set(); // 이 프로세스가 지금 쥐고 있는 표시 파일
+const LOCK_BEAT_MS = 5000;
+const LOCK_STALE_MS = 20000;
+
+function acquireLock(file, { pid = process.pid, isAlive = (p) => processAlive(p), fs = nodeFs, now = Date.now, beatMs = LOCK_BEAT_MS, staleMs = LOCK_STALE_MS } = {}) {
   const lock = `${file}.lock`;
+  const mine = String(pid);
+  const locked = (owner) => Object.assign(new Error(`집계 파일을 다른 서버(프로세스 ${owner})가 쓰고 있습니다: ${file}`), { code: "ELOCKED" });
+  if (HELD.has(lock)) throw locked(pid);
+  const read = () => {
+    try {
+      return { text: fs.readFileSync(lock, "utf8"), age: now() - fs.statSync(lock).mtimeMs };
+    } catch {
+      return null; // 읽는 사이 지워짐
+    }
+  };
   for (let attempt = 0; ; attempt += 1) {
     try {
-      fs.writeFileSync(lock, String(pid), { flag: "wx" });
+      fs.writeFileSync(lock, mine, { flag: "wx" });
       break;
     } catch (err) {
       if (err.code !== "EEXIST" || attempt >= 1) throw err;
-      let owner = NaN;
-      try {
-        owner = Number(fs.readFileSync(lock, "utf8"));
-      } catch {
-        // 읽는 사이 지워졌으면 다시 만들어 봅니다.
+      const seen = read();
+      if (seen) {
+        const owner = Number(seen.text);
+        const fresh = seen.age < staleMs;
+        // 살아 있는 다른 프로세스가 최근까지 신호를 보냈으면 진짜로 쓰는 중입니다.
+        // 내용이 비어 있거나 이상해도 방금 만들어진 것이면(다른 서버가 막 켜지는 중) 건드리지 않습니다.
+        const valid = Number.isInteger(owner) && owner > 0;
+        if (fresh && (valid ? owner !== pid && isAlive(owner) : true)) throw locked(valid ? owner : "?");
+        // 넘겨받기 직전에 한 번 더 확인합니다: 그 사이 다른 서버가 먼저 넘겨받았다면 물러납니다.
+        const again = read();
+        if (again && again.text !== seen.text) throw locked(again.text || "?");
+        fs.rmSync(lock, { force: true });
       }
-      if (Number.isInteger(owner) && owner > 0 && isAlive(owner)) {
-        throw Object.assign(new Error(`집계 파일을 다른 서버(프로세스 ${owner})가 쓰고 있습니다: ${file}`), { code: "ELOCKED" });
-      }
-      fs.rmSync(lock, { force: true });
     }
   }
+  HELD.add(lock);
+  const beat = setInterval(() => {
+    try {
+      const t = new Date(now());
+      fs.utimesSync(lock, t, t);
+    } catch {
+      /* 다음 번에 다시 시도합니다. */
+    }
+  }, beatMs);
+  beat.unref();
   let released = false;
   return () => {
     if (released) return;
     released = true;
-    fs.rmSync(lock, { force: true });
+    clearInterval(beat);
+    HELD.delete(lock);
+    // 그 사이 다른 서버가 넘겨받았다면(내 표시가 아니면) 남의 표시를 지우지 않습니다.
+    const seen = read();
+    if (seen && seen.text === mine) fs.rmSync(lock, { force: true });
   };
 }
 
@@ -191,4 +234,4 @@ function processAlive(pid, kill = process.kill) {
   }
 }
 
-module.exports = { EventStore, emptyCounts, acquireLock, processAlive };
+module.exports = { EventStore, emptyCounts, acquireLock, processAlive, LOCK_BEAT_MS, LOCK_STALE_MS };
