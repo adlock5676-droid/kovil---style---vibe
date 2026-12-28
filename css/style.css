@@ -1856,3 +1856,147 @@ body { background: #fff; color: var(--ink); }
 .letter__close span { display: inline-block; }
 
 @media (max-width: 899px) { .letter__close .letter__br { display: block; } }
+
+/* 배너 큰 글자 아래 한 줄 약속 */
+.sphero__ask { line-height: 1.5; }
+.sphero__sub { margin-top: clamp(8px, 1vw, 12px); font-size: clamp(17px, 1.9vw, 24px); font-weight: 500; letter-spacing: -0.03em; color: rgba(255, 255, 255, 0.92); animation: hookUp 0.7s var(--ease) 0.75s both; }
+.sphero__sub b { font-weight: 800; color: #fff; box-shadow: inset 0 -0.42em 0 rgba(47, 123, 255, 0.75); }
+
+/* ── 소독·방역: 가격표 중심 페이지 ── */
+.trust__title strong b { font-weight: 800; color: #8fbfff; }
+.dzhero__note { margin-top: clamp(12px, 1.4vw, 18px); font-size: clamp(13.5px, 1.3vw, 16px); letter-spacing: -0.02em; color: rgba(255, 255, 255, 0.78); animation: hookUp 0.7s var(--ease) 0.7s both; }
+.dzhero__go { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; margin-top: clamp(20px, 2.4vw, 30px); padding: 0.7em 1.3em; border-radius: 999px; background: #1257d6; font-size: clamp(14px, 1.4vw, 17px); font-weight: 700; letter-spacing: -0.02em; color: #fff; animation: hookUp 0.7s var(--ease) 0.9s both; transition: background-color 0.25s; }
+.dzhero__go:hover { background: #0e47b3; }
+.dzsec { padding-bottom: clamp(56px, 7vw, 96px); }
+.dzplans { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(14px, 1.8vw, 24px); max-width: 880px; margin: 0 auto; text-align: left; }
+.dzplan { position: relative; padding: clamp(26px, 3vw, 40px); border: 1.5px solid var(--line); border-radius: 24px; background: #fff; color: var(--ink); }
+.dzplan--best { border: 2px solid #1257d6; background: linear-gradient(180deg, #f2f7ff 0%, #fff 60%); box-shadow: 0 18px 40px rgba(18, 87, 214, 0.12); }
+.dzplan__badge { position: absolute; top: clamp(22px, 2.6vw, 34px); right: clamp(22px, 2.6vw, 34px); padding: 0.4em 0.9em; border-radius: 999px; background: #1257d6; font-size: 13px; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+.dzplan__name { font-size: clamp(19px, 2vw, 24px); font-weight: 800; letter-spacing: -0.03em; }
+.dzplan__for { margin-top: 6px; font-size: clamp(13.5px, 1.3vw, 15.5px); color: var(--muted); word-break: keep-all; }
+.dzplan__price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 4px; margin-top: clamp(20px, 2.4vw, 30px); letter-spacing: -0.04em; }
+.dzplan__price strong { font-size: clamp(52px, 6.4vw, 76px); font-weight: 900; line-height: 1; }
+.dzplan--best .dzplan__price strong { color: #1257d6; }
+.dzplan__price span { font-size: clamp(22px, 2.5vw, 30px); font-weight: 800; }
+.dzplan__price small { margin-left: 6px; font-size: 15px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.dzplan__price del { flex-basis: 100%; margin-bottom: 4px; font-size: 15px; font-weight: 600; color: #9aa3b2; letter-spacing: -0.02em; }
+.dzplan:not(.dzplan--best) .dzplan__price::before { content: ""; flex-basis: 100%; height: calc(15px * 1.5 + 4px); }
+.dzplan__sum { margin-top: 10px; font-size: clamp(13.5px, 1.3vw, 15.5px); font-weight: 600; color: #3c4656; }
+.dzplan__list { display: grid; gap: 10px; margin-top: clamp(20px, 2.4vw, 28px); padding-top: clamp(20px, 2.4vw, 28px); border-top: 1px solid var(--line); }
+.dzplan__list li { display: flex; align-items: center; gap: 10px; font-size: clamp(15px, 1.5vw, 17px); font-weight: 600; letter-spacing: -0.02em; }
+.dzplan__list i { flex: none; width: 1.25em; height: 1.25em; border-radius: 50%; background: #1257d6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 12.5l3.8 3.8 7.2-8'/%3E%3C/svg%3E") center / 68% no-repeat; }
+.dzextra { display: grid; max-width: 880px; margin: clamp(14px, 1.8vw, 24px) auto 0; padding: 0 clamp(20px, 2.6vw, 34px); border: 1.5px solid var(--line); border-radius: 20px; background: #fff; text-align: left; color: var(--ink); }
+.dzextra li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto; align-items: center; gap: 4px 16px; padding: clamp(16px, 1.9vw, 22px) 0; }
+.dzextra li + li { border-top: 1px solid var(--line); }
+.dzextra b { font-size: clamp(15px, 1.6vw, 18px); font-weight: 800; letter-spacing: -0.03em; }
+.dzextra span { font-size: clamp(13.5px, 1.3vw, 15.5px); color: var(--muted); word-break: keep-all; }
+.dzextra strong { font-size: clamp(17px, 1.9vw, 22px); font-weight: 800; letter-spacing: -0.03em; color: #1257d6; white-space: nowrap; }
+.dzinfo { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.8vw, 24px); text-align: left; color: var(--ink); }
+.dzinfo li { padding: clamp(24px, 2.8vw, 34px); border-radius: 20px; background: #f4f7fc; }
+.dzinfo__no { font-size: 14px; font-weight: 800; letter-spacing: 0.04em; color: #1257d6; }
+.dzinfo h3 { margin-top: 10px; font-size: clamp(19px, 2vw, 24px); font-weight: 800; letter-spacing: -0.03em; }
+.dzinfo p { margin-top: 10px; font-size: clamp(14.5px, 1.4vw, 16.5px); line-height: 1.7; color: #4a5565; word-break: keep-all; }
+@media (max-width: 760px) {
+  .dzplans, .dzinfo { grid-template-columns: 1fr; }
+  .dzplan:not(.dzplan--best) .dzplan__price::before { display: none; }
+  .dzextra li { grid-template-columns: 1fr auto; }
+  .dzextra span { grid-column: 1; grid-row: 2; }
+  .dzextra strong { grid-row: 1 / span 2; }
+}
+
+.banner + .dzsec { padding-top: clamp(48px, 6vw, 84px); }
+
+/* ── 상담 버튼: 전화 + 카카오톡 ── */
+.btn--kakao, .dock__btn--kakao { background: #fee500; color: #191600; }
+.btn--kakao:hover, .dock__btn--kakao:hover { background: #f5dc00; }
+.dock { position: fixed; right: clamp(16px, 2vw, 28px); bottom: clamp(16px, 2vw, 28px); z-index: 60; display: grid; gap: 8px; justify-items: end; }
+.dock__btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 20px; border-radius: 999px; font-size: 15px; font-weight: 700; letter-spacing: -0.02em; box-shadow: 0 8px 24px rgba(15, 30, 60, 0.14); transition: transform 0.25s var(--ease), background-color 0.25s; }
+.dock__btn:hover { transform: translateY(-2px); }
+.dock__btn svg { width: 18px; height: 18px; flex: none; }
+.dock__btn--tel { background: #fff; border: 1px solid var(--line); color: var(--ink); }
+.dock__btn--tel svg { color: #1257d6; }
+.dock__btn--tel b { font-weight: 800; color: #1257d6; }
+@media (max-width: 900px) {
+  .dock { display: none; }
+  .callbar { gap: 8px; }
+  .callbar .btn { flex: 1 1 0; width: auto; min-width: 0; padding-left: 10px; padding-right: 10px; white-space: nowrap; }
+}
+
+/* 문구가 많은 배너(보조 문장이 있는 경우)는 큰 글씨를 한 단계 줄입니다 */
+.banner__copy:has(.sphero__sub) .sphero__title { font-size: clamp(26px, 3.4vw, 44px); font-weight: 800; letter-spacing: -0.04em; }
+.banner__copy:has(.sphero__sub) .sphero__rot b { font-weight: 800; }
+@media (max-width: 760px) { .banner__copy:has(.sphero__sub) .sphero__title { font-size: clamp(24px, 6.6vw, 31px); } }
+
+/* ── 소독·방역 가격표: 가로형 카드 목록 ── */
+.dzrows { display: grid; gap: clamp(12px, 1.6vw, 20px); max-width: 880px; margin: 0 auto; text-align: left; }
+.dzrow { position: relative; display: flex; align-items: center; gap: clamp(16px, 3vw, 40px); padding: clamp(12px, 1.8vw, 24px); padding-right: clamp(56px, 8vw, 96px); border-radius: clamp(22px, 2.6vw, 32px); background: #f3f6fb; color: var(--ink); transition: background-color 0.25s, transform 0.25s var(--ease); }
+.dzrow:hover { background: #eaf1fc; transform: translateY(-2px); }
+.dzrow--best { background: #e9f1ff; box-shadow: inset 0 0 0 2px #1257d6; }
+.dzrow__media { position: relative; flex: none; width: clamp(104px, 27%, 236px); aspect-ratio: 1; overflow: hidden; border-radius: clamp(16px, 2vw, 24px); background: #dfe6f1; }
+.dzrow__media img, .dzrow__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.dzrow__media.has-video img { display: none; }
+.dzrow__off { position: absolute; left: 10px; bottom: 10px; z-index: 1; padding: 0.3em 0.75em; border-radius: 999px; background: #1257d6; font-size: clamp(13px, 1.5vw, 18px); font-weight: 800; color: #fff; }
+.dzrow__body { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.dzrow__label { font-size: clamp(13px, 1.45vw, 17px); font-weight: 600; letter-spacing: -0.02em; color: #7b8699; }
+.dzrow__title { margin-top: 4px; font-size: clamp(17px, 2.1vw, 25px); font-weight: 800; letter-spacing: -0.035em; word-break: keep-all; }
+.dzrow__tag { margin-top: 10px; padding: 0.36em 0.85em; border-radius: 999px; background: #1257d6; font-size: clamp(11.5px, 1.15vw, 13.5px); font-weight: 700; letter-spacing: -0.02em; color: #fff; }
+.dzrow__tag--soft { background: #dde5f1; color: #4a5565; }
+.dzrow__price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 5px; margin-top: clamp(10px, 1.6vw, 20px); letter-spacing: -0.04em; }
+.dzrow__price strong { font-size: clamp(26px, 3.6vw, 42px); font-weight: 900; line-height: 1.1; }
+.dzrow--best .dzrow__price strong { color: #1257d6; }
+.dzrow__price .dzrow__txt { font-size: clamp(22px, 2.8vw, 32px); font-weight: 800; color: #1257d6; }
+.dzrow__price span { font-size: clamp(15px, 1.8vw, 21px); font-weight: 800; }
+.dzrow__price del { margin-right: 4px; font-size: clamp(15px, 1.8vw, 21px); font-weight: 600; color: #9aa3b2; }
+.dzrow__price small { margin-left: 6px; font-size: clamp(12.5px, 1.25vw, 15px); font-weight: 600; letter-spacing: -0.01em; color: #7b8699; }
+.dzrow__go { position: absolute; right: clamp(14px, 2vw, 26px); bottom: clamp(14px, 2vw, 26px); display: grid; place-items: center; width: clamp(34px, 4vw, 46px); aspect-ratio: 1; border-radius: 50%; background: #1257d6; color: #fff; }
+.dzrow__go svg { width: 46%; height: 46%; }
+@media (max-width: 560px) {
+  .dzrow { padding-right: 14px; }
+  .dzrow__price small { flex-basis: 100%; margin: 2px 0 0; }
+  .dzrow__go { width: 30px; }
+}
+
+/* ── 첫 화면에서 전화번호와 카톡 문의가 바로 보이게 ── */
+.header__call b { font-weight: 800; letter-spacing: 0; white-space: nowrap; }
+.header__kakao { display: none; align-items: center; gap: 6px; height: 44px; margin-left: auto; margin-right: -14px; padding: 0 16px; border-radius: 999px; background: #fee500; font-size: 15px; font-weight: 700; letter-spacing: -0.02em; color: #191600; white-space: nowrap; transition: background-color 0.25s; }
+.header__kakao:hover { background: #f5dc00; }
+.header__kakao svg { width: 17px; height: 17px; }
+@media (min-width: 1180px) { .header__kakao { display: inline-flex; } }
+@media (max-width: 900px) {
+  .callbar .btn--call { flex: 1.45 1 0; }
+  .callbar .btn--call b { font-size: 17px; font-weight: 800; letter-spacing: 0; }
+}
+.nav a { white-space: nowrap; }
+@media (min-width: 901px) and (max-width: 1100px) { .nav a { padding-left: 8px; padding-right: 8px; } }
+@media (min-width: 1180px) { .dock { display: none; } }
+
+/* ── 소독·방역 가격표 v2: 이름은 왼쪽, 가격은 오른쪽 한 줄로 맞춤 ── */
+.dzrow { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: "media title price go" "media desc price go"; align-items: center; column-gap: clamp(16px, 2.6vw, 32px); row-gap: 6px; padding: clamp(12px, 1.6vw, 20px); padding-right: clamp(14px, 2.2vw, 28px); }
+.dzrow__media { grid-area: media; display: grid; place-items: center; width: clamp(84px, 13vw, 148px); background: #dfe9fa; color: #1257d6; }
+.dzrow--best .dzrow__media { background: #1257d6; color: #fff; }
+.dzrow__ico { width: 44%; height: 44%; }
+.dzrow__media.has-video .dzrow__ico { display: none; }
+.dzrow--best .dzrow__off { background: #fff; color: #1257d6; }
+.dzrow__title { grid-area: title; align-self: end; margin: 0; font-size: clamp(19px, 2.4vw, 28px); }
+.dzrow__desc { grid-area: desc; align-self: start; font-size: clamp(13px, 1.4vw, 16px); letter-spacing: -0.02em; color: #5d6878; word-break: keep-all; }
+.dzrow__price { grid-area: price; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; margin: 0; text-align: right; }
+.dzrow__num { display: flex; align-items: baseline; gap: 4px; white-space: nowrap; }
+.dzrow__num strong { font-size: clamp(30px, 4vw, 46px); font-weight: 900; line-height: 1; letter-spacing: -0.04em; }
+.dzrow--best .dzrow__num strong, .dzrow__num .dzrow__txt { color: #1257d6; }
+.dzrow__num .dzrow__txt { font-size: clamp(21px, 2.8vw, 32px); font-weight: 800; }
+.dzrow__num i { font-style: normal; font-size: clamp(15px, 1.8vw, 21px); font-weight: 800; }
+.dzrow__num del { margin-right: 4px; font-size: clamp(14px, 1.7vw, 20px); font-weight: 600; color: #9aa3b2; }
+.dzrow__num small { margin: 0; font-size: clamp(12px, 1.2vw, 14.5px); font-weight: 600; color: #7b8699; flex-basis: auto; }
+.dzrow__save { padding: 0.3em 0.8em; border-radius: 999px; background: #1257d6; font-size: clamp(11.5px, 1.2vw, 14px); font-weight: 700; letter-spacing: -0.02em; color: #fff; white-space: nowrap; }
+.dzrow__go { grid-area: go; position: static; width: clamp(34px, 3.6vw, 44px); }
+@media (max-width: 640px) {
+  .dzrow { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "media title" "media price" "desc desc"; column-gap: 14px; row-gap: 4px; padding: 14px; }
+  .dzrow__media { width: 76px; align-self: center; }
+  .dzrow__title { align-self: end; }
+  .dzrow__price { align-items: flex-start; align-self: start; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 8px; text-align: left; }
+  .dzrow__desc { margin-top: 8px; padding-top: 10px; border-top: 1px solid rgba(18, 87, 214, 0.12); }
+  .dzrow__go { display: none; }
+}
+.dzrow__price .dzrow__save { font-size: clamp(11.5px, 1.2vw, 14px); font-weight: 700; }
+.dzrow__price .dzrow__num i { font-size: clamp(15px, 1.8vw, 21px); }
+.dzrow__off { display: none; }

@@ -3,7 +3,45 @@
 // ▼ 여기만 바꾸면 사이트 전체의 전화번호가 한 번에 바뀝니다. 예: "010-1234-5678"
 const SITE = {
   phone: "010-0000-0000", // 임시 번호입니다. 실제 번호로 바꿔 주세요.
+  kakao: "", // 카카오톡 오픈 프로필(오픈채팅) 주소를 넣으면 모든 카카오톡 버튼이 연결됩니다. 예: "https://open.kakao.com/o/xxxx"
 };
+
+// 상담 버튼(전화 + 카카오톡): PC는 오른쪽 아래, 모바일은 화면 아래 바
+(() => {
+  const phoneIco = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
+  const talkIco = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5c-5.25 0-9.5 3.3-9.5 7.4 0 2.6 1.75 4.9 4.4 6.2l-.9 3.4c-.1.4.3.7.65.45l4-2.7c.45.05.9.05 1.35.05 5.25 0 9.5-3.3 9.5-7.4S17.25 3.5 12 3.5z"/></svg>';
+  const kakao = (cls, text) => {
+    const a = document.createElement("a");
+    a.className = cls;
+    a.innerHTML = talkIco + text;
+    if (SITE.kakao) { a.href = SITE.kakao; a.target = "_blank"; a.rel = "noopener"; }
+    else a.href = "#contact"; // 주소를 받기 전까지는 연락처 구간으로 이동
+    return a;
+  };
+  // 헤더와 아래 바의 전화 버튼: "전화 상담" 글자 대신 번호를 바로 보여 줍니다.
+  document.querySelectorAll(".header__call, .callbar .btn--call").forEach((el) => {
+    [...el.childNodes].forEach((n) => { if (n.nodeType === 3) n.remove(); });
+    const num = document.createElement("b");
+    num.setAttribute("data-phone-text", "");
+    el.appendChild(num);
+    el.setAttribute("aria-label", "전화 상담");
+  });
+  const headCall = document.querySelector(".header__call");
+  if (headCall) headCall.before(kakao("header__kakao", "카톡 문의"));
+  const bar = document.querySelector(".callbar");
+  if (bar) bar.appendChild(kakao("btn btn--kakao", "카톡 문의"));
+  const dock = document.createElement("div");
+  dock.className = "dock";
+  dock.setAttribute("aria-label", "상담 연결");
+  dock.appendChild(kakao("dock__btn dock__btn--kakao", "카카오톡 상담"));
+  const tel = document.createElement("a");
+  tel.className = "dock__btn dock__btn--tel";
+  tel.setAttribute("data-phone", "");
+  tel.href = "#contact";
+  tel.innerHTML = phoneIco + '전화 상담 <b data-phone-text></b>';
+  dock.appendChild(tel);
+  document.body.appendChild(dock);
+})();
 
 // 전화번호 채우기
 document.querySelectorAll("[data-phone]").forEach((el) => {
