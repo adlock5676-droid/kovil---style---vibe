@@ -7,24 +7,24 @@ const $ = (env, sel) => env.doc.querySelector(sel);
 const $$ = (env, sel) => Array.from(env.doc.querySelectorAll(sel));
 const start = (html = PAGE, opts = {}) => { const env = makeWindow(html, opts); env.ctl = Duda.init(env.win); return env; };
 
-test("기본값: 임시 전화번호와 빈 주소", () => {
-  assert.deepEqual(Duda.DEFAULT_SITE, { phone: "010-0000-0000", kakao: "", company: { owner: "", bizNo: "", address: "" } });
+test("기본값: 실제 전화번호와 카카오톡 주소(서버 없이 볼 때 쓰는 값)", () => {
+  assert.deepEqual(Duda.DEFAULT_SITE, { phone: "010-5966-5676", kakao: "https://open.kakao.com/o/scLM1p3i", company: { owner: "", bizNo: "", address: "" } });
 });
 
 test("상담 버튼: 헤더·아래 바·오른쪽 아래 묶음이 만들어진다", () => {
   const env = start();
   const head = $(env, ".header__call");
   assert.equal(head.getAttribute("aria-label"), "전화 상담");
-  assert.equal(head.textContent.trim(), "010-0000-0000"); // "전화 상담" 글자는 번호로 바뀜
+  assert.equal(head.textContent.trim(), "010-5966-5676"); // "전화 상담" 글자는 번호로 바뀜
   assert.ok(head.querySelector("svg"));
   assert.equal(head.previousElementSibling.className, "header__kakao");
-  assert.equal($(env, ".callbar .btn--call").textContent.trim(), "010-0000-0000");
+  assert.equal($(env, ".callbar .btn--call").textContent.trim(), "010-5966-5676");
   assert.equal($(env, ".callbar").lastElementChild.className, "btn btn--kakao");
   const dock = $(env, ".dock");
   assert.equal(dock.getAttribute("aria-label"), "상담 연결");
   assert.equal(dock.children.length, 2);
   assert.equal(dock.children[0].textContent, "카카오톡 상담");
-  assert.equal(dock.children[1].textContent, "전화 상담 010-0000-0000");
+  assert.equal(dock.children[1].textContent, "전화 상담 010-5966-5676");
   assert.equal(dock.parentElement, env.doc.body);
   assert.equal($$(env, "a[data-kakao]").length, 3);
 });
@@ -85,9 +85,8 @@ test("임시 번호는 보이기만 하고 전화가 걸리지 않는다(서버 
   const env = start(PAGE, { fetch: () => new Promise((resolve) => { answer = resolve; }) });
   const links = [".header__call", ".cta__phone", ".tally__call", ".callbar .btn--call", ".dock__btn--tel", ".nolabel"];
   // 서버 답을 기다리는 동안
-  for (const sel of links) assert.equal($(env, sel).getAttribute("href"), "#contact", sel);
-  assert.equal($$(env, 'a[href^="tel:"]').length, 0);
-  // 기다리는 동안에는 임시 번호조차 보여 주지 않고 "전화 상담" 글자를 둡니다.
+  for (const sel of links) assert.equal($(env, sel).getAttribute("href"), "tel:01059665676", sel); // 눌러서 거는 곳은 기본 번호
+  // 기다리는 동안에는 번호 자리에 "전화 상담" 글자를 둡니다(서버 값과 다른 번호가 잠깐 보였다 바뀌지 않게).
   assert.ok(!env.doc.body.textContent.includes("010-0000-0000"));
   for (const sel of [".header__call", ".cta__phone", ".tally__call b", ".callbar .btn--call", ".plainphone", ".footer dd[data-phone]"]) assert.equal($(env, sel).textContent.trim(), "전화 상담", sel);
   assert.equal($(env, ".dock__btn--tel").textContent.trim(), "전화 상담"); // 글자가 두 번 겹치지 않습니다.
@@ -95,14 +94,16 @@ test("임시 번호는 보이기만 하고 전화가 걸리지 않는다(서버 
   answer(await jsonResponse(GOOD));
   await env.ctl.ready;
   for (const sel of links) assert.equal($(env, sel).getAttribute("href"), "tel:0621234567", sel);
-  // 서버가 임시 번호를 그대로 주거나, 다시 임시 번호로 돌아가면 걸리지 않습니다.
-  env.ctl.applySite(Duda.DEFAULT_SITE);
+  // 임시 번호(010-0000-0000)가 들어오면 걸리지 않습니다.
+  env.ctl.applySite({ ...Duda.DEFAULT_SITE, phone: "010-0000-0000" });
   assert.equal($$(env, 'a[href^="tel:"]').length, 0);
-  // 서버가 오류를 내면 끝까지 걸리지 않습니다.
+  for (const sel of links) assert.equal($(env, sel).getAttribute("href"), "#contact", sel);
+  assert.equal($(env, ".cta__phone").textContent, "010-0000-0000");
+  // 서버가 오류를 내면 기본 번호로 겁니다.
   const failed = start(PAGE, { fetch: () => jsonResponse(GOOD, { ok: false }) });
   await failed.ctl.ready;
-  assert.equal($$(failed, 'a[href^="tel:"]').length, 0);
-  for (const sel of links) assert.equal($(failed, sel).getAttribute("href"), "#contact", sel);
+  assert.equal($(failed, ".cta__phone").textContent, "010-5966-5676");
+  for (const sel of links) assert.equal($(failed, sel).getAttribute("href"), "tel:01059665676", sel);
 });
 
 test("전화번호가 비어 있으면 안내 글자를 보여 주고 링크는 연락처 구간으로 둔다", () => {
@@ -115,6 +116,13 @@ test("전화번호가 비어 있으면 안내 글자를 보여 주고 링크는 
 
 test("카카오톡 버튼: 주소가 없으면 연락처 구간으로, 있으면 새 창으로", () => {
   const env = start();
+  const NONE = { ...Duda.DEFAULT_SITE, kakao: "" };
+  for (const a of $$(env, "a[data-kakao]")) { // 기본값: 실제 오픈채팅 주소
+    assert.equal(a.getAttribute("href"), "https://open.kakao.com/o/scLM1p3i");
+    assert.equal(a.target, "_blank");
+    assert.equal(a.rel, "noopener");
+  }
+  env.ctl.applySite(NONE);
   for (const a of $$(env, "a[data-kakao]")) {
     assert.equal(a.getAttribute("href"), "#contact");
     assert.equal(a.hasAttribute("target"), false);
@@ -125,7 +133,7 @@ test("카카오톡 버튼: 주소가 없으면 연락처 구간으로, 있으면
     assert.equal(a.target, "_blank");
     assert.equal(a.rel, "noopener");
   }
-  env.ctl.applySite(Duda.DEFAULT_SITE); // 다시 비우면 원래대로
+  env.ctl.applySite(NONE); // 다시 비우면 원래대로
   for (const a of $$(env, "a[data-kakao]")) {
     assert.equal(a.getAttribute("href"), "#contact");
     assert.equal(a.hasAttribute("target"), false);
@@ -136,7 +144,7 @@ test("카카오톡 버튼: 주소가 없으면 연락처 구간으로, 있으면
 test("사업자 정보: 값이 있는 칸만 채우고, 없는 칸은 '입력' 표시를 남긴다", () => {
   const env = start();
   const dd = () => $$(env, ".footer dl > div").map((row) => (row.querySelector("dd") ? row.querySelector("dd").textContent : null));
-  assert.deepEqual(dd(), ["입력", "입력", "입력", "010-0000-0000", null]);
+  assert.deepEqual(dd(), ["입력", "입력", "입력", "010-5966-5676", null]);
   env.ctl.applySite({ phone: "062-123-4567", kakao: "", company: { owner: "홍길동", bizNo: "", address: "광주 <b>북구</b>" } });
   assert.deepEqual(dd(), ["홍길동", "입력", "광주 <b>북구</b>", "062-123-4567", null]);
   assert.equal($$(env, ".footer dd b").length, 0); // 꺾쇠가 와도 글자로만 들어갑니다.
@@ -537,7 +545,7 @@ test("서버 없이 파일로 열면 서버에 묻지 않는다", async () => {
   const state = await env.ctl.ready;
   assert.equal(called, 0);
   assert.equal(state.online, false);
-  assert.equal($(env, ".cta__phone").textContent, "010-0000-0000");
+  assert.equal($(env, ".cta__phone").textContent, "010-5966-5676");
 });
 
 test("fetch 가 없는 브라우저에서도 기본값으로 동작한다", async () => {
@@ -572,9 +580,9 @@ test("서버 값 받기: 규칙에 맞지 않는 항목은 버리고 기본값�
   const state = await env.ctl.ready;
   assert.deepEqual(state.errors, ["phone", "kakao", "company.owner", "company.bizNo"]);
   assert.equal(state.online, true);
-  assert.equal($(env, ".cta__phone").textContent, "010-0000-0000");
-  assert.equal($(env, ".cta__phone").getAttribute("href"), "#contact");
-  assert.equal($(env, ".header__kakao").getAttribute("href"), "#contact");
+  assert.equal($(env, ".cta__phone").textContent, "010-5966-5676");
+  assert.equal($(env, ".cta__phone").getAttribute("href"), "tel:01059665676");
+  assert.equal($(env, ".header__kakao").getAttribute("href"), "https://open.kakao.com/o/scLM1p3i");
   assert.deepEqual($$(env, ".footer dd").slice(0, 3).map((d) => d.textContent), ["입력", "입력", "정상 주소"]);
   assert.equal(env.doc.querySelectorAll("img, script").length, 0);
 });
@@ -594,7 +602,7 @@ test("서버 값 받기: 여러 가지 이상한 답에도 화면은 기본값 �
       assert.equal(phone, "010-1234-5678");
       assert.deepEqual(state.errors, ["company"]);
       assert.deepEqual($$(env, ".footer dd").slice(0, 3).map((d) => d.textContent), ["입력", "입력", "입력"]);
-    } else assert.equal(phone, "010-0000-0000", `답 ${i}`);
+    } else assert.equal(phone, "010-5966-5676", `답 ${i}`);
     assert.equal(state.online, i === 4 || i === 5 || i === 6, `답 ${i}`);
     assert.equal(env.timers.find((t) => t.ms === 4000).cleared, true);
   }
@@ -618,7 +626,7 @@ test("서버 값 받기: 4초 안에 답이 없으면 요청을 끊고 기본값
   assert.equal(signal.aborted, true);
   const state = await env.ctl.ready;
   assert.equal(state.online, false);
-  assert.equal($(env, ".cta__phone").textContent, "010-0000-0000");
+  assert.equal($(env, ".cta__phone").textContent, "010-5966-5676");
 });
 
 test("서버 값 받기: 요청 끊기 기능이 없는 브라우저에서도 동작한다", async () => {
@@ -747,7 +755,7 @@ test("규칙 파일을 못 읽었어도(스크립트 하나가 빠져도) 화면
   const state = await env.win.Duda.controller.ready;
   assert.equal(env.fetches.length, 0);
   assert.equal(state.online, false);
-  assert.equal(env.doc.querySelector(".cta__phone").textContent, "010-0000-0000");
+  assert.equal(env.doc.querySelector(".cta__phone").textContent, "010-5966-5676");
   click(env, ".cta__phone");
   assert.equal(env.beacons.length, 0);
 });
@@ -852,8 +860,8 @@ test("적어 둔 값이 이상하면(손댄 값·깨진 값) 쓰지 않는다", 
     env.win.localStorage.setItem("duda.site", text);
     Duda.init(env.win);
     assert.equal($(env, ".cta__phone").textContent, "전화 상담", text);
-    assert.equal($$(env, 'a[href^="tel:"]').length, 0, text);
-    assert.equal($(env, ".header__kakao").getAttribute("href"), "#contact", text);
+    assert.equal($(env, ".cta__phone").getAttribute("href"), "tel:01059665676", text); // 적어 둔 값이 아니라 기본값
+    assert.equal($(env, ".header__kakao").getAttribute("href"), "https://open.kakao.com/o/scLM1p3i", text);
     assert.equal(env.doc.querySelectorAll("img, script").length, 0);
   }
 });

@@ -13,12 +13,12 @@
 
   // ▼ 서버 없이 볼 때 쓰는 기본값입니다. 서버로 띄울 때는 data/site.json 을 고치세요.
   const DEFAULT_SITE = {
-    phone: "010-0000-0000", // 임시 번호입니다. 실제 번호로 바꿔 주세요.
-    kakao: "", // 카카오톡 오픈 프로필(오픈채팅) 주소. 예: "https://open.kakao.com/o/xxxx"
+    phone: "010-5966-5676",
+    kakao: "https://open.kakao.com/o/scLM1p3i", // 카카오톡 오픈채팅 주소
     company: { owner: "", bizNo: "", address: "" },
   };
   // 임시 번호는 화면에 보이기만 하고, 눌러도 전화가 걸리지 않습니다(엉뚱한 곳으로 전화가 가지 않도록).
-  const PLACEHOLDER_PHONE = DEFAULT_SITE.phone;
+  const PLACEHOLDER_PHONE = "010-0000-0000";
   const canDial = (phone) => Boolean(phone) && phone !== PLACEHOLDER_PHONE;
   const CACHE_KEY = "duda.site"; // 지난번에 서버에서 받은 값을 브라우저에 적어 두는 이름
   const COMPANY_LABELS = { 대표: "owner", 사업자등록번호: "bizNo", 주소: "address" };
