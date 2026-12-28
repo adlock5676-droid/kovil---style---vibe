@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { Writable } = require("node:stream");
-const { resolvePublicPath, parseRange, etagFor, etagMatches, serveStatic, MIME } = require("../../server/static.js");
+const { resolvePublicPath, parseRange, etagFor, etagMatches, notModifiedSince, serveStatic, MIME } = require("../../server/static.js");
 const { makeRoot, startApp, rawRequest } = require("./helpers.js");
 
 const ROOT = path.resolve("/site");
@@ -177,12 +177,15 @@ test("파일 내보내기: 보내는 도중 오류가 나면 연결을 닫는다
   let destroyed = false;
   const res = new Writable({ write: (chunk, enc, cb) => cb(new Error("끊김")) });
   res.writeHead = () => {};
+  let socketDestroyed = false;
+  res.socket = { destroy: () => { socketDestroyed = true; } };
   const origDestroy = res.destroy.bind(res);
   res.destroy = (...a) => { destroyed = true; return origDestroy(...a); };
   res.on("error", () => {});
   const done = await serveStatic({ method: "GET", headers: {} }, res, root, "/images/a.mp4");
   assert.equal(done, true);
   assert.equal(destroyed, true);
+  assert.equal(socketDestroyed, true);
 });
 
 test("파일 내보내기: 대상이 아니면 아무것도 보내지 않고 false", async (t) => {
@@ -195,7 +198,7 @@ test("파일 내보내기: 대상이 아니면 아무것도 보내지 않고 fal
 
 test("실제 사이트: 여덟 페이지와 공통 파일이 모두 나온다", async (t) => {
   const root = path.join(__dirname, "..", "..");
-  const { base } = await startApp(t, { root, events: { record: () => true, snapshot: () => ({}), close: async () => {} } });
+  const { base } = await startApp(t, { root, events: { record: () => true, snapshot: () => ({}), flush: async () => {}, close: async () => {} } });
   for (const page of require("../../js/site-rules.js").PAGES) {
     const res = await fetch(`${base}/${page}.html`);
     assert.equal(res.status, 200, page);
@@ -209,4 +212,80 @@ test("실제 사이트: 여덟 페이지와 공통 파일이 모두 나온다", 
   }
   assert.ok(Object.keys(MIME).length > 5);
   assert.ok(fs.existsSync(path.join(root, "index.html")));
+});
+
+test("이어받기(If-Range): 파일이 그대로일 때만 일부를 보내고, 바뀌었으면 전체를 보낸다", async (t) => {
+  const { port } = await startApp(t);
+  const head = await rawRequest(port, { method: "HEAD", path: "/images/a.mp4" });
+  const etag = head.headers.etag;
+  const modified = head.headers["last-modified"];
+  const get = (ifRange) => rawRequest(port, { path: "/images/a.mp4", headers: { Range: "bytes=0-9", ...(ifRange === undefined ? {} : { "If-Range": ifRange }) } });
+  for (const same of [undefined, etag, modified]) {
+    const res = await get(same);
+    assert.equal(res.status, 206, String(same));
+    assert.equal(res.body.toString(), "0123456789");
+  }
+  for (const stale of ['W/"1-1"', '"stale"', "Mon, 01 Jan 2001 00:00:00 GMT", "", "garbage"]) {
+    const res = await get(stale);
+    assert.equal(res.status, 200, stale);
+    assert.equal(res.body.toString(), "0123456789abcdefghij");
+    assert.equal(res.headers["content-range"], undefined);
+    assert.equal(res.headers["content-length"], "20");
+  }
+  // 만족할 수 없는 범위라도 파일이 바뀌었으면 416 이 아니라 전체를 보냅니다.
+  const res = await rawRequest(port, { path: "/images/a.mp4", headers: { Range: "bytes=999-", "If-Range": '"stale"' } });
+  assert.equal(res.status, 200);
+});
+
+test("날짜로 묻기(If-Modified-Since): 바뀌지 않았으면 304", async (t) => {
+  const { port, root } = await startApp(t);
+  const file = path.join(root, "css", "style.css");
+  fs.utimesSync(file, new Date("2026-03-04T05:06:07.890Z"), new Date("2026-03-04T05:06:07.890Z"));
+  const get = (headers) => rawRequest(port, { path: "/css/style.css", headers });
+  const first = await get({});
+  assert.equal(first.headers["last-modified"], "Wed, 04 Mar 2026 05:06:07 GMT");
+  const same = await get({ "If-Modified-Since": first.headers["last-modified"] });
+  assert.equal(same.status, 304);
+  assert.equal(same.body.length, 0);
+  assert.equal(same.headers.etag, first.headers.etag);
+  assert.equal((await get({ "If-Modified-Since": "Wed, 04 Mar 2026 05:06:08 GMT" })).status, 304);
+  assert.equal((await get({ "If-Modified-Since": "Wed, 04 Mar 2026 05:06:06 GMT" })).status, 200);
+  assert.equal((await get({ "If-Modified-Since": "yesterday" })).status, 200);
+  // If-None-Match 가 같이 오면 그것만 봅니다.
+  assert.equal((await get({ "If-None-Match": '"other"', "If-Modified-Since": first.headers["last-modified"] })).status, 200);
+  assert.equal((await get({ "If-None-Match": first.headers.etag, "If-Modified-Since": "Mon, 01 Jan 2001 00:00:00 GMT" })).status, 304);
+  assert.equal(notModifiedSince(undefined, { mtimeMs: 0 }), false);
+  assert.equal(notModifiedSince(["a"], { mtimeMs: 0 }), false);
+  assert.equal(notModifiedSince("Thu, 01 Jan 1970 00:00:01 GMT", { mtimeMs: 1999 }), true);
+  assert.equal(notModifiedSince("Thu, 01 Jan 1970 00:00:01 GMT", { mtimeMs: 2000 }), false);
+});
+
+test("416 응답에도 길이와 저장 금지 머리말이 붙는다", async (t) => {
+  const { port } = await startApp(t);
+  const res = await rawRequest(port, { path: "/images/a.mp4", headers: { Range: "bytes=50-60" } });
+  assert.equal(res.status, 416);
+  assert.equal(res.headers["content-range"], "bytes */20");
+  assert.equal(res.headers["cache-control"], "no-store");
+  assert.equal(res.headers["content-length"], String(res.body.length));
+  const head = await rawRequest(port, { method: "HEAD", path: "/images/a.mp4", headers: { Range: "bytes=50-60" } });
+  assert.equal(head.status, 416);
+  assert.equal(head.body.length, 0);
+});
+
+test("보내는 사이 파일이 줄어들면 연결을 끊어 받는 쪽이 기다리지 않게 한다", async (t) => {
+  const { port, root } = await startApp(t);
+  const file = path.join(root, "images", "a.mp4");
+  const realStat = fs.promises.stat;
+  // 크기를 잰 직후 파일이 줄어든 상황: 잰 크기(약속한 크기)가 실제보다 큽니다.
+  t.mock.method(fs.promises, "stat", async (p) => {
+    const stat = await realStat(p);
+    if (p === file) stat.size = 5000;
+    return stat;
+  });
+  const began = Date.now();
+  const outcome = await rawRequest(port, { path: "/images/a.mp4" }).then((res) => ({ res }), (err) => ({ err }));
+  assert.ok(Date.now() - began < 3000);
+  assert.ok(outcome.err, "약속한 크기를 못 채웠으므로 정상 완료로 끝나면 안 됩니다");
+  t.mock.restoreAll();
+  assert.equal((await rawRequest(port, { path: "/images/a.mp4" })).body.length, 20);
 });

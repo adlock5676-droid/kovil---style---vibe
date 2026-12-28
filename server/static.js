@@ -89,6 +89,12 @@ function etagMatches(header, etag) {
   return header.split(",").some((t) => t.trim().replace(/^W\//, "") === bare);
 }
 
+function notModifiedSince(header, stat) {
+  if (typeof header !== "string") return false;
+  const since = Date.parse(header);
+  return !Number.isNaN(since) && Math.floor(stat.mtimeMs / 1000) * 1000 <= since;
+}
+
 /* 파일 하나를 응답으로 내보냅니다. 파일이 없으면 false 를 돌려주고 아무것도 보내지 않습니다. */
 async function serveStatic(req, res, root, urlPath) {
   const target = resolvePublicPath(root, urlPath);
@@ -110,16 +116,23 @@ async function serveStatic(req, res, root, urlPath) {
     "Accept-Ranges": "bytes",
   };
 
-  if (etagMatches(req.headers["if-none-match"], etag)) {
+  // 바뀌지 않았으면 내용 없이 304. If-None-Match 가 있으면 그것만 보고, 없을 때만 날짜를 봅니다.
+  const inm = req.headers["if-none-match"];
+  const notModified = inm !== undefined ? etagMatches(inm, etag) : notModifiedSince(req.headers["if-modified-since"], stat);
+  if (notModified) {
     res.writeHead(304, headers);
     res.end();
     return true;
   }
 
-  const range = parseRange(req.headers.range, stat.size);
+  // If-Range: 이어받기 도중 파일이 바뀌었으면 일부가 아니라 전체를 새로 보냅니다(옛 조각과 새 조각이 섞이지 않게).
+  const ifRange = req.headers["if-range"];
+  const rangeHeader = ifRange === undefined || ifRange === etag || ifRange === headers["Last-Modified"] ? req.headers.range : undefined;
+  const range = parseRange(rangeHeader, stat.size);
   if (range === false) {
-    res.writeHead(416, { "Content-Range": `bytes */${stat.size}`, "Content-Type": "text/plain; charset=utf-8" });
-    res.end("Range Not Satisfiable");
+    const text = "Range Not Satisfiable";
+    res.writeHead(416, { "Content-Range": `bytes */${stat.size}`, "Content-Type": "text/plain; charset=utf-8", "Content-Length": Buffer.byteLength(text), "Cache-Control": "no-store" });
+    res.end(req.method === "HEAD" ? undefined : text);
     return true;
   }
 
@@ -140,13 +153,24 @@ async function serveStatic(req, res, root, urlPath) {
     return true;
   }
   await new Promise((resolve) => {
+    const promised = end - start + 1;
+    let sent = 0;
+    const socket = res.socket; // 응답이 끝나면 res 에서 떨어지므로 미리 잡아 둡니다.
+    const file = fs.createReadStream(target.file, { start, end });
+    file.on("data", (chunk) => {
+      sent += chunk.length;
+    });
     // 전송 도중 끊기거나 파일을 읽다 오류가 나면 연결을 닫고 끝냅니다(이미 머리말을 보냈으므로).
-    pipeline(fs.createReadStream(target.file, { start, end }), res, (err) => {
-      if (err) res.destroy();
+    // 보내는 사이 파일이 줄어 약속한 크기를 못 채운 경우도 마찬가지입니다(받는 쪽이 하염없이 기다리지 않게).
+    pipeline(file, res, (err) => {
+      if (err || sent < promised) {
+        res.destroy();
+        socket.destroy();
+      }
       resolve();
     });
   });
   return true;
 }
 
-module.exports = { MIME, resolvePublicPath, parseRange, etagFor, etagMatches, serveStatic };
+module.exports = { MIME, resolvePublicPath, parseRange, etagFor, etagMatches, notModifiedSince, serveStatic };

@@ -3,7 +3,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { EventStore, emptyCounts } = require("../../server/events.js");
+const { EventStore, emptyCounts, acquireLock, processAlive } = require("../../server/events.js");
 const { tempDir } = require("./helpers.js");
 
 const fileIn = (t) => path.join(tempDir(t), "events.json");
@@ -242,4 +242,153 @@ test("동시성: 저장 도중 읽어도 파일은 언제나 온전한 JSON 이�
   await store.close();
   assert.ok(reads > 0);
   assert.equal(read(file).counts["index:call"], 301);
+});
+
+test("메모장 표시(BOM)가 붙은 파일도 그대로 읽는다", async (t) => {
+  const file = fileIn(t);
+  fs.writeFileSync(file, "\uFEFF" + JSON.stringify({ updatedAt: "2026-01-01T00:00:00.000Z", counts: { "index:call": 12 } }));
+  const logs = [];
+  const store = await new EventStore({ file, log: (e) => logs.push(e.message) }).load();
+  assert.equal(store.snapshot().pages.index.call, 12);
+  assert.deepEqual(logs, []);
+  assert.deepEqual(fs.readdirSync(path.dirname(file)), ["events.json"]);
+});
+
+test("모양이 틀린 파일(배열 등)은 따로 보관하고, 그 사실을 기록으로 알린다", async (t) => {
+  for (const text of ['{"counts":[]}', "[]", '{"counts":null}', '{"counts":3}', "null", "", "{"]) {
+    const file = fileIn(t);
+    fs.writeFileSync(file, text);
+    const logs = [];
+    const store = await new EventStore({ file, now: () => 77, log: (e) => logs.push(e.message) }).load();
+    assert.deepEqual(store.snapshot().total, { call: 0, kakao: 0 }, text);
+    assert.equal(fs.readFileSync(`${file}.corrupt-77`, "utf8"), text, text);
+    assert.equal(fs.existsSync(file), false);
+    assert.equal(logs.length, 1);
+    assert.ok(logs[0].includes("0 에서 다시 시작") && logs[0].includes("corrupt-77"), logs[0]);
+  }
+});
+
+test("저장 실패는 처음 한 번만 알리고, 다시 되면 알린 뒤 조용해진다", async (t) => {
+  let broken = true;
+  const real = fs.promises;
+  const fake = { writeFile: async (...a) => { if (broken) throw Object.assign(new Error("자리 없음"), { code: "ENOSPC" }); return real.writeFile(...a); }, rename: (...a) => real.rename(...a) };
+  const logs = [];
+  const file = fileIn(t);
+  const store = new EventStore({ file, fs: fake, retryFlushMs: 60000, log: (e) => logs.push(`${e.code || ""}|${e.message}`) });
+  for (let i = 0; i < 4; i += 1) {
+    store.record({ type: "call", page: "index" });
+    await store.flush();
+  }
+  assert.deepEqual(logs, ["ENOSPC|집계 파일 저장에 실패했습니다: 자리 없음"]);
+  assert.equal(store.lastError.code, "ENOSPC");
+  broken = false;
+  await store.flush();
+  assert.equal(store.lastError, null);
+  assert.deepEqual(logs.slice(1), ["|집계 파일 저장이 다시 정상으로 돌아왔습니다."]);
+  assert.equal(read(file).counts["index:call"], 4); // 실패하던 동안의 숫자도 빠지지 않습니다.
+  store.record({ type: "call", page: "index" });
+  await store.flush();
+  assert.equal(logs.length, 2);
+  await store.close();
+});
+
+test("저장에 실패하면 새로 누르지 않아도 잠시 뒤 스스로 다시 저장한다", async (t) => {
+  let failures = 2;
+  const real = fs.promises;
+  const fake = { writeFile: async (...a) => { if (failures > 0) { failures -= 1; throw new Error("잠깐 실패"); } return real.writeFile(...a); }, rename: (...a) => real.rename(...a) };
+  const file = fileIn(t);
+  const store = new EventStore({ file, fs: fake, flushMs: 5, retryFlushMs: 20 });
+  store.record({ type: "kakao", page: "about" });
+  for (let i = 0; i < 100 && !fs.existsSync(file); i += 1) await wait(20);
+  await store.chain;
+  assert.equal(read(file).counts["about:kakao"], 1);
+  assert.equal(store.lastError, null);
+  await store.close();
+});
+
+test("닫은 뒤에는 저장에 실패해도 다시 예약하지 않는다", async (t) => {
+  const store = new EventStore({ file: fileIn(t), fs: { writeFile: async () => { throw new Error("실패"); }, rename: async () => {} }, retryFlushMs: 1 });
+  store.record({ type: "call", page: "index" });
+  await store.close();
+  assert.equal(store.timer, null);
+  assert.equal(store.lastError.message, "실패");
+});
+
+test("임시 파일 이름은 프로세스마다 다르고, 디스크에 적힌 것을 확인한 뒤 이름을 바꾼다", async (t) => {
+  const file = fileIn(t);
+  const calls = [];
+  const fake = { writeFile: async (...a) => { calls.push(["write", ...a]); }, rename: async (...a) => { calls.push(["rename", ...a]); } };
+  const store = new EventStore({ file, fs: fake });
+  assert.equal(store.tmp, `${file}.${process.pid}.tmp`);
+  assert.equal(new EventStore({ file, tmpSuffix: "b.tmp" }).tmp, `${file}.b.tmp`);
+  store.record({ type: "call", page: "index" });
+  await store.flush();
+  assert.equal(calls[0][1], store.tmp);
+  assert.deepEqual(calls[0][3], { encoding: "utf8", flush: true });
+  assert.deepEqual(calls[1], ["rename", store.tmp, file]);
+});
+
+test("잠금: 같은 집계 파일은 한 서버만 쓴다", (t) => {
+  const file = fileIn(t);
+  const lock = `${file}.lock`;
+  const release = acquireLock(file);
+  assert.equal(fs.readFileSync(lock, "utf8"), String(process.pid));
+  assert.throws(() => acquireLock(file), (err) => err.code === "ELOCKED" && err.message.includes(String(process.pid)));
+  assert.ok(fs.existsSync(lock)); // 실패한 쪽이 남의 표시를 지우면 안 됩니다.
+  release();
+  assert.equal(fs.existsSync(lock), false);
+  const again = acquireLock(file);
+  release(); // 이미 놓은 잠금을 또 놓아도 새 주인의 표시를 지우지 않습니다.
+  assert.ok(fs.existsSync(lock));
+  again();
+  assert.equal(fs.existsSync(lock), false);
+});
+
+test("잠금: 비정상 종료로 남은 표시는 넘겨받는다", (t) => {
+  const file = fileIn(t);
+  const lock = `${file}.lock`;
+  for (const left of ["424242", "", "abc", "-5", "0", "1.5"]) {
+    fs.writeFileSync(lock, left);
+    const release = acquireLock(file, { pid: 99, isAlive: () => false });
+    assert.equal(fs.readFileSync(lock, "utf8"), "99", left);
+    release();
+  }
+  fs.writeFileSync(lock, "424242");
+  assert.throws(() => acquireLock(file, { isAlive: (pid) => pid === 424242 }), { code: "ELOCKED" });
+  assert.equal(fs.readFileSync(lock, "utf8"), "424242");
+});
+
+test("잠금: 폴더가 없는 등 다른 오류는 그대로 알리고, 서로 가로채는 경우에도 끝없이 돌지 않는다", (t) => {
+  assert.throws(() => acquireLock(path.join(tempDir(t), "none", "events.json")), { code: "ENOENT" });
+  // 표시를 읽으려는 순간 지워졌고, 다시 만들려니 또 다른 서버가 먼저 만든 경우
+  const exists = () => { throw Object.assign(new Error("있음"), { code: "EEXIST" }); };
+  let removed = 0;
+  const fake = { writeFileSync: exists, readFileSync: () => { throw new Error("사라짐"); }, rmSync: () => { removed += 1; } };
+  assert.throws(() => acquireLock("x", { fs: fake }), { code: "EEXIST" });
+  assert.equal(removed, 1);
+});
+
+test("프로세스가 살아 있는지 확인", () => {
+  assert.equal(processAlive(process.pid), true);
+  const asked = [];
+  assert.equal(processAlive(123, (pid, signal) => { asked.push([pid, signal]); }), true);
+  assert.deepEqual(asked, [[123, 0]]); // 신호 0 = 죽이지 않고 있는지만 확인
+  assert.equal(processAlive(123, () => { throw Object.assign(new Error("없음"), { code: "ESRCH" }); }), false);
+  assert.equal(processAlive(123, () => { throw Object.assign(new Error("권한"), { code: "EPERM" }); }), true);
+});
+
+test("두 서버가 한 파일을 쓰려 하면 뒤에 온 쪽은 켜지지 않아 숫자가 덮이지 않는다", async (t) => {
+  const file = fileIn(t);
+  const release = acquireLock(file);
+  const a = await new EventStore({ file, tmpSuffix: "a.tmp" }).load();
+  for (let i = 0; i < 5; i += 1) a.record({ type: "call", page: "index" });
+  assert.throws(() => acquireLock(file), { code: "ELOCKED" });
+  await a.close();
+  release();
+  const release2 = acquireLock(file);
+  const b = await new EventStore({ file, tmpSuffix: "b.tmp" }).load();
+  for (let i = 0; i < 3; i += 1) b.record({ type: "call", page: "index" });
+  await b.close();
+  release2();
+  assert.equal(read(file).counts["index:call"], 8);
 });

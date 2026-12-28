@@ -7,6 +7,7 @@
    그 밖의 GET/HEAD  홈페이지 파일 */
 const http = require("node:http");
 const crypto = require("node:crypto");
+const net = require("node:net");
 const { serveStatic } = require("./static.js");
 const { createRateLimiter } = require("./rate-limit.js");
 
@@ -75,42 +76,87 @@ function tokenMatches(given, expected) {
 }
 
 /* 다른 사이트에서 몰래 보내는 기록 요청을 막습니다.
-   브라우저가 붙이는 Origin 이 있으면, 그 주소가 우리 서버 주소와 같아야 합니다. */
-function sameOrigin(req) {
+   브라우저가 붙이는 Origin 이 있으면, 그 주소가 우리 서버 주소와 같아야 합니다.
+   - allowed: 미리 정해 둔 공개 주소 목록(예: https://duda.example)
+   - trustProxy: 앞단 프록시가 알려 주는 원래 주소(X-Forwarded-Host)도 인정 */
+function sameOrigin(req, { allowed = [], trustProxy = false } = {}) {
   const origin = req.headers.origin;
   if (origin === undefined) return true;
-  let host;
+  let url;
   try {
-    host = new URL(origin).host;
+    url = new URL(origin);
   } catch {
     return false;
   }
-  return host === req.headers.host;
+  if (url.host === req.headers.host) return true;
+  if (allowed.includes(url.origin)) return true;
+  if (trustProxy) {
+    const fwd = req.headers["x-forwarded-host"];
+    if (typeof fwd === "string" && fwd.split(",").pop().trim() === url.host) return true;
+  }
+  return false;
 }
 
-function createApp({ root, site, events, adminToken = "", trustProxy = false, rateLimit = { limit: 60, windowMs: 60000 }, log = () => {} }) {
+/* 접속 주소를 요청 제한용 이름표로 바꿉니다.
+   IPv4 는 그대로, IPv6 는 앞 64비트(한 집·한 회선 단위)로 묶습니다. 주소가 아니면 null. */
+function ipKey(value) {
+  if (typeof value !== "string") return null;
+  let addr = value.trim().replace(/%.*$/, "");
+  const mapped = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(addr);
+  if (mapped) addr = mapped[1];
+  const kind = net.isIP(addr);
+  if (kind === 4) return addr;
+  if (kind !== 6) return null;
+  const groups = (part) => (part === "" ? [] : part.replace(/\d+\.\d+\.\d+\.\d+$/, "0:0").split(":"));
+  const [head, tail] = addr.split("::");
+  const front = groups(head);
+  const back = tail === undefined ? [] : groups(tail);
+  const full = [...front, ...new Array(8 - front.length - back.length).fill("0"), ...back];
+  return `${full.slice(0, 4).map((g) => parseInt(g, 16).toString(16)).join(":")}::/64`;
+}
+
+function createApp({
+  root,
+  site,
+  events,
+  adminToken = "",
+  trustProxy = false,
+  publicOrigins = [],
+  rateLimit = { limit: 60, windowMs: 60000 },
+  authLimit = { limit: 10, windowMs: 60000 },
+  socketTimeoutMs = 60000,
+  maxConnections = 1000,
+  closeGraceMs = 5000,
+  log = () => {},
+}) {
   if (typeof root !== "string" || root === "") throw new TypeError("root 가 필요합니다");
   if (!site || !events) throw new TypeError("site 와 events 가 필요합니다");
   const limiter = createRateLimiter(rateLimit);
+  const authLimiter = createRateLimiter(authLimit); // 집계 암호를 틀린 횟수만 셉니다.
 
+  /* 손님을 구분하는 주소.
+     프록시 뒤에서는 X-Forwarded-For 의 "맨 끝" 값만 믿습니다. 맨 끝은 우리 프록시가 직접 붙인 값이고,
+     그 앞의 값들은 보내는 쪽이 마음대로 적을 수 있기 때문입니다. */
   const clientIp = (req) => {
     if (trustProxy) {
       const fwd = req.headers["x-forwarded-for"];
-      if (typeof fwd === "string" && fwd.trim() !== "") return fwd.split(",")[0].trim();
+      const key = typeof fwd === "string" ? ipKey(fwd.split(",").pop()) : null;
+      if (key) return key;
     }
-    return req.socket.remoteAddress || "unknown";
+    return ipKey(req.socket.remoteAddress) || "unknown";
   };
 
   const api = {
     "/api/health": {
-      GET: (req, res) => sendJson(res, 200, { status: "ok" }),
+      // storage: 버튼 누름 집계를 파일에 저장하는 데 문제가 없는지
+      GET: (req, res) => sendJson(res, 200, { status: "ok", storage: events.lastError ? "error" : "ok" }),
     },
     "/api/site": {
       GET: (req, res) => sendJson(res, 200, site),
     },
     "/api/events": {
       POST: async (req, res) => {
-        if (!sameOrigin(req)) return sendError(res, 403, "허용되지 않은 출처입니다");
+        if (!sameOrigin(req, { allowed: publicOrigins, trustProxy })) return sendError(res, 403, "허용되지 않은 출처입니다");
         const gate = limiter.check(clientIp(req));
         if (!gate.allowed) return sendError(res, 429, "요청이 너무 많습니다", { "Retry-After": String(gate.retryAfter) });
         let text;
@@ -136,6 +182,9 @@ function createApp({ root, site, events, adminToken = "", trustProxy = false, ra
         if (adminToken === "") return sendError(res, 404, "찾을 수 없습니다");
         const m = /^Bearer (.+)$/.exec(req.headers.authorization || "");
         if (!m || !tokenMatches(m[1], adminToken)) {
+          // 암호를 마구 넣어 보는 시도를 막습니다: 틀린 횟수가 한도를 넘으면 잠시 받지 않습니다.
+          const gate = authLimiter.check(clientIp(req));
+          if (!gate.allowed) return sendError(res, 429, "요청이 너무 많습니다", { "Retry-After": String(gate.retryAfter) });
           return sendError(res, 401, "암호가 필요합니다", { "WWW-Authenticate": 'Bearer realm="stats"' });
         }
         return sendJson(res, 200, events.snapshot());
@@ -181,17 +230,27 @@ function createApp({ root, site, events, adminToken = "", trustProxy = false, ra
   server.requestTimeout = 30000;
   server.headersTimeout = 15000;
   server.keepAliveTimeout = 5000;
+  // 받지도 보내지도 않고 멈춰 있는 연결은 끊습니다(영상을 받다 멈춘 채 자리만 차지하는 연결 등).
+  server.setTimeout(socketTimeoutMs);
+  server.maxConnections = maxConnections;
 
-  /* 서버를 닫습니다: 새 연결을 받지 않고, 남은 기록을 파일에 저장합니다. */
-  async function close() {
-    await new Promise((resolve) => {
-      server.close(() => resolve());
+  /* 서버를 닫습니다: 새 연결을 받지 않고, 남은 기록을 파일에 저장합니다.
+     처리 중인 요청은 closeGraceMs 만큼만 기다리고, 그래도 남아 있는 연결은 끊습니다. */
+  let closing = null;
+  function close() {
+    closing ??= (async () => {
+      const drained = new Promise((resolve) => server.close(() => resolve()));
       server.closeIdleConnections();
-    });
-    await events.close();
+      await events.flush(); // 기다리는 동안 강제로 꺼지더라도 지금까지의 기록은 남도록 먼저 저장
+      const timer = setTimeout(() => server.closeAllConnections(), closeGraceMs);
+      await drained;
+      clearTimeout(timer);
+      await events.close();
+    })();
+    return closing;
   }
 
   return { server, handler, close };
 }
 
-module.exports = { createApp, readBody, sameOrigin, tokenMatches, SECURITY_HEADERS, MAX_BODY, MAX_URL };
+module.exports = { createApp, readBody, sameOrigin, ipKey, tokenMatches, SECURITY_HEADERS, MAX_BODY, MAX_URL };

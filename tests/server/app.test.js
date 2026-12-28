@@ -6,7 +6,7 @@ const net = require("node:net");
 const path = require("node:path");
 const crypto = require("node:crypto");
 const { EventEmitter } = require("node:events");
-const { createApp, readBody, sameOrigin, tokenMatches, SECURITY_HEADERS, MAX_BODY, MAX_URL } = require("../../server/app.js");
+const { createApp, readBody, sameOrigin, ipKey, tokenMatches, SECURITY_HEADERS, MAX_BODY, MAX_URL } = require("../../server/app.js");
 const { EventStore } = require("../../server/events.js");
 const { SITE, startApp, rawRequest, makeRoot, pool } = require("./helpers.js");
 
@@ -25,7 +25,7 @@ test("건강 확인", async (t) => {
   assert.equal(res.status, 200);
   assert.equal(res.headers.get("content-type"), "application/json; charset=utf-8");
   assert.equal(res.headers.get("cache-control"), "no-store");
-  assert.deepEqual(await res.json(), { status: "ok" });
+  assert.deepEqual(await res.json(), { status: "ok", storage: "ok" });
   assert.equal((await fetch(`${base}/api/health/`)).status, 200); // 끝의 빗금은 눈감아 줍니다.
   assert.equal((await fetch(`${base}/api/health?x=1`)).status, 200);
 });
@@ -114,8 +114,10 @@ test("버튼 기록: 본문 크기 한도", async (t) => {
   const over = await rawRequest(port, { method: "POST", path: "/api/events", body: exact + " " });
   assert.equal(over.status, 413);
   assert.equal(over.headers.connection, "close");
-  const huge = await rawRequest(port, { method: "POST", path: "/api/events", body: "x".repeat(200000) }).catch((err) => ({ status: 413, err }));
-  assert.equal(huge.status, 413);
+  // 아주 큰 본문: 413 을 받거나, 서버가 먼저 끊어 보내던 쪽에서 연결 오류가 납니다. 다른 결과는 없어야 합니다.
+  const huge = await rawRequest(port, { method: "POST", path: "/api/events", body: "x".repeat(200000) }).catch((err) => ({ err }));
+  assert.ok(huge.status === 413 || ["ECONNRESET", "EPIPE", "ECONNABORTED"].includes(huge.err && huge.err.code), JSON.stringify([huge.status, huge.err && huge.err.code]));
+  assert.equal((await fetch(`${base}/api/health`)).status, 200);
   // 글자 수가 아니라 바이트로 셉니다(한글은 3바이트).
   const korean = await rawRequest(port, { method: "POST", path: "/api/events", body: JSON.stringify({ type: "call", page: "index", pad: "가".repeat(400) }) });
   assert.equal(korean.status, 413);
@@ -125,7 +127,7 @@ test("버튼 기록: 보내다 끊긴 요청은 조용히 버린다", async (t) 
   const { port, events, base } = await startApp(t);
   const res = await rawRequest(port, { method: "POST", path: "/api/events", headers: { "Content-Length": "500" }, body: '{"type":"call"', abortAfterWrite: true });
   assert.equal(res.aborted, true);
-  await new Promise((r) => setTimeout(r, 50));
+  await new Promise((r) => setTimeout(r, 200));
   assert.deepEqual(events.snapshot().total, { call: 0, kakao: 0 });
   assert.equal((await fetch(`${base}/api/health`)).status, 200); // 서버는 멀쩡
 });
@@ -149,6 +151,36 @@ test("출처 비교 함수", () => {
   assert.equal(sameOrigin({ headers: { host: "a.com", origin: "https://a.com.evil.com" } }), false);
   assert.equal(sameOrigin({ headers: { host: "a.com", origin: "garbage" } }), false);
   assert.equal(sameOrigin({ headers: { origin: "https://a.com" } }), false);
+  // 프록시가 Host 를 바꿔 넘기는 경우: 미리 정한 공개 주소, 또는 프록시가 알려 준 원래 주소로 판단합니다.
+  const proxied = { headers: { host: "127.0.0.1:3000", origin: "https://duda.example" } };
+  assert.equal(sameOrigin(proxied), false);
+  assert.equal(sameOrigin(proxied, { allowed: ["https://duda.example"] }), true);
+  assert.equal(sameOrigin(proxied, { allowed: ["http://duda.example"] }), false); // http 와 https 는 다른 주소
+  assert.equal(sameOrigin(proxied, { allowed: ["https://other.example"] }), false);
+  const fwd = { headers: { ...proxied.headers, "x-forwarded-host": "duda.example" } };
+  assert.equal(sameOrigin(fwd), false); // 프록시를 믿는다고 켜지 않으면 보지 않습니다.
+  assert.equal(sameOrigin(fwd, { trustProxy: true }), true);
+  assert.equal(sameOrigin({ headers: { ...proxied.headers, "x-forwarded-host": "duda.example, evil.example" } }, { trustProxy: true }), false);
+  assert.equal(sameOrigin({ headers: { ...proxied.headers, "x-forwarded-host": "evil.example, duda.example" } }, { trustProxy: true }), true);
+  assert.equal(sameOrigin(proxied, { trustProxy: true }), false);
+  assert.equal(sameOrigin({ headers: { ...proxied.headers, "x-forwarded-host": ["duda.example"] } }, { trustProxy: true }), false);
+});
+
+test("접속 주소 이름표: IPv4 는 그대로, IPv6 는 앞 64비트로 묶는다", () => {
+  assert.equal(ipKey("1.2.3.4"), "1.2.3.4");
+  assert.equal(ipKey(" 1.2.3.4 "), "1.2.3.4");
+  assert.equal(ipKey("::ffff:1.2.3.4"), "1.2.3.4");
+  assert.equal(ipKey("::FFFF:1.2.3.4"), "1.2.3.4");
+  assert.equal(ipKey("2001:db8:1:2:3:4:5:6"), "2001:db8:1:2::/64");
+  assert.equal(ipKey("2001:0DB8:0001:0002:ffff:ffff:ffff:ffff"), "2001:db8:1:2::/64");
+  assert.equal(ipKey("2001:db8::1"), "2001:db8:0:0::/64");
+  assert.equal(ipKey("::1"), "0:0:0:0::/64");
+  assert.equal(ipKey("::"), "0:0:0:0::/64");
+  assert.equal(ipKey("fe80::1%eth0"), "fe80:0:0:0::/64");
+  assert.equal(ipKey("2001:db8:1:2::"), "2001:db8:1:2::/64");
+  assert.equal(ipKey("64:ff9b::1.2.3.4"), "64:ff9b:0:0::/64");
+  assert.equal(ipKey("1:2:3:4:5:6:1.2.3.4"), "1:2:3:4::/64");
+  for (const bad of [undefined, null, 7, "", "spoof1", "1.2.3", "1.2.3.4.5", "999.1.1.1", "x".repeat(20000), "1.2.3.4, 5.6.7.8", "<script>"]) assert.equal(ipKey(bad), null, String(bad).slice(0, 20));
 });
 
 test("버튼 기록: 같은 곳에서 너무 많이 보내면 429", async (t) => {
@@ -166,11 +198,20 @@ test("버튼 기록: 같은 곳에서 너무 많이 보내면 429", async (t) =>
 test("프록시 뒤에서는 전달받은 주소로 손님을 구분한다", async (t) => {
   const on = await startApp(t, { trustProxy: true, rateLimit: { limit: 1, windowMs: 60000 } });
   const ev = { type: "call", page: "index" };
-  assert.equal((await post(on.base, ev, { "X-Forwarded-For": "1.1.1.1, 9.9.9.9" })).status, 204);
+  // 맨 끝 값(우리 프록시가 붙인 값)만 봅니다. 앞쪽 값은 보내는 쪽이 지어낼 수 있습니다.
+  assert.equal((await post(on.base, ev, { "X-Forwarded-For": "9.9.9.9, 1.1.1.1" })).status, 204);
   assert.equal((await post(on.base, ev, { "X-Forwarded-For": "1.1.1.1" })).status, 429);
+  for (let i = 0; i < 20; i += 1) assert.equal((await post(on.base, ev, { "X-Forwarded-For": `spoof${i}, 7.7.7.${i}, 1.1.1.1` })).status, 429, "앞쪽 값을 바꿔도 한도를 피할 수 없다");
   assert.equal((await post(on.base, ev, { "X-Forwarded-For": "2.2.2.2" })).status, 204);
-  assert.equal((await post(on.base, ev, { "X-Forwarded-For": "  " })).status, 204); // 비어 있으면 실제 연결 주소
+  // 같은 IPv6 회선(/64)은 한 손님으로 봅니다.
+  assert.equal((await post(on.base, ev, { "X-Forwarded-For": "2001:db8:1:2::1" })).status, 204);
+  assert.equal((await post(on.base, ev, { "X-Forwarded-For": "2001:db8:1:2:aaaa:bbbb:cccc:dddd" })).status, 429);
+  assert.equal((await post(on.base, ev, { "X-Forwarded-For": "2001:db8:1:3::1" })).status, 204);
+  // 주소가 아닌 값·빈 값이면 실제 연결 주소로 구분합니다(이름표가 끝없이 늘지 않습니다).
+  assert.equal((await post(on.base, ev, { "X-Forwarded-For": "  " })).status, 204);
   assert.equal((await post(on.base, ev)).status, 429);
+  assert.equal((await post(on.base, ev, { "X-Forwarded-For": "x".repeat(5000) })).status, 429);
+  assert.equal((await post(on.base, ev, { "X-Forwarded-For": "1.1.1.1, garbage" })).status, 429);
   const off = await startApp(t, { rateLimit: { limit: 1, windowMs: 60000 } });
   assert.equal((await post(off.base, ev, { "X-Forwarded-For": "1.1.1.1" })).status, 204);
   assert.equal((await post(off.base, ev, { "X-Forwarded-For": "2.2.2.2" })).status, 429); // 믿지 않으면 머리말로 속일 수 없습니다.
@@ -179,7 +220,7 @@ test("프록시 뒤에서는 전달받은 주소로 손님을 구분한다", asy
 test("연결 주소를 알 수 없을 때도 동작한다", async (t) => {
   const root = makeRoot(t);
   let recorded = 0;
-  const app = createApp({ root, site: SITE, events: { record: () => { recorded += 1; return true; }, snapshot: () => ({}), close: async () => {} } });
+  const app = createApp({ root, site: SITE, events: { record: () => { recorded += 1; return true; }, snapshot: () => ({}), flush: async () => {}, close: async () => {} } });
   const req = Object.assign(new EventEmitter(), { method: "POST", url: "/api/events", headers: {}, socket: {} });
   const res = Object.assign(new EventEmitter(), { req, headers: {}, headersSent: false, setHeader() {}, writeHead(s) { this.status = s; this.headersSent = true; }, end() { this.emit("done"); } });
   const done = new Promise((r) => res.once("done", r));
@@ -198,15 +239,16 @@ test("집계: 암호를 정하지 않으면 없는 주소처럼 보인다", asyn
 });
 
 test("집계: 암호가 맞아야 볼 수 있다", async (t) => {
-  const { base, port } = await startApp(t, { adminToken: "s3cret-토큰" });
-  for (const auth of [undefined, "", "Bearer", "Bearer ", "Bearer wrong", "bearer s3cret-토큰", "Basic s3cret-토큰", "Bearer s3cret-토큰 ", "Bearer s3cret"]) {
-    const res = await rawRequest(port, { path: "/api/stats", headers: auth === undefined ? {} : { Authorization: Buffer.from(auth, "utf8").toString("latin1") } });
+  const { port } = await startApp(t, { adminToken: "s3cret-Token_42", authLimit: { limit: 1000, windowMs: 60000 } });
+  const ask = (auth) => rawRequest(port, { path: "/api/stats", headers: auth === undefined ? {} : { Authorization: auth } });
+  // 먼저 맞는 암호가 통하는 것을 확인해야, 아래의 "틀린 경우"가 정말 암호 때문에 막힌 것임을 알 수 있습니다.
+  assert.equal((await ask("Bearer s3cret-Token_42")).status, 200);
+  for (const auth of [undefined, "", "Bearer", "Bearer ", "Bearer wrong", "bearer s3cret-Token_42", "BEARER s3cret-Token_42", "Basic s3cret-Token_42", "Bearer  s3cret-Token_42", "Bearer s3cret-Token_42x", "Bearer s3cret-Token_4", "Bearer S3CRET-TOKEN_42", "s3cret-Token_42", "Bearer s3cret-Token_42, Bearer x"]) {
+    const res = await ask(auth);
     assert.equal(res.status, 401, String(auth));
     assert.equal(res.headers["www-authenticate"], 'Bearer realm="stats"');
     assert.ok(!res.body.toString().includes("pages"));
   }
-  const ok = await rawRequest(port, { path: "/api/stats", headers: { Authorization: Buffer.from("Bearer s3cret-토큰", "utf8").toString("latin1") } });
-  assert.equal(ok.status, 401); // 머리말은 라틴 글자로만 오므로 한글 암호는 맞지 않습니다 → 영문 암호를 쓰세요.
   const ascii = await startApp(t, { adminToken: "abc123" });
   const good = await fetch(`${ascii.base}/api/stats`, { headers: { Authorization: "Bearer abc123" } });
   assert.equal(good.status, 200);
@@ -255,7 +297,7 @@ test("본문 읽기: 한도·끊김·오류", async () => {
 
 test("처리 중 예외가 나면 500 을 주고 기록을 남기며 서버는 계속 돈다", async (t) => {
   const logged = [];
-  const events = { record: () => { throw new Error("내부 고장"); }, snapshot: () => { throw new Error("집계 고장"); }, close: async () => {} };
+  const events = { record: () => { throw new Error("내부 고장"); }, snapshot: () => { throw new Error("집계 고장"); }, flush: async () => {}, close: async () => {} };
   const { base } = await startApp(t, { events, adminToken: "tok", log: (err) => logged.push(err.message) });
   const res = await post(base, { type: "call", page: "index" });
   assert.equal(res.status, 500);
@@ -268,7 +310,7 @@ test("처리 중 예외가 나면 500 을 주고 기록을 남기며 서버는 �
 });
 
 test("이미 머리말을 보낸 뒤 예외가 나면 연결을 끊는다(기록 함수가 없어도 됨)", async (t) => {
-  const app = createApp({ root: makeRoot(t), site: SITE, events: { record: () => true, snapshot: () => ({}), close: async () => {} } });
+  const app = createApp({ root: makeRoot(t), site: SITE, events: { record: () => true, snapshot: () => ({}), flush: async () => {}, close: async () => {} } });
   let destroyed = false;
   const res = { headersSent: true, setHeader() { throw new Error("이미 보냄"); }, destroy() { destroyed = true; } };
   app.handler({ method: "GET", url: "/", headers: {}, socket: {} }, res);
@@ -298,7 +340,7 @@ test("깨진 HTTP 요청에도 서버가 죽지 않는다", async (t) => {
   assert.match(await send("NOT HTTP\r\n\r\n"), /^HTTP\/1\.1 400/);
   assert.match(await send("GET /\x00 HTTP/1.1\r\nHost: x\r\n\r\n"), /^HTTP\/1\.1 400/);
   assert.match(await send("GET http://other.example/index.html HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n"), /^HTTP\/1\.1 404/);
-  assert.match(await send("GET * HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n"), /^HTTP\/1\.1 (400|404)/);
+  assert.match(await send("GET * HTTP/1.1\r\nHost: x\r\nConnection: close\r\n\r\n"), /^HTTP\/1\.1 404/);
   assert.equal((await fetch(`${base}/api/health`)).status, 200);
 });
 
@@ -392,4 +434,109 @@ test("동시성: 서버 두 번 켰다 꺼도 기록이 이어진다(재시작)"
     await close();
     assert.equal(JSON.parse(fs.readFileSync(file, "utf8")).counts["index:call"], round * 100);
   }
+});
+
+test("집계: 암호를 여러 번 틀리면 잠시 받지 않는다(맞는 암호는 계속 통한다)", async (t) => {
+  const { base } = await startApp(t, { adminToken: "right-token-123456", authLimit: { limit: 3, windowMs: 60000 } });
+  const ask = (token) => fetch(`${base}/api/stats`, { headers: { Authorization: `Bearer ${token}` } });
+  for (let i = 0; i < 3; i += 1) assert.equal((await ask(`guess${i}`)).status, 401);
+  const blocked = await ask("guess-more");
+  assert.equal(blocked.status, 429);
+  assert.equal(blocked.headers.get("retry-after"), "60");
+  assert.equal((await ask("right-token-123456")).status, 200);
+  assert.equal((await post(base, { type: "call", page: "index" })).status, 204); // 버튼 기록 한도와는 따로 셉니다.
+});
+
+test("건강 확인: 집계 저장이 실패하고 있으면 storage 가 error 로 보인다", async (t) => {
+  const { base, events } = await startApp(t);
+  events.lastError = new Error("디스크 고장");
+  const body = await (await fetch(`${base}/api/health`)).json();
+  assert.deepEqual(body, { status: "ok", storage: "error" });
+  assert.ok(!JSON.stringify(body).includes("디스크")); // 속사정은 내보내지 않습니다.
+  events.lastError = null;
+});
+
+test("프록시가 Host 를 바꿔 넘겨도 공개 주소를 정해 두면 버튼 기록을 받는다", async (t) => {
+  const { port } = await startApp(t, { publicOrigins: ["https://duda.example"] });
+  const send = (origin) => rawRequest(port, { method: "POST", path: "/api/events", headers: { Origin: origin, Host: "127.0.0.1:3000" }, body: '{"type":"call","page":"index"}' });
+  assert.equal((await send("https://duda.example")).status, 204);
+  assert.equal((await send("https://evil.example")).status, 403);
+  const viaProxy = await startApp(t, { trustProxy: true });
+  const res = await rawRequest(viaProxy.port, { method: "POST", path: "/api/events", headers: { Origin: "https://duda.example", Host: "127.0.0.1:3000", "X-Forwarded-Host": "duda.example", "X-Forwarded-For": "8.8.8.8" }, body: '{"type":"call","page":"index"}' });
+  assert.equal(res.status, 204);
+});
+
+/* 큰 파일을 달라고 해 놓고 받지 않는 연결을 만듭니다. */
+function stalledClients(port, count, file) {
+  return Promise.all(Array.from({ length: count }, () => new Promise((resolve) => {
+    const sock = net.connect(port, "127.0.0.1", () => {
+      sock.write(`GET /images/${file} HTTP/1.1\r\nHost: x\r\n\r\n`);
+      sock.pause(); // 받지 않고 멈춰 있습니다.
+      setTimeout(() => resolve(sock), 150);
+    });
+    sock.on("error", () => {});
+  })));
+}
+const waitClosed = (sock, ms) => new Promise((resolve) => {
+  if (sock.destroyed) return resolve(true);
+  const timer = setTimeout(() => resolve(false), ms);
+  sock.once("close", () => { clearTimeout(timer); resolve(true); });
+  sock.resume(); // 끊겼는지 알려면 다시 읽어야 합니다.
+  return undefined;
+});
+
+test("받다가 멈춘 연결이 있어도 서버 닫기는 정해 둔 시간 안에 끝나고 기록은 저장된다", async (t) => {
+  const root = makeRoot(t);
+  fs.writeFileSync(path.join(root, "images", "big.mp4"), Buffer.alloc(40 * 1024 * 1024, 1));
+  const { base, port, close } = await startApp(t, { root, closeGraceMs: 300 });
+  const socks = await stalledClients(port, 20, "big.mp4");
+  t.after(() => socks.forEach((s) => s.destroy()));
+  assert.equal((await post(base, { type: "kakao", page: "about" })).status, 204);
+  const began = Date.now();
+  const first = close();
+  await first;
+  assert.ok(Date.now() - began < 5000, `닫는 데 ${Date.now() - began}ms`);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(root, "data", "events.json"), "utf8")).counts["about:kakao"], 1);
+  await assert.rejects(fetch(`${base}/api/health`));
+});
+
+test("서버 닫기를 두 번 불러도 한 번만 닫는다", async (t) => {
+  const { app } = await startApp(t);
+  const a = app.close();
+  const b = app.close();
+  assert.equal(a, b);
+  await a;
+  assert.equal(app.close(), a);
+});
+
+test("받지도 보내지도 않고 멈춘 연결은 서버가 끊는다", async (t) => {
+  const root = makeRoot(t);
+  fs.writeFileSync(path.join(root, "images", "big.mp4"), Buffer.alloc(40 * 1024 * 1024, 1));
+  const { base, port } = await startApp(t, { root, socketTimeoutMs: 300 });
+  const socks = await stalledClients(port, 5, "big.mp4");
+  t.after(() => socks.forEach((s) => s.destroy()));
+  const idle = await new Promise((resolve) => { const s = net.connect(port, "127.0.0.1", () => resolve(s)); }); // 아무것도 보내지 않는 연결
+  t.after(() => idle.destroy());
+  await new Promise((r) => setTimeout(r, 1500));
+  assert.equal(await waitClosed(idle, 2000), true);
+  assert.equal((await fetch(`${base}/api/health`)).status, 200);
+  const server = (await startApp(t, { root })).app.server;
+  assert.equal(server.timeout, 60000); // 기본값
+  assert.equal(server.maxConnections, 1000);
+});
+
+test("동시에 받는 연결 수에 한도가 있다", async (t) => {
+  const { port, app } = await startApp(t, { maxConnections: 3 });
+  assert.equal(app.server.maxConnections, 3);
+  const open = () => new Promise((resolve) => {
+    const s = net.connect(port, "127.0.0.1");
+    let closed = false;
+    s.on("close", () => { closed = true; });
+    s.on("error", () => {});
+    setTimeout(() => resolve({ s, closed: () => closed }), 250);
+  });
+  const conns = [];
+  for (let i = 0; i < 6; i += 1) conns.push(await open());
+  t.after(() => conns.forEach((c) => c.s.destroy()));
+  assert.equal(conns.filter((c) => !c.closed()).length, 3);
 });
