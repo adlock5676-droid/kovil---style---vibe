@@ -2086,3 +2086,12 @@ html:not(.js) .tally__text em { background-size: 100% 100%; }
 }
 /* 스크립트가 돌지 않는 화면에서는 차례로 켜지는 효과 없이 바로 보여 줍니다. */
 html:not(.js) .flow::after, html:not(.js) .flow__step > *, html:not(.js) .flow .svc__ico, html:not(.js) .flow .svc__ico svg, html:not(.js) .tally__line, html:not(.js) .tally__text em { transition: none; }
+
+/* 견적 카드 뉴스: 휴대전화(옆으로 넘기는 줄)에서는 스스로 옆으로 흐릅니다. PC(3×3 모눈)에서는 흐름용으로 덧붙인 카드를 숨겨 원래 9장만 보입니다. */
+@media (min-width: 901px) {
+  .qcards > [aria-hidden="true"] { display: none; }
+}
+@media (max-width: 900px) {
+  .qcards.is-auto { scroll-snap-type: none; padding-left: 0; padding-right: 0; }
+  .qcards.is-auto .qcard { scroll-snap-align: none; }
+}
