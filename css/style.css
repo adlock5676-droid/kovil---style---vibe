@@ -2140,3 +2140,7 @@ html:not(.js) .flow::after, html:not(.js) .flow__step > *, html:not(.js) .flow .
   .qcards, .who__cols, .rcards { flex-wrap: wrap; overflow: visible; }
   [data-auto] > [aria-hidden="true"] { display: none; }
 }
+
+/* 맨 아래 개인정보처리방침 링크 */
+.footer__link { display: inline-block; padding: 12px 0; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.footer__link:hover { color: #fff; }
