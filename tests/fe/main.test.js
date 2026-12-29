@@ -913,3 +913,54 @@ test("모든 페이지: 번호 자리가 있는 링크에는 스크립트 없이
   }
   assert.ok(found >= 16, String(found)); // 페이지마다 적어도 헤더·아래 바 두 곳
 });
+
+test("사진 자리: 자동으로 흐르는 줄의 복제 카드에도 같은 사진이 들어가고, 복제본에는 설명을 달지 않는다", () => {
+  const env = start('<!DOCTYPE html><body><ul data-auto><li><div class="bg" data-img="images/a.jpg" data-alt="현장"></div></li></ul><div id="o" data-img="images/b.jpg"></div></body>');
+  const boxes = Array.from(env.doc.querySelectorAll('[data-img="images/a.jpg"]'));
+  assert.equal(boxes.length, 3);
+  env.images[0].onload();
+  boxes.forEach((box) => assert.equal(box.classList.contains("has-img"), true));
+  assert.equal(boxes[0].getAttribute("aria-label"), "현장");
+  assert.equal(boxes[1].hasAttribute("aria-label"), false);
+  assert.equal($(env, "#o").classList.contains("has-img"), false);
+});
+
+test("모바일 메뉴: 메뉴 바깥을 누르면 닫히고, 닫혀 있을 때는 아무 일도 없다", () => {
+  const env = start('<!DOCTYPE html><body><nav class="nav"><a href="#a">a</a><span id="in">x</span></nav><button class="menu-btn"></button><p id="out">밖</p></body>');
+  const nav = $(env, ".nav");
+  $(env, "#out").click();
+  assert.equal(nav.classList.contains("is-open"), false);
+  $(env, ".menu-btn").click();
+  assert.equal(nav.classList.contains("is-open"), true);
+  $(env, "#in").click();
+  assert.equal(nav.classList.contains("is-open"), true);
+  $(env, "#out").click();
+  assert.equal(nav.classList.contains("is-open"), false);
+});
+
+test("모바일 메뉴: 키보드로 열면 첫 링크로 초점이 가고, 초점이 메뉴 밖으로 나가면 닫힌다", () => {
+  const env = start('<!DOCTYPE html><body><nav class="nav"><a id="a1" href="#a">a</a><a id="a2" href="#b">b</a></nav><button class="menu-btn"></button><a id="out" href="#c">밖</a></body>');
+  const nav = $(env, ".nav");
+  const btn = $(env, ".menu-btn");
+  const focusout = (to) => nav.dispatchEvent(new env.win.FocusEvent("focusout", { bubbles: true, relatedTarget: to }));
+  focusout($(env, "#out")); // 닫혀 있을 때는 아무 일 없음
+  assert.equal(btn.getAttribute("aria-expanded"), null);
+  btn.dispatchEvent(new env.win.MouseEvent("click", { bubbles: true, detail: 1 })); // 마우스·손가락으로 열면 초점은 그대로
+  assert.equal(nav.classList.contains("is-open"), true);
+  assert.notEqual(env.doc.activeElement, $(env, "#a1"));
+  btn.dispatchEvent(new env.win.MouseEvent("click", { bubbles: true, detail: 1 }));
+  btn.dispatchEvent(new env.win.MouseEvent("click", { bubbles: true, detail: 0 })); // 키보드로 열기
+  assert.equal(env.doc.activeElement, $(env, "#a1"));
+  focusout($(env, "#a2")); // 메뉴 안에서 이동
+  focusout(btn); // 버튼으로 이동
+  focusout(null); // 창 밖으로 이동
+  assert.equal(nav.classList.contains("is-open"), true);
+  focusout($(env, "#out"));
+  assert.equal(nav.classList.contains("is-open"), false);
+});
+
+test("모바일 메뉴: 링크가 없는 메뉴를 키보드로 열어도 오류가 없다", () => {
+  const env = start('<!DOCTYPE html><body><nav class="nav"><span>x</span></nav><button class="menu-btn"></button></body>');
+  $(env, ".menu-btn").click();
+  assert.equal($(env, ".nav").classList.contains("is-open"), true);
+});

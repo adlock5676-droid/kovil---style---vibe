@@ -1317,7 +1317,6 @@ body { background: #fff; color: var(--ink); }
   .step4 { min-height: 230px; padding: 28px 20px 36px; }
   .step4:not(:last-child)::after { top: auto; bottom: -37px; right: 50%; margin: 0 -22px 0 0; transform: rotate(90deg); }
 }
-@media (max-width: 900px) { .step4:has(.step4__media:not(.has-video)) { padding-bottom: 76px; } }
 
 /* 후기 카드: 네이버 예약 고객 표시 */
 .rcard__naver { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 5px; border-radius: 8px; background: #e8f8ee; color: #0a8a3c; font-size: 13px; font-weight: 700; white-space: nowrap; }
@@ -2099,3 +2098,45 @@ html:not(.js) .flow::after, html:not(.js) .flow__step > *, html:not(.js) .flow .
 /* 후기 칸: 대화 화면을 사진으로 넣은 경우 */
 .talk--shot { background: #b2c7d9; }
 .talk--shot img { display: block; width: 100%; height: auto; }
+
+/* ── 화면 검토 3라운드: 줄바꿈·글씨 대비 ── */
+/* 복제된 카드에는 사진 안내 글씨를 보이지 않습니다. */
+.qcard[aria-hidden="true"] .slot__label { display: none; }
+/* 전화 버튼 안의 "24시간 상담"은 한 줄로, 글씨는 더 진하게 */
+.tally__call small { white-space: nowrap; color: #1f7391; }
+/* 사진 사이 흰 틈 위에 놓이는 흰 글씨가 읽히도록 그림자를 진하게 */
+.qmore__pill { text-shadow: 0 0 2px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.85), 0 2px 16px rgba(0, 0, 0, 0.7); }
+/* 후기 카드의 이름과 날짜는 각각 한 줄로, 자리가 모자라면 날짜가 아랫줄로 */
+.rcard__who { flex-wrap: wrap; }
+.rcard__who b, .rcard__who span { white-space: nowrap; }
+/* 가격표의 흐린 글씨를 읽을 수 있는 진하기로 */
+.dzrow__num del, .dzrow__num small { color: #5f6b7e; }
+/* 마지막 줄에 한두 낱말만 남지 않도록 줄 길이를 고르게 */
+.who__count, .talks__sub, .talks__title, .hlcopy, .bridge, .plainhead p, .vow__creed li,
+.svc__title, .svc__sub, .spscope__call, .spscope__note, .askrow li, .trust__title strong, .dzhero__note { text-wrap: balance; }
+.note__story p { text-wrap: pretty; }
+/* 341~389px 폰: "24시간 상담"을 한 줄로 두고도 전화 버튼이 넘치지 않게 조금 줄입니다. */
+@media (min-width: 341px) and (max-width: 389px) {
+  .tally__call { gap: 6px; padding-right: 12px; }
+  .tally__call small { padding-right: 6px; font-size: 11.5px; }
+  .tally__call span { font-size: clamp(13px, 4.5vw, 20px); }
+}
+
+/* ── 화면 검토 4라운드 ── */
+.nb { white-space: nowrap; }
+/* 영상·사진이 뜨기 전이나 못 불러왔을 때, 작업용 안내 글씨가 손님에게 보이지 않게 합니다. */
+.step4__media .slot__label, .onoff__media .slot__label, .uflow__media .slot__label, .ba__media .slot__label, .qcard__bg .slot__label { display: none; }
+.qmore__pill > span { text-wrap: balance; }
+/* 움직임 줄이기를 켠 기기: 흐르지 않는 팀 소개 줄을 다 볼 수 있게 합니다. */
+@media (prefers-reduced-motion: reduce) {
+  .who__cols { -webkit-mask-image: none; mask-image: none; cursor: auto; scrollbar-width: thin; }
+  .who__cols::-webkit-scrollbar { display: block; height: 6px; }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 901px) {
+  .who__cols { flex-wrap: wrap; justify-content: center; overflow: visible; }
+}
+/* 인쇄: 옆으로 흐르는 줄을 모두 펼치고 복제본은 뺍니다. */
+@media print {
+  .qcards, .who__cols, .rcards { flex-wrap: wrap; overflow: visible; }
+  [data-auto] > [aria-hidden="true"] { display: none; }
+}

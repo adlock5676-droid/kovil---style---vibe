@@ -168,12 +168,30 @@
         if (open && header) header.classList.add("is-solid");
         else onScroll();
       };
-      menuBtn.addEventListener("click", () => setOpen(!nav.classList.contains("is-open")));
+      menuBtn.addEventListener("click", (e) => {
+        const open = !nav.classList.contains("is-open");
+        setOpen(open);
+        // 키보드(Enter·Space)로 열었을 때는 초점을 메뉴의 첫 링크로 옮깁니다.
+        const first = nav.querySelector("a");
+        if (open && e.detail === 0 && first) first.focus();
+      });
+      // 초점이 메뉴 밖(버튼 제외)으로 나가면 닫습니다.
+      nav.addEventListener("focusout", (e) => {
+        if (!nav.classList.contains("is-open")) return;
+        const to = e.relatedTarget;
+        if (to && !nav.contains(to) && to !== menuBtn) setOpen(false);
+      });
       nav.addEventListener("click", (e) => {
         if (e.target.closest("a")) setOpen(false);
       });
       doc.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && nav.classList.contains("is-open")) setOpen(false);
+      });
+      // 메뉴 바깥을 누르면 닫습니다.
+      doc.addEventListener("click", (e) => {
+        if (!nav.classList.contains("is-open")) return;
+        if (nav.contains(e.target) || menuBtn.contains(e.target)) return;
+        setOpen(false);
       });
     }
 
@@ -195,12 +213,16 @@
       if (!src) return;
       const img = new win.Image();
       img.onload = () => {
-        el.style.backgroundImage = 'url("' + src.replace(/["\\\n\r]/g, "") + '")';
-        el.classList.add("has-img");
-        if (el.dataset.alt) {
-          el.setAttribute("role", "img");
-          el.setAttribute("aria-label", el.dataset.alt);
-        }
+        // 자동으로 흐르는 줄은 카드를 복제해 붙이므로, 같은 사진을 쓰는 복제본에도 함께 넣습니다.
+        doc.querySelectorAll("[data-img]").forEach((box) => {
+          if (box.dataset.img !== src) return;
+          box.style.backgroundImage = 'url("' + src.replace(/["\\\n\r]/g, "") + '")';
+          box.classList.add("has-img");
+          if (box.dataset.alt && !box.closest('[aria-hidden="true"]')) {
+            box.setAttribute("role", "img");
+            box.setAttribute("aria-label", box.dataset.alt);
+          }
+        });
       };
       img.src = src;
     });
