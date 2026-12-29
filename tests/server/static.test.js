@@ -342,6 +342,7 @@ test("검색엔진용 파일: 맨 위 폴더의 sitemap.xml 과 robots.txt 만 �
   fs.writeFileSync(path.join(root, "notes.txt"), "x");
   assert.equal(resolvePublicPath(root, "/sitemap.xml").type, "application/xml; charset=utf-8");
   assert.equal(resolvePublicPath(root, "/robots.txt").type, "text/plain; charset=utf-8");
+  assert.equal(resolvePublicPath(root, "/favicon.ico").type, "image/x-icon");
   for (const url of ["/other.xml", "/notes.txt", "/images/sitemap.xml", "/Sitemap.xml"]) assert.equal(resolvePublicPath(root, url), null, url);
   fs.rmSync(root, { recursive: true, force: true });
 });

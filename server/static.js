@@ -24,7 +24,7 @@ const MIME = {
 };
 const PUBLIC_DIRS = new Set(["css", "js", "images"]);
 // 검색엔진이 맨 위 폴더에서 찾는 파일. 이 이름만 예외로 내보냅니다.
-const ROOT_FILES = { "sitemap.xml": "application/xml; charset=utf-8", "robots.txt": "text/plain; charset=utf-8" };
+const ROOT_FILES = { "sitemap.xml": "application/xml; charset=utf-8", "robots.txt": "text/plain; charset=utf-8", "favicon.ico": "image/x-icon" };
 // 폴더·파일 이름에 허용하는 글자. 점으로 시작하거나 끝나는 이름, 콜론·역슬래시가 든 이름은 받지 않습니다.
 const SEGMENT_RE = /^[A-Za-z0-9_][A-Za-z0-9._-]*$/;
 // 윈도우가 장치 이름으로 쓰는 이름(CON, NUL, COM1 …)은 확장자가 붙어도 파일로 다루지 않습니다.
