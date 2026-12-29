@@ -23,6 +23,8 @@ const MIME = {
   ".woff2": "font/woff2",
 };
 const PUBLIC_DIRS = new Set(["css", "js", "images"]);
+// 검색엔진이 맨 위 폴더에서 찾는 파일. 이 이름만 예외로 내보냅니다.
+const ROOT_FILES = { "sitemap.xml": "application/xml; charset=utf-8", "robots.txt": "text/plain; charset=utf-8" };
 // 폴더·파일 이름에 허용하는 글자. 점으로 시작하거나 끝나는 이름, 콜론·역슬래시가 든 이름은 받지 않습니다.
 const SEGMENT_RE = /^[A-Za-z0-9_][A-Za-z0-9._-]*$/;
 // 윈도우가 장치 이름으로 쓰는 이름(CON, NUL, COM1 …)은 확장자가 붙어도 파일로 다루지 않습니다.
@@ -41,6 +43,7 @@ function resolvePublicPath(root, urlPath) {
   const segs = decoded.slice(1).split("/");
   if (segs.some((s) => !SEGMENT_RE.test(s) || s.endsWith(".") || RESERVED_RE.test(s))) return null;
   let ext = path.posix.extname(segs[segs.length - 1]).toLowerCase();
+  if (segs.length === 1 && Object.hasOwn(ROOT_FILES, segs[0])) return { file: path.join(root, segs[0]), ext, type: ROOT_FILES[segs[0]] };
   if (segs.length === 1) {
     // 맨 위 폴더: /about 처럼 확장자가 없으면 .html 을 붙이고, .html 만 내보냅니다.
     if (ext === "") {
@@ -113,7 +116,7 @@ async function serveStatic(req, res, root, urlPath) {
 
   const etag = etagFor(stat);
   const headers = {
-    "Content-Type": MIME[target.ext],
+    "Content-Type": target.type || MIME[target.ext],
     "Cache-Control": target.ext === ".html" ? "no-cache" : "public, max-age=3600",
     ETag: etag,
     "Last-Modified": stat.mtime.toUTCString(),

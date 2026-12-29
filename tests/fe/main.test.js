@@ -800,7 +800,7 @@ test("모든 페이지: boot.js 는 머리에서, 규칙·본 스크립트는 �
     const head = html.slice(0, html.indexOf("</head>"));
     assert.ok(head.includes('<script src="js/boot.js"></script>'), page);
     assert.equal(html.split("js/boot.js").length, 2, page);
-    assert.ok(!/<script(?![^>]*\bsrc=)[^>]*>/.test(html), page + ": 페이지 안에 직접 쓴 스크립트는 보안 정책(CSP)에 막힙니다");
+    assert.ok(!/<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>/.test(html), page + ": 페이지 안에 직접 쓴 스크립트는 보안 정책(CSP)에 막힙니다");
     // 스크립트가 돌지 않아도 전화 버튼이 빈 상자로 남지 않습니다.
     for (const m of html.matchAll(/<a\b[^>]*data-phone data-phone-text[^>]*>([^<]*)<\/a>/g)) assert.equal(m[1], "전화 상담", page);
     assert.ok(!html.includes('href="#" data-phone'), page);

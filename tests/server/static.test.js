@@ -333,3 +333,15 @@ test("요청 두 개를 겹쳐 보내고(파이프라인) 받지 않은 채 끊�
   const open = await new Promise((resolve) => app.server.getConnections((err, n) => resolve(n)));
   assert.ok(open <= 2, `남은 연결 ${open}`);
 });
+
+test("검색엔진용 파일: 맨 위 폴더의 sitemap.xml 과 robots.txt 만 예외로 내보낸다", async () => {
+  const root = fs.mkdtempSync(path.join(require("node:os").tmpdir(), "duda-seo-"));
+  fs.writeFileSync(path.join(root, "sitemap.xml"), "<urlset></urlset>");
+  fs.writeFileSync(path.join(root, "robots.txt"), "User-agent: *");
+  fs.writeFileSync(path.join(root, "other.xml"), "x");
+  fs.writeFileSync(path.join(root, "notes.txt"), "x");
+  assert.equal(resolvePublicPath(root, "/sitemap.xml").type, "application/xml; charset=utf-8");
+  assert.equal(resolvePublicPath(root, "/robots.txt").type, "text/plain; charset=utf-8");
+  for (const url of ["/other.xml", "/notes.txt", "/images/sitemap.xml", "/Sitemap.xml"]) assert.equal(resolvePublicPath(root, url), null, url);
+  fs.rmSync(root, { recursive: true, force: true });
+});

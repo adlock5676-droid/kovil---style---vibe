@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://adlock5676-droid.github.io/kovil---style---vibe/sitemap.xml
