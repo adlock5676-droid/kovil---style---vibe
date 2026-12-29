@@ -7,7 +7,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const root = path.join(__dirname, "..");
-const DEFAULT_BASE = "https://adlock5676-droid.github.io/kovil---style---vibe";
+const DEFAULT_BASE = "https://dudaclean.co.kr";
 const base = (process.argv[2] || DEFAULT_BASE).replace(/\/+$/, "");
 if (!/^https:\/\/[^\s"<>]+$/.test(base)) {
   console.error("주소는 https:// 로 시작해야 합니다: " + base);
