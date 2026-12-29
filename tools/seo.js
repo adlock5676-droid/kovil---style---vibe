@@ -20,6 +20,11 @@ const urlOf = (page) => (page === "index" || page === "about" ? base + "/" : `${
 const site = JSON.parse(fs.readFileSync(path.join(root, "data", "site.json"), "utf8"));
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
+// 검색엔진이 "사이트 주인이 맞는지" 확인할 때 쓰는 코드. 첫 화면에만 넣습니다.
+const VERIFY = {
+  "naver-site-verification": "588fe56c8b28d86da24b86d61ccf7c13ba600cc8",
+};
+
 const START = "  <!-- 검색·공유 정보: tools/seo.js 가 만듭니다. 직접 고치지 마세요. -->";
 const END = "  <!-- /검색·공유 정보 -->";
 
@@ -45,6 +50,8 @@ for (const page of PAGES) {
     `  <meta name="twitter:card" content="summary_large_image">`,
   ];
   if (page === "index") {
+    // 검색엔진의 사이트 소유 확인 코드
+    for (const [name, code] of Object.entries(VERIFY)) lines.push(`  <meta name="${name}" content="${code}">`);
     const data = {
       "@context": "https://schema.org",
       "@type": "LocalBusiness",
