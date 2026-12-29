@@ -2095,3 +2095,7 @@ html:not(.js) .flow::after, html:not(.js) .flow__step > *, html:not(.js) .flow .
   .qcards.is-auto { scroll-snap-type: none; padding-left: 0; padding-right: 0; }
   .qcards.is-auto .qcard { scroll-snap-align: none; }
 }
+
+/* 후기 칸: 대화 화면을 사진으로 넣은 경우 */
+.talk--shot { background: #b2c7d9; }
+.talk--shot img { display: block; width: 100%; height: auto; }
