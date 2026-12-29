@@ -26,10 +26,38 @@
     return "본문";
   }
 
+  /* 네이버 검색광고의 "자동 추적"은 클릭된 키워드를 n_keyword 로 붙여 줍니다(GA4 는 이 이름을 모릅니다).
+     GA4 가 읽는 utm_term 등으로 옮겨 적어, 키워드별 방문과 전화 클릭을 볼 수 있게 합니다.
+     링크에 이미 적힌 utm 값은 건드리지 않습니다. */
+  function naverAdUrl(href) {
+    let url;
+    try {
+      url = new URL(href);
+    } catch {
+      return null;
+    }
+    const q = url.searchParams;
+    const keyword = q.get("n_keyword") || q.get("n_query");
+    if (!keyword) return null;
+    let changed = false;
+    const fill = (name, value) => {
+      if (q.get(name)) return;
+      q.set(name, value);
+      changed = true;
+    };
+    fill("utm_source", "naver");
+    fill("utm_medium", "cpc");
+    fill("utm_term", keyword);
+    return changed ? url.toString() : null;
+  }
+
   function init(win) {
     const doc = win.document;
     if (!HOSTS.includes(win.location.hostname) || win.__dudaAnalytics) return false;
     win.__dudaAnalytics = true;
+
+    const adUrl = naverAdUrl(win.location.href);
+    if (adUrl && win.history && win.history.replaceState) win.history.replaceState(win.history.state, "", adUrl);
 
     win.dataLayer = win.dataLayer || [];
     const gtag = function () {
@@ -56,5 +84,5 @@
     return true;
   }
 
-  return { init, placeOf, TAG_ID, HOSTS };
+  return { init, placeOf, naverAdUrl, TAG_ID, HOSTS };
 });

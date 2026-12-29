@@ -70,3 +70,32 @@ test("모든 페이지: 방문 분석 스크립트를 본 스크립트 뒤에 �
     assert.ok(html.indexOf("js/main.js") < html.indexOf("js/analytics.js"), page);
   }
 });
+
+test("네이버 검색광고: 자동 추적이 붙인 키워드를 GA4 가 읽는 이름으로 옮기고, 이미 적힌 값은 그대로 둔다", () => {
+  const params = (href) => Object.fromEntries(new URL(analytics.naverAdUrl(href)).searchParams);
+  assert.deepEqual(params("https://dudaclean.co.kr/trash-house.html?n_media=27758&n_keyword=%EA%B4%91%EC%A3%BC+%EC%93%B0%EB%A0%88%EA%B8%B0%EC%A7%91&n_query=x"), {
+    n_media: "27758", n_keyword: "광주 쓰레기집", n_query: "x", utm_source: "naver", utm_medium: "cpc", utm_term: "광주 쓰레기집",
+  });
+  assert.equal(params("https://dudaclean.co.kr/?n_query=abc").utm_term, "abc"); // 키워드가 없으면 검색어를 씀
+  const kept = params("https://dudaclean.co.kr/?utm_source=naver&utm_medium=cpc&utm_campaign=trash-house&n_keyword=k");
+  assert.equal(kept.utm_campaign, "trash-house");
+  assert.equal(kept.utm_term, "k");
+  assert.equal(analytics.naverAdUrl("https://dudaclean.co.kr/?utm_source=a&utm_medium=b&utm_term=c&n_keyword=k"), null); // 바꿀 것 없음
+  assert.equal(analytics.naverAdUrl("https://dudaclean.co.kr/?utm_source=blog"), null); // 광고 유입 아님
+  assert.equal(analytics.naverAdUrl("주소 아님"), null);
+});
+
+test("네이버 검색광고: 태그를 읽기 전에 주소를 고쳐 쓰고, 주소를 고칠 수 없는 브라우저에서도 멈추지 않는다", () => {
+  const win = open("https://dudaclean.co.kr/trash-house.html?n_keyword=abc#contact");
+  analytics.init(win);
+  assert.equal(win.location.href, "https://dudaclean.co.kr/trash-house.html?n_keyword=abc&utm_source=naver&utm_medium=cpc&utm_term=abc#contact");
+  const plain = open("https://dudaclean.co.kr/?x=1");
+  analytics.init(plain);
+  assert.equal(plain.location.href, "https://dudaclean.co.kr/?x=1");
+  const old = open("https://dudaclean.co.kr/?n_keyword=abc");
+  Object.defineProperty(old, "history", { configurable: true, value: undefined });
+  assert.equal(analytics.init(old), true);
+  const older = open("https://dudaclean.co.kr/?n_keyword=abc");
+  Object.defineProperty(older, "history", { configurable: true, value: {} });
+  assert.equal(analytics.init(older), true);
+});
